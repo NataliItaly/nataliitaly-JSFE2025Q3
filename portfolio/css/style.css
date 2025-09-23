@@ -11,6 +11,7 @@
   text-decoration: none;
   border: none;
   color: inherit;
+  list-style-type: none;
 }
 
 html {
@@ -278,5 +279,84 @@ margin-left: 2rem;
 
 .portfolio__slide-img {
   object-fit: cover;
+}
+
+.pricing {
+  color: var(--color-black);
+  background-color: var(--color-white);
+}
+
+.pricing__wrapper {
+  padding: 0 2rem;
+}
+
+.pricing__subtitle {
+  margin-bottom: 4rem;
+}
+
+.pricing__list {
+  display: flex;
+  justify-content: space-between;
+}
+
+.pricing__list-item {
+  border: 1px solid var(--color-black);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  flex: 1 1 auto;
+  padding: 2.4rem;
+  max-width: 32rem;
+}
+
+.card__title {
+  font-family: var(--title-font);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 2.8rem;
+  text-transform: uppercase;
+}
+
+.card__list-item {
+  padding-left: 1.2rem;
+  position: relative;
+}
+
+.card__list-item::before {
+  content: '';
+  width: 0.6rem;
+  height: 0.6rem;
+  background-color: var(--color-black);
+  position: absolute;
+  left: 0;
+  top: 0.9rem;
+}
+
+.card__list-item:not(:last-child) {
+  margin-bottom: 0.4rem;
+}
+
+.card__price {
+  font-family: var(--title-font);
+  margin-bottom: auto;
+}
+
+.card__comment {
+  font-style: italic;
+  line-height: 2rem;
+  margin-top: 3rem;
+}
+
+.card__button {
+  color: var(--color-white);
+  font-family: var(--title-font);
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  background-color: var(--color-black);
+  width: 100%;
+  padding: 1.8rem 2rem;
 }
 
