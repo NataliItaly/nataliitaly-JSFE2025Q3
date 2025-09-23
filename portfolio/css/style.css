@@ -1,6 +1,7 @@
 :root {
   --color-white: #fff;
   --color-black: #222222;
+  --title-font: "Oswald", sans-serif;
 }
 
 * {
@@ -22,7 +23,12 @@ body {
   font-optical-sizing: auto;
   font-weight: 400;
   font-style: normal;
-  line-height: 1.2;
+  line-height: 2.4rem;
+}
+
+.container {
+  max-width: 144rem;
+  margin: 0 auto;
 }
 
 .title {
@@ -45,6 +51,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
+  padding: 2rem;
 }
 
 .header__menu {
@@ -62,8 +69,50 @@ body {
   line-height: 1.5;
 }
 
+.section {
+  padding: 6rem 0;
+}
+
 .section__title {
   text-transform: uppercase;
+}
+
+.hero {
+  color: var(--color-white);
+  background-color: var(--color-black);
+  position: relative;
+}
+
+.hero__wrapper {
+  display: flex;
+}
+
+.hero__title-col {
+  padding: 10rem 2rem 0;
+}
+
+.hero__achievments {
+  display: flex;
+  gap: 6rem;
+  margin-bottom: 4rem;
+}
+
+.hero__achievment {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.hero__achievment-number {
+  font-family: var(--title-font);
+  font-size: 4.8rem;
+  line-height: 5.4rem;
+  word-spacing: -0.3rem;
+}
+
+.hero__achievment-text {
+  text-align: right;
+  padding-left: 2.7rem;
 }
 
 .hero__title {
@@ -71,11 +120,83 @@ body {
   font-weight: 300;
   font-size: 11.6rem;
   line-height: 13.2rem;
+  margin-bottom: 4rem;
 }
 
 .hero__subtitle {
   font-family: "Oswald", sans-serif;
   font-weight: 400;
   font-size: 2rem;
-  line-height: 2rem;
+  line-height: 2.8rem;
+  text-transform: uppercase;
+}
+
+.hero__info-col {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 4rem;
+  padding: 0 2rem;
+  margin-left: auto;
+}
+
+.hero__info-img1 {
+  grid-row: 1 / 2;
+  grid-column: 1;
+  align-self: center;
+  max-width: 22rem;
+  margin-top: 14.5rem;
+}
+
+.hero__info-img2 {
+  grid-row: 1;
+  grid-column: 2;
+  margin-bottom: 29.6rem;
+  max-width: 28rem;
+}
+
+.hero__info-text {
+  grid-row: 2;
+  grid-column: 2;
+  justify-self: end;
+  width: 22rem;
+  text-align: right;
+}
+
+.hero__aside-col {
+  width: 6rem;
+  margin-right: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  font-size: 1.2rem;
+  line-height: 1.6rem;
+  font-weight: 500;
+  overflow: hidden;
+}
+
+.hero__aside-line {
+  flex: 1 1 auto;
+  display: block;
+  height: auto;
+  width: 1px;
+  background-color: var(--color-white);
+}
+
+.hero__scroll {
+  position: absolute;
+  left: 10rem;
+  bottom: 6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.hero__scroll-icon {
+  width: 2.4rem;
+  height: 2.4rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /*background: url(../images/icons/arrow-down.svg) no-repeat center / 1.4rem;*/
 }

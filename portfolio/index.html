@@ -9,6 +9,7 @@
       href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&family=Oswald:wght@200..700&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="./css/style.css" />
     <title>Portfolio</title>
   </head>
   <body>
@@ -16,7 +17,11 @@
       <div class="container">
         <nav class="header__nav">
           <div class="header__logo">
-            <img src="./images/logo.svg" alt="portfolio logo" width="20" />
+            <img
+              src="./images/icons/logo.svg"
+              alt="portfolio logo"
+              width="20"
+            />
           </div>
           <ul class="header__menu">
             <li class="header__menu-item">
@@ -40,12 +45,64 @@
     </header>
     <main>
       <section class="section hero">
-        <div class="container">
-          <h1 class="section__title hero__title">
-            Professional <br />
-            photographer
-          </h1>
-          <p class="hero__subtitle">Capture the Moment. Tell Your Story.</p>
+        <div class="container hero__wrapper">
+          <div class="hero__aside-col">
+            <span>2025</span>
+            <span class="hero__aside-line"></span>
+            <span>Best Photographer by MAX</span>
+          </div>
+          <div class="hero__title-col">
+            <div class="hero__achievments">
+              <div class="hero__achievment">
+                <span class="hero__achievment-number">+ 487</span>
+                <span class="hero__achievment-text">Photo sessions</span>
+              </div>
+              <div class="hero__achievment">
+                <span class="hero__achievment-number">+ 356</span>
+                <span class="hero__achievment-text">Satisfied clients</span>
+              </div>
+            </div>
+            <h1 class="section__title hero__title">
+              Professional <br />
+              photographer
+            </h1>
+            <p class="hero__subtitle">Capture the Moment. Tell Your Story.</p>
+          </div>
+          <div class="hero__info-col">
+            <img src="./images/png/img-10.png" alt="" class="hero__info-img1" />
+            <img src="./images/png/img-11.png" alt="" class="hero__info-img2" />
+            <p class="hero__info-text">
+              Hi! I’m Vera, a photographer. For me, photography is more than
+              just an image.
+            </p>
+          </div>
+        </div>
+        <div class="hero__scroll">
+          <span> Scroll down </span>
+          <span class="hero__scroll-icon">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M12 5V19"
+                stroke="white"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M19 12L12 19L5 12"
+                stroke="white"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
         </div>
       </section>
     </main>
