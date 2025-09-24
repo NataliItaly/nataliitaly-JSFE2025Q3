@@ -16,12 +16,12 @@
 
 html {
   font-size: 10px;
+  scroll-behavior: smooth;
 }
 
 body {
   font-family: "Mulish", sans-serif;
   font-size: 1.6rem;
-  font-optical-sizing: auto;
   font-weight: 400;
   font-style: normal;
   line-height: 2.4rem;
@@ -39,13 +39,6 @@ body {
   text-transform: uppercase;
   background-color: var(--color-black);
   padding: 1.8rem 2rem;
-}
-
-.title {
-   font-family: "Oswald", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-style: normal;
 }
 
 .header {
@@ -185,6 +178,7 @@ body {
   margin-right: 2rem;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 1.2rem;
   font-size: 1.2rem;
   line-height: 1.6rem;
@@ -198,6 +192,10 @@ body {
   height: auto;
   width: 1px;
   background-color: var(--color-white);
+}
+
+.hero__aside-vertical {
+  writing-mode: sideways-lr;
 }
 
 .hero__scroll {
@@ -274,8 +272,10 @@ margin-left: 2rem;
   left: -26rem;
 }
 
-.portfolio__slide {
-
+.portfolio__slide-img {
+  display: block;
+  height: auto;
+  object-fit: cover;
 }
 
 .portfolio__slide:nth-child(3n + 2) {
@@ -286,8 +286,8 @@ margin-left: 2rem;
   margin-top: 21.7rem;
 }
 
-.portfolio__slide-img {
-  object-fit: cover;
+.portfolio__slide:nth-child(3n) img {
+  aspect-ratio: 1 / 1;
 }
 
 .pricing {
@@ -356,7 +356,7 @@ margin-left: 2rem;
 .card__comment {
   font-style: italic;
   line-height: 2rem;
-  margin-top: 3rem;
+  margin-top: 3.2rem;
 }
 
 .card__button {
@@ -389,25 +389,32 @@ margin-left: 2rem;
 .faq__summary {
   font-family: var(--title-font);
   font-size: 2rem;
-  line-height: 2.7rem;
+  line-height: 2.73rem;
   text-transform: uppercase;
   position: relative;
 }
 
 .faq__summary::before {
   content: '+';
+  width: 2.4rem;
+  height: 2.4rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   position: absolute;
-  right: 0.5rem;
+  right: 0;
+  top: 0;
   font-size: 4rem;
   font-weight: 100;
+  line-height: 1;
 }
 
 .faq__details[open] .faq__summary::before {
-  content: '-';
-  font-size: 7rem;
-  font-weight: 100;
-  right: 0;
-  top: -1.7rem;
+  content: '\2014';
+  font-size: 1.5rem;
+  font-weight: 400;
+  /*transform: scale(0.3);*/ /* масштабируем до нужных размеров */
+  transform-origin: center;
 }
 
 .faq__text {
@@ -415,42 +422,45 @@ margin-left: 2rem;
   padding-top: 1.8rem;
 }
 
-.form {
+.contacts {
   text-align: center;
   padding: 4rem 0 2rem;
 }
 
-.form__title {
+.contacts__title {
   font-family: var(--title-font);
   font-size: 2rem;
   font-weight: 400;
   line-height: 2.8rem;
+  text-align: center;
   text-transform: uppercase;
   margin-bottom: 2rem;
 }
 
-.form__form {
+.contacts__form {
   display: flex;
   justify-content: center;
   gap: 0.8rem;
 }
 
-.form__input {
+.contacts__input {
   flex: 0 1 38rem;
   padding: 1.8rem 1.2rem;
   border: 1px solid var(--color-black);
   text-transform: uppercase;
 }
 
-.form__input::placeholder {
+.contacts__input::placeholder {
   color: #989898;
   font-family: var(--title-font);
   font-size: 1.6rem;
-  line-height: 2.4rem;
-  margin-top: 1.5rem;
+  line-height: 1.6rem;
+  vertical-align: middle;
+  position: relative;
+  top: 0.3rem;
 }
 
-.form__button {
+.contacts__button {
   width: 20rem;
 }
 
