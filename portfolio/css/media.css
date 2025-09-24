@@ -1,0 +1,158 @@
+@media (max-width: 1290px) {
+  .faq__wrapper {
+    flex-wrap: wrap;
+  }
+
+  .faq__col:first-of-type {
+    flex: 1 0 37rem;
+  }
+
+  .faq__col:last-of-type {
+    flex: 0 0 60.4rem;
+  }
+}
+
+@media (max-width: 1060px) {
+  .faq__col:last-of-type {
+    flex: 0 1 72.8rem;
+  }
+}
+
+@media (max-width: 1144px) {
+  .about__wrapper {
+    padding-bottom: 0;
+  }
+
+  .pricing__list {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .card {
+    flex: 0 0 32rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero__title {
+    font-size: 8.85vw;
+    line-height: 10.416vw;
+  }
+
+  .hero__info-col {
+    width: 26rem;
+    grid-template-columns: 100%;
+    grid-template-rows: auto auto;
+    column-gap: 0;
+    padding-left: 0;
+  }
+
+  .hero__info-img-wrap1 {
+    display: none;
+  }
+
+  .hero__info-img-wrap2 {
+    grid-column: 1 / 2;
+    grid-row: 1;
+    width: 22rem;
+    height: 29.4rem;
+    margin-bottom: 27.2rem;
+  }
+
+  .hero__info-text {
+    grid-column: 1 / 2;
+  }
+
+  .portfolio__slider {
+    left: -59.5rem;
+  }
+
+
+}
+
+@media (max-width: 840px) {
+  .about {
+    padding-bottom: 6rem;
+  }
+
+  .about__wrapper {
+    flex-wrap: wrap;
+    height: auto;
+  }
+
+  .about__wrapper > * {
+    width: 100%;
+    max-width: 72.8rem;
+    margin: 0 auto;
+  }
+
+  .about__img-wrapper:last-of-type {
+    display: none;
+  }
+}
+
+@media (max-width: 770px) {
+  .header__nav {
+    display: none;
+  }
+}
+
+@media (max-width: 740px) {
+  .hero__title {
+    font-size: 5.6rem;
+    line-height: 7.4rem;
+  }
+  .contacts__form {
+    flex-direction: column;
+    justify-items: center;
+  }
+
+  .contacts__input {
+    flex: 0 0 6rem;
+  }
+
+  .contacts__button {
+    flex: 0 0 6rem;
+    align-self: center;
+    max-width: 34rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .hero__wrapper {
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .hero__info-img-wrap2 {
+    justify-self: end;
+    margin-bottom: 6rem;
+  }
+}
+
+@media (max-width: 620px) {
+  .footer__menu {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (max-width: 440px) {
+  .portfolio__subtitle {
+    max-width: 34rem;
+  }
+
+  .portfolio__slider {
+    left: -79rem;
+  }
+  .faq__col:first-of-type,
+  .faq__col:last-of-type {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 340px) {
+  .card {
+    flex: 0 1 auto;
+  }
+}
