@@ -1,6 +1,7 @@
 :root {
   --color-white: #fff;
   --color-black: #222222;
+  --color-contrast: #FF3C3C;
   --title-font: "Oswald", sans-serif;
 }
 
@@ -39,6 +40,13 @@ body {
   text-transform: uppercase;
   background-color: var(--color-black);
   padding: 1.8rem 2rem;
+  cursor: pointer;
+  transition: 0.5s ease-in;
+}
+
+.button:hover {
+  color: var(--color-black);
+  background-color: var(--color-contrast);
 }
 
 .header {
@@ -71,6 +79,11 @@ body {
   font-weight: 400;
   font-style: normal;
   line-height: 1.5;
+  transition: 0.3s ease-in;
+}
+
+.header__link:hover {
+  color: var(--color-contrast);
 }
 
 .header__burger {
@@ -84,6 +97,11 @@ body {
   position: absolute;
   top: 0;
   right: 0;
+  cursor: pointer;
+}
+
+.header__burger-line {
+  transition: 0.3s ease-in;
 }
 
 .header__burger-line:first-of-type {
@@ -98,6 +116,10 @@ body {
   width: 2rem;
   height: 0.2rem;
   background-color: var(--color-white);
+}
+
+.header__burger-line:hover {
+  color: var(--color-contrast);
 }
 
 .section {
@@ -250,15 +272,31 @@ body {
   display: flex;
   align-items: center;
   gap: 0.8rem;
+  transition: 0.3s ease-in;
+  cursor: pointer;
 }
 
 .hero__scroll-icon {
+  color: var(--color-white);
   width: 2.4rem;
   height: 2.4rem;
   display: flex;
   justify-content: center;
   align-items: center;
   /*background: url(../images/icons/arrow-down.svg) no-repeat center / 1.4rem;*/
+}
+
+.hero__scroll-icon path {
+  stroke: var(--color-white);
+  transition: 0.3s ease-in;
+}
+
+.hero__scroll:hover {
+  color: var(--color-contrast);
+}
+
+.hero__scroll:hover > .hero__scroll-icon path {
+  stroke: var(--color-contrast);
 }
 
 .about {
@@ -355,10 +393,6 @@ margin-left: 2rem;
   gap: 2rem;
 }
 
-.pricing__list-item {
-  border: 1px solid var(--color-black);
-}
-
 .card {
   display: flex;
   flex-direction: column;
@@ -367,6 +401,8 @@ margin-left: 2rem;
   min-height: 50rem;
   padding: 2.4rem;
   max-width: 32rem;
+  border: 1px solid var(--color-black);
+  transition: 0.3s ease-in;
 }
 
 .card__title {
@@ -390,6 +426,7 @@ margin-left: 2rem;
   position: absolute;
   left: 0;
   top: 0.9rem;
+  transition: 0.3s ease-in;
 }
 
 .card__list-item:not(:last-child) {
@@ -411,6 +448,15 @@ margin-left: 2rem;
   width: 100%;
 }
 
+.card:hover {
+  border-color: var(--color-contrast);
+}
+
+.card:hover .card__button {
+  color: var(--color-black);
+  background-color: var(--color-contrast);
+}
+
 .faq {
   color: var(--color-white);
   background-color: var(--color-black);
@@ -428,7 +474,6 @@ margin-left: 2rem;
 }
 
 .faq__details {
-  padding: 1.8rem 0;
   border-bottom: 1px solid var(--color-white);
   cursor: pointer;
         list-style: none;
@@ -439,7 +484,9 @@ margin-left: 2rem;
   font-size: 2rem;
   line-height: 2.73rem;
   text-transform: uppercase;
+  padding: 1.8rem 0;
   position: relative;
+  transition: 0.3s ease-in;
 }
 
 .faq__summary::before {
@@ -452,9 +499,15 @@ margin-left: 2rem;
   position: absolute;
   right: 0;
   top: 0;
+  color: inherit;
   font-size: 4rem;
   font-weight: 100;
   line-height: 1;
+  transition: 0.2s ease-in;
+}
+
+.faq__summary:hover {
+ color: var(--color-contrast);
 }
 
 .faq__details[open] .faq__summary::before {
@@ -467,7 +520,7 @@ margin-left: 2rem;
 
 .faq__text {
   letter-spacing: 0;
-  padding-top: 1.8rem;
+  padding-bottom: 1.8rem;
 }
 
 .contacts {
@@ -509,6 +562,16 @@ margin-left: 2rem;
   top: 0.3rem;
 }
 
+.contacts__input:hover {
+  border-color: var(--color-contrast);
+}
+.contacts__input:focus,
+.contacts__input:active,
+.contacts__input:focus-within {
+  outline: inset 1px solid var(--color-contrast);
+  border-color: var(--color-contrast);
+}
+
 .contacts__button {
   width: 20rem;
   flex: 0 0 20rem;
@@ -534,5 +597,10 @@ margin-left: 2rem;
   font-weight: 400;
   font-style: normal;
   line-height: 1.5;
+  transition: 0.3s ease-in;
+}
+
+.footer__link:hover {
+  color: var(--color-contrast);
 }
 

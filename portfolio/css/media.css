@@ -124,6 +124,7 @@
 
   .contacts__input {
     flex: 0 0 6rem;
+    transition: 0.3s ease-in;
   }
 
   .contacts__button {
