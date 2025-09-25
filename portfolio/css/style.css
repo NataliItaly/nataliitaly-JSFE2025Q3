@@ -93,10 +93,12 @@ body {
 }
 
 .hero__wrapper {
-  display: flex;
+  display: grid;
+  grid-template-columns: 8rem 1fr auto;
 }
 
 .hero__title-col {
+  grid-column: 2 / 3;
   padding: 10rem 2rem 0;
 }
 
@@ -144,6 +146,7 @@ body {
 }
 
 .hero__info-col {
+  grid-column: 3 / 4;
   display: grid;
   grid-template-columns: auto 1fr;
   grid-template-rows: auto auto;
@@ -186,6 +189,7 @@ body {
 }
 
 .hero__aside-col {
+  grid-column:  1/ 2;
   width: 6rem;
   flex: 0 0 6rem;
   margin-right: 2rem;
@@ -332,6 +336,7 @@ margin-left: 2rem;
   flex-direction: column;
   gap: 1.2rem;
   flex: 1 1 auto;
+  min-height: 50rem;
   padding: 2.4rem;
   max-width: 32rem;
 }
@@ -371,7 +376,7 @@ margin-left: 2rem;
 .card__comment {
   font-style: italic;
   line-height: 2rem;
-  margin-top: 3.2rem;
+  margin-top: auto;
 }
 
 .card__button {
