@@ -91,10 +91,24 @@
   }
 }
 
-@media (max-width: 770px) {
+@media (max-width: 768px) {
   .header__menu {
     position: absolute;
-    transform: translateX(-100%);
+    top: 6rem;
+    left: 0;
+    right: 0;
+    width: 100vw;
+    height: 74rem;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--color-black);
+    transform: translateY(-150%);
+    z-index: 10;
+  }
+
+  .header__burger {
+    display: flex;
   }
 }
 
