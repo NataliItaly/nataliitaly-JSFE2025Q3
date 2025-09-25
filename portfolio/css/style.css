@@ -498,7 +498,8 @@ margin-left: 2rem;
   align-items: center;
   position: absolute;
   right: 0;
-  top: 0;
+  top: 50%;
+  transform: translateY(-50%);
   color: inherit;
   font-size: 4rem;
   font-weight: 100;
@@ -514,8 +515,7 @@ margin-left: 2rem;
   content: '\2014';
   font-size: 1.5rem;
   font-weight: 400;
-  /*transform: scale(0.3);*/ /* масштабируем до нужных размеров */
-  transform-origin: center;
+  transform: translateY(-52%);
 }
 
 .faq__text {
