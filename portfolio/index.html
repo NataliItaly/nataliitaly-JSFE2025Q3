@@ -25,7 +25,7 @@
               width="20"
             />
           </div>
-          <ul class="header__menu">
+          <ul class="header__menu" id="menu">
             <li class="header__menu-item">
               <a href="#about" class="header__link">About me</a>
             </li>
@@ -42,9 +42,15 @@
               <a href="#contacts" class="header__link">Contacts</a>
             </li>
           </ul>
-          <div class="header__burger">
-            <span class="header__burger-line"></span>
-            <span class="header__burger-line"></span>
+          <div class="header__burger" id="burger">
+            <span
+              class="header__burger-line header__burger-line1"
+              id="burger-line1"
+            ></span>
+            <span
+              class="header__burger-line header__burger-line2"
+              id="burger-line2"
+            ></span>
           </div>
         </nav>
       </div>
@@ -318,7 +324,7 @@
           <div class="faq__col">
             <ul class="faq__list">
               <li class="faq__item">
-                <details class="faq__details" open>
+                <details class="faq__details" data-id="1">
                   <summary class="faq__summary">How do I book a shoot?</summary>
                   <p class="faq__text">
                     Super simple – just message me through any convenient
@@ -330,7 +336,7 @@
                 </details>
               </li>
               <li class="faq__item">
-                <details class="faq__details">
+                <details class="faq__details" data-id="2">
                   <summary class="faq__summary">
                     Can I choose the location myself?
                   </summary>
@@ -343,7 +349,7 @@
                 </details>
               </li>
               <li class="faq__item">
-                <details class="faq__details">
+                <details class="faq__details" data-id="3">
                   <summary class="faq__summary">
                     How long does the shoot take?
                   </summary>
@@ -356,7 +362,7 @@
                 </details>
               </li>
               <li class="faq__item">
-                <details class="faq__details">
+                <details class="faq__details" data-id="4">
                   <summary class="faq__summary">
                     When will I receive the photos?
                   </summary>
@@ -369,7 +375,7 @@
                 </details>
               </li>
               <li class="faq__item">
-                <details class="faq__details">
+                <details class="faq__details" data-id="5">
                   <summary class="faq__summary">Will you help me pose?</summary>
                   <p class="faq__text">
                     Definitely! I’ll guide you gently throughout the session —
@@ -381,7 +387,7 @@
                 </details>
               </li>
               <li class="faq__item">
-                <details class="faq__details">
+                <details class="faq__details" data-id="6">
                   <summary class="faq__summary">What should I wear?</summary>
                   <p class="faq__text">
                     After booking, I’ll send you a style guide with suggestions
@@ -393,7 +399,7 @@
                 </details>
               </li>
               <li class="faq__item">
-                <details class="faq__details">
+                <details class="faq__details" data-id="7">
                   <summary class="faq__summary">
                     Do you retouch the photos?
                   </summary>
@@ -406,7 +412,7 @@
                 </details>
               </li>
               <li class="faq__item">
-                <details class="faq__details">
+                <details class="faq__details" data-id="8">
                   <summary class="faq__summary">
                     Can I get the raw files?
                   </summary>
@@ -493,5 +499,7 @@
         </ul>
       </div>
     </footer>
+
+    <script src="js/script.js"></script>
   </body>
 </html>
