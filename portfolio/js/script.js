@@ -2,6 +2,9 @@ const burgerBtn = document.getElementById('burger');
 const menu = document.getElementById('menu');
 const burgerLines = document.querySelectorAll('.header__burger-line');
 const headerLinks = document.querySelectorAll('.header__link');
+const cardList = document.querySelector('.pricing__list');
+const popupElement = document.querySelector('.popup');
+const popupCloseBtn = popupElement.querySelector('.popup__close-btn')
 const faqDetailes = document.querySelectorAll('.faq__details');
 const faqList = document.querySelector('.faq__list');
 
@@ -36,24 +39,50 @@ menu.addEventListener('click', function(e) {
   }
 });
 
-/*faqList.addEventListener('toggle', function(e) {
-  console.log(e)
-  if (e.target.closest('.faq__details')) {
-    const currentDetail = e.target.closest('.faq__details');
-    console.log('current detail', currentDetail)
+let scrollPosition = 0;
 
-    if (currentDetail.hasAttribute('open')) {
-      faqDetailes.forEach(faqDetail => faqDetail.removeAttribute('open'));
-      openSummaryId = currentDetail.dataset.id;
-      localStorage.setItem('openSummaryId', openSummaryId)
-    }
-    //currentDetail.setAttribute('open', '');
-    console.log('current detail', currentDetail)
+cardList.addEventListener('click', function(e) {
+  if (e.target.classList.contains('card__button')) {
+    popupElement.classList.add('popup_open');
+    popupElement.setAttribute('aria-hidden', 'false');
+    popupElement.setAttribute('aria-modal', 'true');
+    popupElement.querySelector('input').focus();
 
-
-    console.log(openSummaryId)
+    scrollPosition = window.scrollY;
+    console.log(scrollPosition)
+    document.body.style.position = 'fixed';
+    document.body.style.top = `-${scrollPosition}px`;
+    console.log(document.body.style.top )
+    document.body.style.left = '0';
+    document.body.style.right = '0';
+    document.body.style.overflow = 'hidden';
   }
-});*/
+});
+
+popupElement.addEventListener('click', function(e) {
+  if (!e.target.classList.contains('popup__block')) {
+     closePopup();
+  }
+})
+
+popupCloseBtn.addEventListener('click', closePopup);
+
+function closePopup() {
+  popupElement.classList.remove('popup_open');
+  popupElement.setAttribute('aria-hidden', 'true');
+  popupElement.removeAttribute('aria-modal');
+
+  document.body.style.position = '';
+  document.body.style.top = '';
+  document.body.style.left = '';
+  document.body.style.right = '';
+  document.body.style.overflow = '';
+
+   window.scrollTo({
+    top: scrollPosition,
+    behavior: 'instant'
+  });
+}
 
 faqDetailes.forEach(faqDetail => faqDetail.addEventListener('toggle', function(e) {
   if (faqDetail.open) {

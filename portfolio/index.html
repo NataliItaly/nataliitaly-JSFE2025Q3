@@ -309,6 +309,43 @@
             </li>
           </ul>
         </div>
+        <div class="popup" role="dialog" aria-hidden="true">
+          <div class="popup__block">
+            <h3 class="popup__title">
+              Like my portfolio? Sign up for a shoot!
+            </h3>
+            <form action="@" class="popup__form" id="popup-form">
+              <input
+                type="text"
+                name="popup-name"
+                id="popup-name"
+                class="input popup__input"
+                placeholder="Your name"
+              />
+              <input
+                type="tel"
+                class="input popup__input"
+                id="tel"
+                name="tel"
+                placeholder="+1"
+              />
+              <button type="submit" class="button popup__button">
+                Book now
+              </button>
+            </form>
+            <button
+              type="button"
+              class="popup__close-btn"
+              aria-label="Close popup"
+            >
+              <img
+                src="./images/icons/close-icon.svg"
+                alt="Close popup"
+                class="popup__close-img"
+              />
+            </button>
+          </div>
+        </div>
       </section>
 
       <section class="section faq" id="faq">
@@ -437,14 +474,14 @@
           <form action="@" class="contacts__form">
             <input
               type="text"
-              class="contacts__input"
+              class="input contacts__input"
               id="name"
               name="name"
               placeholder="Your name"
             />
             <input
               type="tel"
-              class="contacts__input"
+              class="input contacts__input"
               id="tel"
               name="tel"
               placeholder="+1"
