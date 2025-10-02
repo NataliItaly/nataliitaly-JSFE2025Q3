@@ -8,7 +8,10 @@ const popupElement = document.querySelector('.popup');
 const popupCloseBtn = popupElement.querySelector('.popup__close-btn')
 const faqDetailes = document.querySelectorAll('.faq__details');
 const faqList = document.querySelector('.faq__list');
+const portfolioSliderWrapper = document.querySelector('.portfolio__slider-wrapper');
+const portfolioSlider = document.querySelector('.portfolio__slider');
 
+// set default open details
 let openSummaryId = localStorage.getItem('openSummaryId');
 console.log(openSummaryId)
 if (!openSummaryId) {
@@ -23,6 +26,23 @@ else {
     savedDetailElement.setAttribute('open', '');
   }
 }
+
+faqDetailes.forEach(faqDetail => faqDetail.addEventListener('toggle', function(e) {
+  if (faqDetail.open) {
+    faqDetailes.forEach(detail => {
+      if (detail !== faqDetail) {
+        detail.removeAttribute('open');
+      }
+    });
+
+    localStorage.setItem('openSummaryId', faqDetail.dataset.id)
+  }
+  else {
+    localStorage.removeItem('openSummaryId')
+  }
+}));
+
+// burger menu
 
 burgerBtn.addEventListener('click', function(e) {
   menu.classList.toggle('header__menu_open');
@@ -40,6 +60,7 @@ menu.addEventListener('click', function(e) {
   }
 });
 
+// custom scroll down
 scrollDownBtn.addEventListener('click', function(e) {
   console.log(e.target)
   console.log(e.currentTarget)
@@ -53,6 +74,8 @@ scrollDownBtn.addEventListener('click', function(e) {
   }
 });
 
+
+// modal window
 let scrollPosition = 0;
 
 cardList.addEventListener('click', function(e) {
@@ -98,18 +121,43 @@ function closePopup() {
   });
 }
 
-faqDetailes.forEach(faqDetail => faqDetail.addEventListener('toggle', function(e) {
-  if (faqDetail.open) {
-    faqDetailes.forEach(detail => {
-      if (detail !== faqDetail) {
-        detail.removeAttribute('open');
-      }
-    });
+// slider
+const leftHover = window.innerWidth * 0.3;
+const rightHover = window.innerWidth * 0.7;
+let scrollInterval = null;
+//console.log(window.innerWidth)
+//console.log(leftHover)
 
-    localStorage.setItem('openSummaryId', faqDetail.dataset.id)
-  }
-  else {
-    localStorage.removeItem('openSummaryId')
-  }
+function startScroll(direction) {
+  stopScroll();
 
-}));
+   scrollInterval = setInterval(() => {
+    if (direction === 'left') {
+      portfolioSlider.scrollLeft -= 10;
+    } else if (direction === 'right') {
+      portfolioSlider.scrollLeft += 10;
+    }
+  }, 16);
+}
+
+function stopScroll() {
+  clearInterval(scrollInterval);
+  scrollInterval = null;
+}
+
+portfolioSliderWrapper.addEventListener('mouseover', function(e) {
+  //console.log(e.clientX)
+  console.log('mouseover')
+  if (e.clientX <= leftHover) {
+    startScroll('left');
+  }
+  else if (e.clientX >= rightHover) {
+    startScroll('right');
+  }
+  else if (e.clientX > leftHover || e.clientX < rightHover) {
+    stopScroll();
+    return;
+  }
+});
+
+portfolioSliderWrapper.addEventListener('mouseleave', stopScroll);
