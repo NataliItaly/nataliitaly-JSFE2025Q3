@@ -13,6 +13,8 @@
   text-decoration: none;
   border: none;
   color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
   list-style-type: none;
 }
 
@@ -29,6 +31,10 @@ body {
   font-style: normal;
   line-height: 2.4rem;
   overflow-x: hidden;
+}
+
+button {
+  background-color: transparent;
 }
 
 .container {
@@ -330,6 +336,7 @@ body {
   position: absolute;
   left: 10rem;
   bottom: 6rem;
+  letter-spacing: 0.3px;
   display: flex;
   align-items: center;
   gap: 0.8rem;
@@ -573,7 +580,6 @@ margin-left: 2rem;
 }
 
 .popup__close-btn {
-  background-color: transparent;
   padding: 2.4rem;
   position: absolute;
   top: 0;

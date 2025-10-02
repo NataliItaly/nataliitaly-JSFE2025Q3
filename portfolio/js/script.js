@@ -2,6 +2,7 @@ const burgerBtn = document.getElementById('burger');
 const menu = document.getElementById('menu');
 const burgerLines = document.querySelectorAll('.header__burger-line');
 const headerLinks = document.querySelectorAll('.header__link');
+const scrollDownBtn = document.querySelector('.hero__scroll');
 const cardList = document.querySelector('.pricing__list');
 const popupElement = document.querySelector('.popup');
 const popupCloseBtn = popupElement.querySelector('.popup__close-btn')
@@ -36,6 +37,19 @@ menu.addEventListener('click', function(e) {
     document.body.style.overflow = 'auto';
     burgerLines[0].classList.remove('header__burger-line1_open');
     burgerLines[1].classList.remove('header__burger-line2_open');
+  }
+});
+
+scrollDownBtn.addEventListener('click', function(e) {
+  console.log(e.target)
+  console.log(e.currentTarget)
+  const scrollTarget = document.querySelector(e.currentTarget.dataset.scroll);
+
+  if (scrollTarget) {
+    scrollTarget.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
   }
 });
 
