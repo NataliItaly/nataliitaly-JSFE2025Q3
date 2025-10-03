@@ -25,7 +25,7 @@
               width="20"
             />
           </div>
-          <ul class="header__menu">
+          <ul class="header__menu" id="menu">
             <li class="header__menu-item">
               <a href="#about" class="header__link">About me</a>
             </li>
@@ -42,9 +42,15 @@
               <a href="#contacts" class="header__link">Contacts</a>
             </li>
           </ul>
-          <div class="header__burger">
-            <span class="header__burger-line"></span>
-            <span class="header__burger-line"></span>
+          <div class="header__burger" id="burger">
+            <span
+              class="header__burger-line header__burger-line1"
+              id="burger-line1"
+            ></span>
+            <span
+              class="header__burger-line header__burger-line2"
+              id="burger-line2"
+            ></span>
           </div>
         </nav>
       </div>
@@ -95,7 +101,7 @@
             </p>
           </div>
         </div>
-        <div class="hero__scroll">
+        <button class="hero__scroll" data-scroll="#about">
           <span> Scroll down </span>
           <span class="hero__scroll-icon">
             <svg
@@ -121,7 +127,7 @@
               />
             </svg>
           </span>
-        </div>
+        </button>
       </section>
 
       <section class="section about" id="about">
@@ -176,17 +182,25 @@
           </p>
           <div class="portfolio__slider-wrapper">
             <div class="portfolio__slider">
-              <div class="portfolio__slide">
+              <div class="portfolio__slide portfolio__slide_mt12">
                 <img
-                  src="./images/png/img-20.png"
+                  src="./images/slider/1.png"
                   alt=""
                   class="portfolio__slide-img"
                   width="400"
                 />
               </div>
-              <div class="portfolio__slide">
+              <div class="portfolio__slide portfolio__slide_mt21">
                 <img
-                  src="./images/png/img-17.png"
+                  src="./images/slider/2.png"
+                  alt=""
+                  class="portfolio__slide-img"
+                  width="220"
+                />
+              </div>
+              <div class="portfolio__slide portfolio__slide_mt12">
+                <img
+                  src="./images/slider/3.png"
                   alt=""
                   class="portfolio__slide-img"
                   width="280"
@@ -194,7 +208,23 @@
               </div>
               <div class="portfolio__slide">
                 <img
-                  src="./images/png/img-1.png"
+                  src="./images/slider/4.png"
+                  alt=""
+                  class="portfolio__slide-img"
+                  width="400"
+                />
+              </div>
+              <div class="portfolio__slide portfolio__slide_mt12">
+                <img
+                  src="./images/slider/5.png"
+                  alt=""
+                  class="portfolio__slide-img"
+                  width="280"
+                />
+              </div>
+              <div class="portfolio__slide portfolio__slide_mt21">
+                <img
+                  src="./images/slider/6.png"
                   alt=""
                   class="portfolio__slide-img"
                   width="220"
@@ -202,7 +232,39 @@
               </div>
               <div class="portfolio__slide">
                 <img
-                  src="./images/png/img-2.png"
+                  src="./images/slider/7.png"
+                  alt=""
+                  class="portfolio__slide-img"
+                  width="280"
+                />
+              </div>
+              <div class="portfolio__slide portfolio__slide_mt12">
+                <img
+                  src="./images/slider/8.png"
+                  alt=""
+                  class="portfolio__slide-img"
+                  width="400"
+                />
+              </div>
+              <div class="portfolio__slide portfolio__slide_mt21">
+                <img
+                  src="./images/slider/9.png"
+                  alt=""
+                  class="portfolio__slide-img"
+                  width="220"
+                />
+              </div>
+              <div class="portfolio__slide">
+                <img
+                  src="./images/slider/10.png"
+                  alt=""
+                  class="portfolio__slide-img"
+                  width="280"
+                />
+              </div>
+              <div class="portfolio__slide portfolio__slide_mt12">
+                <img
+                  src="./images/slider/11.png"
                   alt=""
                   class="portfolio__slide-img"
                   width="280"
@@ -210,18 +272,10 @@
               </div>
               <div class="portfolio__slide">
                 <img
-                  src="./images/png/img-5.png"
+                  src="./images/slider/12.png"
                   alt=""
                   class="portfolio__slide-img"
                   width="400"
-                />
-              </div>
-              <div class="portfolio__slide">
-                <img
-                  src="./images/png/img-7.png"
-                  alt=""
-                  class="portfolio__slide-img"
-                  width="220"
                 />
               </div>
             </div>
@@ -303,6 +357,43 @@
             </li>
           </ul>
         </div>
+        <div class="popup" role="dialog" aria-hidden="true">
+          <div class="popup__block">
+            <h3 class="popup__title">
+              Like my portfolio? Sign up for a shoot!
+            </h3>
+            <form action="@" class="popup__form" id="popup-form">
+              <input
+                type="text"
+                name="popup-name"
+                id="popup-name"
+                class="input popup__input"
+                placeholder="Your name"
+              />
+              <input
+                type="tel"
+                class="input popup__input"
+                id="tel"
+                name="tel"
+                placeholder="+1"
+              />
+              <button type="submit" class="button popup__button">
+                Book now
+              </button>
+            </form>
+            <button
+              type="button"
+              class="popup__close-btn"
+              aria-label="Close popup"
+            >
+              <img
+                src="./images/icons/close-icon.svg"
+                alt="Close popup"
+                class="popup__close-img"
+              />
+            </button>
+          </div>
+        </div>
       </section>
 
       <section class="section faq" id="faq">
@@ -318,7 +409,7 @@
           <div class="faq__col">
             <ul class="faq__list">
               <li class="faq__item">
-                <details class="faq__details" open>
+                <details class="faq__details" data-id="1">
                   <summary class="faq__summary">How do I book a shoot?</summary>
                   <p class="faq__text">
                     Super simple – just message me through any convenient
@@ -330,7 +421,7 @@
                 </details>
               </li>
               <li class="faq__item">
-                <details class="faq__details">
+                <details class="faq__details" data-id="2">
                   <summary class="faq__summary">
                     Can I choose the location myself?
                   </summary>
@@ -343,7 +434,7 @@
                 </details>
               </li>
               <li class="faq__item">
-                <details class="faq__details">
+                <details class="faq__details" data-id="3">
                   <summary class="faq__summary">
                     How long does the shoot take?
                   </summary>
@@ -356,7 +447,7 @@
                 </details>
               </li>
               <li class="faq__item">
-                <details class="faq__details">
+                <details class="faq__details" data-id="4">
                   <summary class="faq__summary">
                     When will I receive the photos?
                   </summary>
@@ -369,7 +460,7 @@
                 </details>
               </li>
               <li class="faq__item">
-                <details class="faq__details">
+                <details class="faq__details" data-id="5">
                   <summary class="faq__summary">Will you help me pose?</summary>
                   <p class="faq__text">
                     Definitely! I’ll guide you gently throughout the session —
@@ -381,7 +472,7 @@
                 </details>
               </li>
               <li class="faq__item">
-                <details class="faq__details">
+                <details class="faq__details" data-id="6">
                   <summary class="faq__summary">What should I wear?</summary>
                   <p class="faq__text">
                     After booking, I’ll send you a style guide with suggestions
@@ -393,7 +484,7 @@
                 </details>
               </li>
               <li class="faq__item">
-                <details class="faq__details">
+                <details class="faq__details" data-id="7">
                   <summary class="faq__summary">
                     Do you retouch the photos?
                   </summary>
@@ -406,7 +497,7 @@
                 </details>
               </li>
               <li class="faq__item">
-                <details class="faq__details">
+                <details class="faq__details" data-id="8">
                   <summary class="faq__summary">
                     Can I get the raw files?
                   </summary>
@@ -431,14 +522,14 @@
           <form action="@" class="contacts__form">
             <input
               type="text"
-              class="contacts__input"
+              class="input contacts__input"
               id="name"
               name="name"
               placeholder="Your name"
             />
             <input
               type="tel"
-              class="contacts__input"
+              class="input contacts__input"
               id="tel"
               name="tel"
               placeholder="+1"
@@ -493,5 +584,7 @@
         </ul>
       </div>
     </footer>
+
+    <script src="js/script.js"></script>
   </body>
 </html>

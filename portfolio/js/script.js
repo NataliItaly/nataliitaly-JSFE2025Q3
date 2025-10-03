@@ -1,0 +1,163 @@
+const burgerBtn = document.getElementById('burger');
+const menu = document.getElementById('menu');
+const burgerLines = document.querySelectorAll('.header__burger-line');
+const headerLinks = document.querySelectorAll('.header__link');
+const scrollDownBtn = document.querySelector('.hero__scroll');
+const cardList = document.querySelector('.pricing__list');
+const popupElement = document.querySelector('.popup');
+const popupCloseBtn = popupElement.querySelector('.popup__close-btn')
+const faqDetailes = document.querySelectorAll('.faq__details');
+const faqList = document.querySelector('.faq__list');
+const portfolioSliderWrapper = document.querySelector('.portfolio__slider-wrapper');
+const portfolioSlider = document.querySelector('.portfolio__slider');
+
+// set default open details
+let openSummaryId = localStorage.getItem('openSummaryId');
+console.log(openSummaryId)
+if (!openSummaryId) {
+  const firstDetailElement = faqList.querySelector('.faq__details');
+  firstDetailElement.setAttribute('open', '');
+  openSummaryId = firstDetailElement.dataset.id;
+  localStorage.setItem('openSummaryId', openSummaryId)
+}
+else {
+  const savedDetailElement = faqList.querySelector(`.faq__details[data-id="${openSummaryId}"]`);
+  if (savedDetailElement) {
+    savedDetailElement.setAttribute('open', '');
+  }
+}
+
+faqDetailes.forEach(faqDetail => faqDetail.addEventListener('toggle', function(e) {
+  if (faqDetail.open) {
+    faqDetailes.forEach(detail => {
+      if (detail !== faqDetail) {
+        detail.removeAttribute('open');
+      }
+    });
+
+    localStorage.setItem('openSummaryId', faqDetail.dataset.id)
+  }
+  else {
+    localStorage.removeItem('openSummaryId')
+  }
+}));
+
+// burger menu
+
+burgerBtn.addEventListener('click', function(e) {
+  menu.classList.toggle('header__menu_open');
+  document.body.style.overflowY = 'hidden';
+  burgerLines[0].classList.toggle('header__burger-line1_open');
+  burgerLines[1].classList.toggle('header__burger-line2_open');
+});
+
+menu.addEventListener('click', function(e) {
+  if (e.target.classList.contains('header__link')) {
+    menu.classList.remove('header__menu_open');
+    document.body.style.overflow = 'auto';
+    burgerLines[0].classList.remove('header__burger-line1_open');
+    burgerLines[1].classList.remove('header__burger-line2_open');
+  }
+});
+
+// custom scroll down
+scrollDownBtn.addEventListener('click', function(e) {
+  console.log(e.target)
+  console.log(e.currentTarget)
+  const scrollTarget = document.querySelector(e.currentTarget.dataset.scroll);
+
+  if (scrollTarget) {
+    scrollTarget.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+  }
+});
+
+
+// modal window
+let scrollPosition = 0;
+
+cardList.addEventListener('click', function(e) {
+  if (e.target.classList.contains('card__button')) {
+    popupElement.classList.add('popup_open');
+    popupElement.setAttribute('aria-hidden', 'false');
+    popupElement.setAttribute('aria-modal', 'true');
+    popupElement.querySelector('input').focus();
+
+    scrollPosition = window.scrollY;
+    console.log(scrollPosition)
+    document.body.style.position = 'fixed';
+    document.body.style.top = `-${scrollPosition}px`;
+    console.log(document.body.style.top )
+    document.body.style.left = '0';
+    document.body.style.right = '0';
+    document.body.style.overflow = 'hidden';
+  }
+});
+
+popupElement.addEventListener('click', function(e) {
+  if (!e.target.classList.contains('popup__block')) {
+     closePopup();
+  }
+})
+
+popupCloseBtn.addEventListener('click', closePopup);
+
+function closePopup() {
+  popupElement.classList.remove('popup_open');
+  popupElement.setAttribute('aria-hidden', 'true');
+  popupElement.removeAttribute('aria-modal');
+
+  document.body.style.position = '';
+  document.body.style.top = '';
+  document.body.style.left = '';
+  document.body.style.right = '';
+  document.body.style.overflow = '';
+
+   window.scrollTo({
+    top: scrollPosition,
+    behavior: 'instant'
+  });
+}
+
+// slider
+const leftHover = window.innerWidth * 0.3;
+const rightHover = window.innerWidth * 0.7;
+let scrollInterval = null;
+//console.log(window.innerWidth)
+//console.log(leftHover)
+
+function startScroll(direction) {
+  stopScroll();
+
+   scrollInterval = setInterval(() => {
+    if (direction === 'left') {
+      portfolioSlider.scrollLeft -= 10;
+    } else if (direction === 'right') {
+      portfolioSlider.scrollLeft += 10;
+    }
+  }, 16);
+}
+
+function stopScroll() {
+  clearInterval(scrollInterval);
+  scrollInterval = null;
+}
+
+portfolioSliderWrapper.addEventListener('mouseover', function(e) {
+  //console.log(e.clientX)
+  console.log('mouseover')
+  if (e.clientX <= leftHover) {
+    startScroll('left');
+  }
+  else if (e.clientX >= rightHover) {
+    startScroll('right');
+  }
+  else if (e.clientX > leftHover || e.clientX < rightHover) {
+    stopScroll();
+    return;
+  }
+});
+
+portfolioSliderWrapper.addEventListener('mouseleave', stopScroll);

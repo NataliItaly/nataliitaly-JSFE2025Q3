@@ -117,20 +117,23 @@
   .header__menu {
     position: absolute;
     top: 6rem;
-    left: 0;
-    right: 0;
-    width: 100vw;
+    width: 0;
     height: 74rem;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     background-color: var(--color-black);
-    transform: translateY(-150%);
+    right: 0;
     z-index: 10;
+    overflow: hidden;
+  }
+
+  .header__menu_open {
+    width: 100vw;
   }
 
   .header__burger {
-    display: flex;
+    display: block;
   }
 }
 
