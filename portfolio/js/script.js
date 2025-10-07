@@ -46,7 +46,7 @@ faqDetailes.forEach(faqDetail => faqDetail.addEventListener('toggle', function(e
 
 burgerBtn.addEventListener('click', function(e) {
   menu.classList.toggle('header__menu_open');
-  document.body.style.overflowY = 'hidden';
+  document.documentElement.style.overflowY = 'hidden';
   burgerLines[0].classList.toggle('header__burger-line1_open');
   burgerLines[1].classList.toggle('header__burger-line2_open');
 });
@@ -54,7 +54,7 @@ burgerBtn.addEventListener('click', function(e) {
 menu.addEventListener('click', function(e) {
   if (e.target.classList.contains('header__link')) {
     menu.classList.remove('header__menu_open');
-    document.body.style.overflow = 'auto';
+    document.documentElement.style.overflow = 'auto';
     burgerLines[0].classList.remove('header__burger-line1_open');
     burgerLines[1].classList.remove('header__burger-line2_open');
   }
