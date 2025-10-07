@@ -13,7 +13,7 @@ const portfolioSlider = document.querySelector('.portfolio__slider');
 
 // set default open details
 let openSummaryId = localStorage.getItem('openSummaryId');
-console.log(openSummaryId)
+
 if (!openSummaryId) {
   const firstDetailElement = faqList.querySelector('.faq__details');
   firstDetailElement.setAttribute('open', '');
@@ -43,10 +43,9 @@ faqDetailes.forEach(faqDetail => faqDetail.addEventListener('toggle', function(e
 }));
 
 // burger menu
-
 burgerBtn.addEventListener('click', function(e) {
   menu.classList.toggle('header__menu_open');
-  document.body.style.overflowY = 'hidden';
+  document.documentElement.style.overflowY = 'hidden';
   burgerLines[0].classList.toggle('header__burger-line1_open');
   burgerLines[1].classList.toggle('header__burger-line2_open');
 });
@@ -54,7 +53,7 @@ burgerBtn.addEventListener('click', function(e) {
 menu.addEventListener('click', function(e) {
   if (e.target.classList.contains('header__link')) {
     menu.classList.remove('header__menu_open');
-    document.body.style.overflow = 'auto';
+    document.documentElement.style.overflow = 'auto';
     burgerLines[0].classList.remove('header__burger-line1_open');
     burgerLines[1].classList.remove('header__burger-line2_open');
   }
@@ -80,19 +79,7 @@ let scrollPosition = 0;
 
 cardList.addEventListener('click', function(e) {
   if (e.target.classList.contains('card__button')) {
-    popupElement.classList.add('popup_open');
-    popupElement.setAttribute('aria-hidden', 'false');
-    popupElement.setAttribute('aria-modal', 'true');
-    popupElement.querySelector('input').focus();
-
-    scrollPosition = window.scrollY;
-    console.log(scrollPosition)
-    document.body.style.position = 'fixed';
-    document.body.style.top = `-${scrollPosition}px`;
-    console.log(document.body.style.top )
-    document.body.style.left = '0';
-    document.body.style.right = '0';
-    document.body.style.overflow = 'hidden';
+    openPopup();
   }
 });
 
@@ -100,7 +87,43 @@ popupElement.addEventListener('click', function(e) {
   if (!e.target.classList.contains('popup__block')) {
      closePopup();
   }
-})
+});
+
+function trapFocus(container) {
+  const focusableSelectors = [
+    'a[href]', 'area[href]', 'input:not([disabled])',
+    'select:not([disabled])', 'textarea:not([disabled])',
+    'button:not([disabled])', 'iframe', 'object', 'embed',
+    '[tabindex]:not([tabindex="-1"])', '[contenteditable]'
+  ];
+  const focusableElements = container.querySelectorAll(focusableSelectors.join(','));
+  const first = focusableElements[0];
+  const last = focusableElements[focusableElements.length - 1];
+
+  first.focus();
+
+  container.addEventListener('keydown', function(e) {
+    if (e.key === 'Tab') {
+      if (e.shiftKey) {
+        // Shift + Tab
+        if (document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else {
+        // Tab
+        if (document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    } else if (e.key === 'Escape') {
+      // Закрытие модалки по Esc
+      modal.hidden = true;
+      openBtn.focus();
+    }
+  });
+}
 
 popupCloseBtn.addEventListener('click', closePopup);
 
@@ -119,6 +142,24 @@ function closePopup() {
     top: scrollPosition,
     behavior: 'instant'
   });
+}
+
+function openPopup() {
+  popupElement.classList.add('popup_open');
+  popupElement.setAttribute('aria-hidden', 'false');
+  popupElement.setAttribute('aria-modal', 'true');
+  popupElement.querySelector('input').focus();
+
+  scrollPosition = window.scrollY;
+  console.log(scrollPosition)
+  document.body.style.position = 'fixed';
+  document.body.style.top = `-${scrollPosition}px`;
+  console.log(document.body.style.top )
+  document.body.style.left = '0';
+  document.body.style.right = '0';
+  document.body.style.overflow = 'hidden';
+
+  trapFocus(popupElement);
 }
 
 // slider
