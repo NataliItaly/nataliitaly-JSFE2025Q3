@@ -4,6 +4,14 @@
       color: var(--color-white);
     }
 
+    .hero__scroll:hover {
+      color: var(--color-white);
+    }
+
+    .hero__scroll:hover .hero__scroll-icon path {
+      stroke: var(--color-white);
+    }
+
     .card:hover {
       border-color: var(--color-black);
     }

@@ -342,16 +342,15 @@ button {
   gap: 0.8rem;
   transition: 0.3s ease-in;
   cursor: pointer;
+  color: var(--color-white);
 }
 
 .hero__scroll-icon {
-  color: var(--color-white);
   width: 2.4rem;
   height: 2.4rem;
   display: flex;
   justify-content: center;
   align-items: center;
-  /*background: url(../images/icons/arrow-down.svg) no-repeat center / 1.4rem;*/
 }
 
 .hero__scroll-icon path {
