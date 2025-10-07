@@ -413,19 +413,31 @@ margin-left: 2rem;
 
 .portfolio__slider-wrapper {
   overflow: hidden;
+  width: 100%;
+  position: relative;
 }
 
 .portfolio__slider {
-  display: flex;
+  /* display: flex;
   justify-content: center;
   gap: 2rem;
   position: relative;
   transition: 1s ease-in-out;
-  /*left: -26rem;*/
-  /*left: -18.05vw;*/
   overflow-x: scroll;
   scrollbar-width: none;
   -ms-overflow-style: none;
+  scroll-behavior: smooth; */
+   display: flex;
+  gap: 2rem;
+  overflow-x: scroll;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  transition: 1s ease-in-out;
+  min-width: max-content;
+  margin: 0 auto;
+
+  position: relative;
 }
 
 .portfolio__slide-img {
