@@ -163,11 +163,9 @@ function openPopup() {
 }
 
 // slider
-const leftHover = window.innerWidth * 0.3;
+/*const leftHover = window.innerWidth * 0.3;
 const rightHover = window.innerWidth * 0.7;
 let scrollInterval = null;
-//console.log(window.innerWidth)
-//console.log(leftHover)
 
 function startScroll(direction) {
   stopScroll();
@@ -187,7 +185,6 @@ function stopScroll() {
 }
 
 portfolioSliderWrapper.addEventListener('mouseover', function(e) {
-  //console.log(e.clientX)
   console.log('mouseover')
   if (e.clientX <= leftHover) {
     startScroll('left');
@@ -198,6 +195,64 @@ portfolioSliderWrapper.addEventListener('mouseover', function(e) {
   else if (e.clientX > leftHover || e.clientX < rightHover) {
     stopScroll();
     return;
+  }
+});
+
+portfolioSliderWrapper.addEventListener('mouseleave', stopScroll);*/
+
+const leftHover = window.innerWidth * 0.3;
+const rightHover = window.innerWidth * 0.7;
+let scrollInterval = null;
+
+console.log(window.innerWidth)
+console.log('offsetWidth', portfolioSlider.offsetWidth)
+console.log('clientWidth', portfolioSlider.clientWidth)
+console.log('scrollWidth', portfolioSlider.scrollWidth)
+
+function setOffsetTranslate() {
+  const offsetTranslate = (portfolioSlider.scrollWidth - window.innerWidth) / 2;
+  console.log(offsetTranslate)
+  portfolioSlider.style.left = `-${offsetTranslate}px`
+}
+
+setOffsetTranslate()
+window.addEventListener('resize', function(e) {
+  setOffsetTranslate()
+});
+
+
+
+
+function startScroll(direction) {
+  stopScroll();
+  scrollInterval = setInterval(() => {
+    if (direction === 'left') {
+      portfolioSlider.style.transform += 'translateX(-10px)';
+      //portfolioSlider.style.left += '-10px';
+    } else if (direction === 'right') {
+      portfolioSlider.style.transform += 'translateX(10px)';     //.right += 10;
+      //portfolioSlider.style.right += '10px';
+
+    }
+  }, 16); // ~60fps
+}
+
+function stopScroll() {
+  if (scrollInterval !== null) {
+    clearInterval(scrollInterval);
+    scrollInterval = null;
+  }
+}
+
+portfolioSliderWrapper.addEventListener('mouseover', function (e) {
+  const mouseX = e.clientX;
+  console.log('mouse')
+  if (mouseX <= leftHover) {
+    startScroll('left');
+  } else if (mouseX >= rightHover) {
+    startScroll('right');
+  } else {
+    stopScroll();
   }
 });
 
