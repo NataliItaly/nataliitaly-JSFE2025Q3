@@ -253,7 +253,7 @@ button {
   line-height: 9.166vw;
   margin-bottom: 4rem;
 }
-/*font-size: calc(24px + 16 * ((100vw - 320px) / (1280 - 320)));*/
+
 .hero__subtitle {
   font-family: "Oswald", sans-serif;
   font-weight: 400;
@@ -418,22 +418,14 @@ margin-left: 2rem;
 }
 
 .portfolio__slider {
-  /* display: flex;
-  justify-content: center;
-  gap: 2rem;
-  position: relative;
-  transition: 1s ease-in-out;
-  overflow-x: scroll;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  scroll-behavior: smooth; */
-   display: flex;
+  display: flex;
   gap: 2rem;
   overflow-x: scroll;
   scroll-behavior: smooth;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  transition: 1s linear;
+  will-change: left;
+  transition: 0.3s linear;
   min-width: max-content;
   margin: 0 auto;
   position: relative;

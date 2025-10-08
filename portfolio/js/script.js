@@ -118,7 +118,7 @@ function trapFocus(container) {
         }
       }
     } else if (e.key === 'Escape') {
-      // Закрытие модалки по Esc
+      // close with Escape
       modal.hidden = true;
       openBtn.focus();
     }
@@ -163,51 +163,10 @@ function openPopup() {
 }
 
 // slider
-/*const leftHover = window.innerWidth * 0.3;
-const rightHover = window.innerWidth * 0.7;
-let scrollInterval = null;
-
-function startScroll(direction) {
-  stopScroll();
-
-   scrollInterval = setInterval(() => {
-    if (direction === 'left') {
-      portfolioSlider.scrollLeft -= 10;
-    } else if (direction === 'right') {
-      portfolioSlider.scrollLeft += 10;
-    }
-  }, 16);
-}
-
-function stopScroll() {
-  clearInterval(scrollInterval);
-  scrollInterval = null;
-}
-
-portfolioSliderWrapper.addEventListener('mouseover', function(e) {
-  console.log('mouseover')
-  if (e.clientX <= leftHover) {
-    startScroll('left');
-  }
-  else if (e.clientX >= rightHover) {
-    startScroll('right');
-  }
-  else if (e.clientX > leftHover || e.clientX < rightHover) {
-    stopScroll();
-    return;
-  }
-});
-
-portfolioSliderWrapper.addEventListener('mouseleave', stopScroll);*/
 
 const leftHover = window.innerWidth * 0.3; // place of the screen where fire event on the left
 const rightHover = window.innerWidth * 0.7; // place of the screen where fire event on the right
 let scrollInterval = null;
-
-console.log('window innerWidth', window.innerWidth)
-//console.log('offsetWidth', portfolioSlider.offsetWidth)
-//console.log('clientWidth', portfolioSlider.clientWidth)
-console.log('scrollWidth', portfolioSlider.scrollWidth)
 
 function calcOffsetTranslate() {
   return (portfolioSlider.scrollWidth - window.innerWidth) / 2;
@@ -226,42 +185,41 @@ window.addEventListener('resize', function(e) {
 });
 
 let translatedValue = offsetLimit;
+let scrollAnimationFrame;
 
 function startScroll(direction) {
   stopScroll();
-  const offsetValue = 200;
-  scrollInterval = setInterval(() => {
+  const minLeft = 0;
+  const maxLeft = portfolioSlider.scrollWidth - window.innerWidth;
+  const step = 100;
+
+  function scrollStep () {
+    const currentLeft = parseFloat(getComputedStyle(portfolioSlider).left);
 
     if (direction === 'left') {
-      const currentLeft = parseFloat(getComputedStyle(portfolioSlider).left);
-      translatedValue = currentLeft + offsetValue;
-      if (translatedValue >= 0 ) {
-        console.log('stop left')
+      translatedValue = currentLeft + step;
+      if (translatedValue >= minLeft) {
+        portfolioSlider.style.left = `${minLeft}px`;
         return;
       }
-      portfolioSlider.style.left = `${currentLeft + offsetValue}px`;
+      portfolioSlider.style.left = `${translatedValue}px`;
       console.log('left', portfolioSlider.style.left)
     } else if (direction === 'right') {
-      const currentLeft = parseFloat(getComputedStyle(portfolioSlider).left);
-      console.log('current left', currentLeft)
-      translatedValue = currentLeft - offsetValue;
-      if (Math.abs(translatedValue) >= (portfolioSlider.scrollWidth - window.innerWidth)) {
-        console.log('stop right')
+      translatedValue = currentLeft - step;
+      if (Math.abs(translatedValue) >= maxLeft) {
+        portfolioSlider.style.left = `-${maxLeft}px`;
         return;
       }
-      portfolioSlider.style.left = `${currentLeft - offsetValue}px`;
-      console.log('rigth', portfolioSlider.style.left)
-      //.right += 10;
+      portfolioSlider.style.left = `${translatedValue}px`;
     }
-    translatedValue += offsetValue;
-  }, 16); // ~60fps
+    scrollAnimationFrame = requestAnimationFrame(scrollStep);
+  }
+  scrollAnimationFrame = requestAnimationFrame(scrollStep);
+
 }
 
 function stopScroll() {
-  if (scrollInterval !== null) {
-    clearInterval(scrollInterval);
-    scrollInterval = null;
-  }
+  cancelAnimationFrame(scrollAnimationFrame);
 }
 
 portfolioSliderWrapper.addEventListener('mouseover', function (e) {
