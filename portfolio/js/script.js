@@ -166,7 +166,8 @@ function openPopup() {
 
 const leftHover = window.innerWidth * 0.3; // place of the screen where fire event on the left
 const rightHover = window.innerWidth * 0.7; // place of the screen where fire event on the right
-let scrollInterval = null;
+const minLeft = 0;
+const maxLeft = portfolioSlider.scrollWidth - window.innerWidth;
 
 function calcOffsetTranslate() {
   return (portfolioSlider.scrollWidth - window.innerWidth) / 2;
@@ -189,8 +190,7 @@ let scrollAnimationFrame;
 
 function startScroll(direction) {
   stopScroll();
-  const minLeft = 0;
-  const maxLeft = portfolioSlider.scrollWidth - window.innerWidth;
+
   const step = 100;
 
   function scrollStep () {
@@ -215,7 +215,6 @@ function startScroll(direction) {
     scrollAnimationFrame = requestAnimationFrame(scrollStep);
   }
   scrollAnimationFrame = requestAnimationFrame(scrollStep);
-
 }
 
 function stopScroll() {
@@ -237,3 +236,45 @@ portfolioSliderWrapper.addEventListener('mouseover', function (e) {
 });
 
 portfolioSliderWrapper.addEventListener('mouseleave', stopScroll);
+
+// on mobile
+let touchStartX = 0;
+let touchEndX = 0;
+let translateX = 0;
+
+function updateSliderPosition() {
+  // limit moving
+  translateX = Math.max(Math.min(translateX, minLeft), maxLeft);
+
+  portfolioSlider.style.transform = `translateX(${translateX}px)`;
+}
+
+// start touch
+portfolioSlider.addEventListener('touchstart', (e) => {
+  touchStartX = e.touches[0].clientX;
+}, { passive: true });
+
+// touch move
+portfolioSlider.addEventListener('touchmove', (e) => {
+  touchEndX = e.touches[0].clientX;
+}, { passive: true });
+
+// stop swiping
+portfolioSlider.addEventListener('touchend', () => {
+  const deltaX = touchEndX - touchStartX;
+
+  if (Math.abs(deltaX) > 30) { // min swipe length
+    if (deltaX > 0) {
+      // swipe to right → move to left
+      translateX += 300; // настрой шаг
+    } else {
+      // swipe to left → move to right
+      translateX -= 300;
+    }
+    updateSliderPosition();
+  }
+
+  // reset
+  touchStartX = 0;
+  touchEndX = 0;
+});
