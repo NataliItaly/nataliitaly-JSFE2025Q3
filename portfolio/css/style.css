@@ -433,10 +433,9 @@ margin-left: 2rem;
   scroll-behavior: smooth;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  transition: 1s ease-in-out;
+  transition: 1s linear;
   min-width: max-content;
   margin: 0 auto;
-
   position: relative;
 }
 
