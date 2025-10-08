@@ -162,7 +162,7 @@ function openPopup() {
   trapFocus(popupElement);
 }
 
-// slider
+// slider desktop
 
 const leftHover = window.innerWidth * 0.3; // place of the screen where fire event on the left
 const rightHover = window.innerWidth * 0.7; // place of the screen where fire event on the right
@@ -237,44 +237,45 @@ portfolioSliderWrapper.addEventListener('mouseover', function (e) {
 
 portfolioSliderWrapper.addEventListener('mouseleave', stopScroll);
 
-// on mobile
-let touchStartX = 0;
-let touchEndX = 0;
-let translateX = 0;
+// slider on mobile
+let startX = 0;
+let currentLeft = 0;
+let isDragging = false;
 
-function updateSliderPosition() {
-  // limit moving
-  translateX = Math.max(Math.min(translateX, minLeft), maxLeft);
-
-  portfolioSlider.style.transform = `translateX(${translateX}px)`;
+// get current left
+function getCurrentLeft() {
+  const leftStr = getComputedStyle(portfolioSlider).left;
+  return parseFloat(leftStr) || 0;
 }
 
-// start touch
+// limit left value
+function clamp(value, min, max) {
+  return Math.min(Math.max(value, min), max);
+}
+
 portfolioSlider.addEventListener('touchstart', (e) => {
-  touchStartX = e.touches[0].clientX;
+  startX = e.touches[0].clientX;
+  isDragging = true;
+  currentLeft = getCurrentLeft();
 }, { passive: true });
 
-// touch move
 portfolioSlider.addEventListener('touchmove', (e) => {
-  touchEndX = e.touches[0].clientX;
+  if (!isDragging) return;
+
+  const currentX = e.touches[0].clientX;
+  const deltaX = currentX - startX;
+
+  let newLeft = currentLeft + deltaX;
+
+  // limit over scrolling
+  const minLeft = -(portfolioSlider.scrollWidth - window.innerWidth);
+  const maxLeft = 0;
+
+  newLeft = clamp(newLeft, minLeft, maxLeft);
+
+  portfolioSlider.style.left = `${newLeft}px`;
 }, { passive: true });
 
-// stop swiping
 portfolioSlider.addEventListener('touchend', () => {
-  const deltaX = touchEndX - touchStartX;
-
-  if (Math.abs(deltaX) > 30) { // min swipe length
-    if (deltaX > 0) {
-      // swipe to right → move to left
-      translateX += 300; // настрой шаг
-    } else {
-      // swipe to left → move to right
-      translateX -= 300;
-    }
-    updateSliderPosition();
-  }
-
-  // reset
-  touchStartX = 0;
-  touchEndX = 0;
+  isDragging = false;
 });
