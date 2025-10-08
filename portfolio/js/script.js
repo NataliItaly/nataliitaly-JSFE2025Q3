@@ -13,6 +13,7 @@ const portfolioSlider = document.querySelector('.portfolio__slider');
 
 // set default open details
 let openSummaryId = localStorage.getItem('openSummaryId');
+console.log(openSummaryId)
 
 if (!openSummaryId) {
   const firstDetailElement = faqList.querySelector('.faq__details');
@@ -34,18 +35,17 @@ faqDetailes.forEach(faqDetail => faqDetail.addEventListener('toggle', function(e
         detail.removeAttribute('open');
       }
     });
-
     localStorage.setItem('openSummaryId', faqDetail.dataset.id)
-  }
-  else {
-    localStorage.removeItem('openSummaryId')
   }
 }));
 
+let isMenuOpen = false;
+
 // burger menu
 burgerBtn.addEventListener('click', function(e) {
+  isMenuOpen = !isMenuOpen;
   menu.classList.toggle('header__menu_open');
-  document.documentElement.style.overflowY = 'hidden';
+  document.documentElement.style.overflowY = isMenuOpen ? 'hidden' : 'auto';
   burgerLines[0].classList.toggle('header__burger-line1_open');
   burgerLines[1].classList.toggle('header__burger-line2_open');
 });
@@ -56,6 +56,7 @@ menu.addEventListener('click', function(e) {
     document.documentElement.style.overflow = 'auto';
     burgerLines[0].classList.remove('header__burger-line1_open');
     burgerLines[1].classList.remove('header__burger-line2_open');
+    isMenuOpen = !isMenuOpen;
   }
 });
 
