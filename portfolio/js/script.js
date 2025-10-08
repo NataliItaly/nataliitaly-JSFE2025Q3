@@ -13,7 +13,6 @@ const portfolioSlider = document.querySelector('.portfolio__slider');
 
 // set default open details
 let openSummaryId = localStorage.getItem('openSummaryId');
-console.log(openSummaryId)
 
 if (!openSummaryId) {
   const firstDetailElement = faqList.querySelector('.faq__details');
@@ -201,40 +200,60 @@ portfolioSliderWrapper.addEventListener('mouseover', function(e) {
 
 portfolioSliderWrapper.addEventListener('mouseleave', stopScroll);*/
 
-const leftHover = window.innerWidth * 0.3;
-const rightHover = window.innerWidth * 0.7;
+const leftHover = window.innerWidth * 0.3; // place of the screen where fire event on the left
+const rightHover = window.innerWidth * 0.7; // place of the screen where fire event on the right
 let scrollInterval = null;
 
-console.log(window.innerWidth)
-console.log('offsetWidth', portfolioSlider.offsetWidth)
-console.log('clientWidth', portfolioSlider.clientWidth)
+console.log('window innerWidth', window.innerWidth)
+//console.log('offsetWidth', portfolioSlider.offsetWidth)
+//console.log('clientWidth', portfolioSlider.clientWidth)
 console.log('scrollWidth', portfolioSlider.scrollWidth)
 
-function setOffsetTranslate() {
-  const offsetTranslate = (portfolioSlider.scrollWidth - window.innerWidth) / 2;
-  console.log(offsetTranslate)
-  portfolioSlider.style.left = `-${offsetTranslate}px`
+function calcOffsetTranslate() {
+  return (portfolioSlider.scrollWidth - window.innerWidth) / 2;
 }
 
-setOffsetTranslate()
+function applyOffsetTranslate(offset) {
+  portfolioSlider.style.left = `-${offset}px`;
+}
+
+const offsetLimit = calcOffsetTranslate();
+applyOffsetTranslate(offsetLimit);
+console.log('offsetLimit', offsetLimit)
+
 window.addEventListener('resize', function(e) {
-  setOffsetTranslate()
+  applyOffsetTranslate();
 });
 
-
-
+let translatedValue = offsetLimit;
 
 function startScroll(direction) {
   stopScroll();
+  const offsetValue = 200;
   scrollInterval = setInterval(() => {
-    if (direction === 'left') {
-      portfolioSlider.style.transform += 'translateX(-10px)';
-      //portfolioSlider.style.left += '-10px';
-    } else if (direction === 'right') {
-      portfolioSlider.style.transform += 'translateX(10px)';     //.right += 10;
-      //portfolioSlider.style.right += '10px';
 
+    if (direction === 'left') {
+      const currentLeft = parseFloat(getComputedStyle(portfolioSlider).left);
+      translatedValue = currentLeft + offsetValue;
+      if (translatedValue >= 0 ) {
+        console.log('stop left')
+        return;
+      }
+      portfolioSlider.style.left = `${currentLeft + offsetValue}px`;
+      console.log('left', portfolioSlider.style.left)
+    } else if (direction === 'right') {
+      const currentLeft = parseFloat(getComputedStyle(portfolioSlider).left);
+      console.log('current left', currentLeft)
+      translatedValue = currentLeft - offsetValue;
+      if (Math.abs(translatedValue) >= (portfolioSlider.scrollWidth - window.innerWidth)) {
+        console.log('stop right')
+        return;
+      }
+      portfolioSlider.style.left = `${currentLeft - offsetValue}px`;
+      console.log('rigth', portfolioSlider.style.left)
+      //.right += 10;
     }
+    translatedValue += offsetValue;
   }, 16); // ~60fps
 }
 
@@ -247,13 +266,15 @@ function stopScroll() {
 
 portfolioSliderWrapper.addEventListener('mouseover', function (e) {
   const mouseX = e.clientX;
-  console.log('mouse')
   if (mouseX <= leftHover) {
     startScroll('left');
+    portfolioSlider.style.cursor = 'pointer';
   } else if (mouseX >= rightHover) {
     startScroll('right');
+    portfolioSlider.style.cursor = 'pointer';
   } else {
     stopScroll();
+    portfolioSlider.style.cursor = 'auto';
   }
 });
 
