@@ -18,26 +18,39 @@ document.addEventListener("DOMContentLoaded", function () {
   soundsContainer.classList.add('sound');
 
   const soundsObj = [
-    { key: 'A', note: 'do', sound: '1.do' },
-    { key: 'S', note: 're', sound: '2.re' },
-    { key: 'D', note: 'mi', sound: '3.mi' },
-    { key: 'F', note: 'fa', sound: '4.fa' },
-    { key: 'G', note: 'sol', sound: '5.sol' },
-    { key: 'H', note: 'la', sound: '6.la' },
-    { key: 'J', note: 'si', sound: '7.si' },
+    { key: 'a', note: 'do', path: '1.do' },
+    { key: 's', note: 're', path: '2.re' },
+    { key: 'd', note: 'mi', path: '3.mi' },
+    { key: 'f', note: 'fa', path: '4.fa' },
+    { key: 'g', note: 'sol', path: '5.sol' },
+    { key: 'h', note: 'la', path: '6.la' },
+    { key: 'j', note: 'si', path: '7.si' },
   ];
 
   soundsObj.forEach((soundData) => {
     const soundButton = document.createElement("button");
-    soundButton.classList.add('sound__key')
+    soundButton.classList.add('sound__key');
+    soundButton.dataset.key = soundData.key;
     soundButton.innerHTML = `<span class="sound__note">${soundData.note}</span><span class="sound__char">${soundData.key}</span>`;
     soundsContainer.append(soundButton);
 
     soundButton.addEventListener("click", () => {
-      playSound(`./assets/audio/${soundData.sound}.mp3`);
+      playSound(`./assets/audio/${soundData.path}.mp3`);
       activateButton(soundButton);
     });
 
 
   });
+
+  window.addEventListener('keydown', function(e) {
+    const key = e.key;
+    console.log(key)
+    const musicPass = soundsObj.find(el => el.key === key).path;
+    const currentSoundKey = [...document.querySelectorAll('.sound__key')].find(btn => btn.dataset.key === key);
+    console.log(currentSoundKey)
+    playSound(`./assets/audio/${musicPass}.mp3`);
+    activateButton(currentSoundKey);
+  });
+  console.log(document.querySelectorAll('.sound__key'))
+  document.querySelectorAll('.sound__key').forEach(btn => console.log(btn.dataset.key))
 });

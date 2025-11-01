@@ -43,7 +43,7 @@ body {
   box-shadow: inset -5px -5px 0 rgb(76, 76, 76), inset -15px -15px 15px rgba(18, 18, 18, 0.6), inset 5px 5px 10px rgba(18, 18, 18, 0.6);
 }
 
-.sound__key:active {
+.sound__key.active, .sound__key:active {
   border: 5px solid #f8d824;
 }
 
