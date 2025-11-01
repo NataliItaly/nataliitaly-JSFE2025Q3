@@ -5,3 +5,37 @@
   border: none;
   list-style: none;
 }
+
+body {
+  background-color: rgb(18, 9, 22);
+  padding: 100px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.sound {
+  display: flex;
+  gap: 5px;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+.sound__key {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100px;
+  height: 500px;
+  padding: 20px;
+  background-color: antiquewhite;
+  border-radius: 5px;
+  box-shadow: 5px 5px 15px rgba(65, 64, 64, 0.7);
+}
+
+.sound__note {
+  text-transform: uppercase;
+}
