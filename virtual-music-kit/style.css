@@ -28,8 +28,8 @@ body {
   flex-direction: column;
   justify-content: flex-end;
   align-items: center;
-  width: 100px;
-  height: 500px;
+  width: 70px;
+  height: 350px;
   padding: 20px;
   background-color: antiquewhite;
   border-radius: 5px;
@@ -41,6 +41,10 @@ body {
 .sound__key:hover {
   background-color: #ffeaea;
   box-shadow: inset -5px -5px 0 rgb(76, 76, 76), inset -15px -15px 15px rgba(18, 18, 18, 0.6), inset 5px 5px 10px rgba(18, 18, 18, 0.6);
+}
+
+.sound__key:active {
+  border: 5px solid #f8d824;
 }
 
 .sound__note {
