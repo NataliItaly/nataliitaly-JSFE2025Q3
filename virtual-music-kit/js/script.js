@@ -1,3 +1,5 @@
+const pressedKeys = new Set();
+
 function playSound(soundFile) {
   const audio = new Audio(soundFile);
   audio.play();
@@ -44,13 +46,22 @@ document.addEventListener("DOMContentLoaded", function () {
 
   window.addEventListener('keydown', function(e) {
     const key = e.key;
-    console.log(key)
+    if (pressedKeys.has(key)) return;
+    pressedKeys.add(key);
+    console.log(pressedKeys)
     const musicPass = soundsObj.find(el => el.key === key).path;
+    if (!musicPass) return;
     const currentSoundKey = [...document.querySelectorAll('.sound__key')].find(btn => btn.dataset.key === key);
-    console.log(currentSoundKey)
+    if (!currentSoundKey) return;
+
     playSound(`./assets/audio/${musicPass}.mp3`);
     activateButton(currentSoundKey);
   });
-  console.log(document.querySelectorAll('.sound__key'))
-  document.querySelectorAll('.sound__key').forEach(btn => console.log(btn.dataset.key))
+
+  window.addEventListener('keyup', function(e) {
+    const key = e.key;
+    pressedKeys.delete(key);
+  });
+  //console.log(document.querySelectorAll('.sound__key'))
+  //document.querySelectorAll('.sound__key').forEach(btn => console.log(btn.dataset.key))
 });

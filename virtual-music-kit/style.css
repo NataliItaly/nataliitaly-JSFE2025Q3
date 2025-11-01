@@ -57,4 +57,5 @@ body {
 
 .sound__char {
   font-size: 20px;
+  text-transform: uppercase;
 }
