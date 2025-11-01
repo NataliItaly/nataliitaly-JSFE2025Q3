@@ -1,3 +1,13 @@
+function playSound(soundFile) {
+  const audio = new Audio(soundFile);
+  audio.play();
+}
+
+function activateButton(button) {
+  button.classList.add("active");
+  setTimeout(() => button.classList.remove("active"), 200);
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   const container = document.createElement("div");
   document.body.append(container);
@@ -8,13 +18,13 @@ document.addEventListener("DOMContentLoaded", function () {
   soundsContainer.classList.add('sound');
 
   const soundsObj = [
-    { key: 'A', note: 'do', sound: '1.do.mp3' },
-    { key: 'S', note: 're', sound: '2.re.mp3' },
-    { key: 'D', note: 'mi', sound: '3.mi.mp3' },
-    { key: 'F', note: 'fa', sound: '4.fa.mp3' },
-    { key: 'G', note: 'sol', sound: '5.sol.mp3' },
-    { key: 'H', note: 'la', sound: '6.la.mp3' },
-    { key: 'J', note: 'si', sound: '7.si.mp3' },
+    { key: 'A', note: 'do', sound: '1.do' },
+    { key: 'S', note: 're', sound: '2.re' },
+    { key: 'D', note: 'mi', sound: '3.mi' },
+    { key: 'F', note: 'fa', sound: '4.fa' },
+    { key: 'G', note: 'sol', sound: '5.sol' },
+    { key: 'H', note: 'la', sound: '6.la' },
+    { key: 'J', note: 'si', sound: '7.si' },
   ];
 
   soundsObj.forEach((soundData) => {
@@ -24,7 +34,7 @@ document.addEventListener("DOMContentLoaded", function () {
     soundsContainer.append(soundButton);
 
     soundButton.addEventListener("click", () => {
-      playSound(soundData.sound);
+      playSound(`./assets/audio/${soundData.sound}.mp3`);
       activateButton(soundButton);
     });
 
