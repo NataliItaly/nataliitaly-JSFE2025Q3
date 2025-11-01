@@ -7,7 +7,7 @@
 }
 
 body {
-  background-color: rgb(18, 9, 22);
+  background-color: rgb(18, 18, 18);
   padding: 100px;
 }
 
@@ -33,10 +33,18 @@ body {
   padding: 20px;
   background-color: antiquewhite;
   border-radius: 5px;
-  box-shadow: 5px 5px 15px rgba(65, 64, 64, 0.7);
+  box-shadow: inset -5px -5px 0 rgb(76, 76, 76), inset -10px -10px 15px rgba(18, 18, 18, 0.6), inset 2px 2px 7px rgba(18, 18, 18, 0.6);
   cursor: pointer;
 }
 
 .sound__note {
+  font-family: "Condiment", cursive;
+  font-size: 28px;
+  font-weight: 400;
+  font-style: normal;
   text-transform: uppercase;
+}
+
+.sound__char {
+  font-size: 20px;
 }
