@@ -33,8 +33,14 @@ body {
   padding: 20px;
   background-color: antiquewhite;
   border-radius: 5px;
-  box-shadow: inset -5px -5px 0 rgb(76, 76, 76), inset -10px -10px 15px rgba(18, 18, 18, 0.6), inset 2px 2px 7px rgba(18, 18, 18, 0.6);
+  box-shadow: inset -5px -5px 0 rgb(76, 76, 76), inset -10px -10px 15px rgba(18, 18, 18, 0.6), inset 1px 1px 3px rgba(18, 18, 18, 0.6);
   cursor: pointer;
+  transition: 0.3s;
+}
+
+.sound__key:hover {
+  background-color: #ffeaea;
+  box-shadow: inset -5px -5px 0 rgb(76, 76, 76), inset -15px -15px 15px rgba(18, 18, 18, 0.6), inset 5px 5px 10px rgba(18, 18, 18, 0.6);
 }
 
 .sound__note {
