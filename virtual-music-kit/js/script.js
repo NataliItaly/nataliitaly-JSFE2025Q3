@@ -1,5 +1,7 @@
 const pressedKeys = new Set();
 const registeredSounds = ['a', 's', 'd', 'f', 'g', 'h', 'j'];
+let isKeyChange = false;
+let isPopupOpen = false;
 
 function playSound(soundFile) {
   const audio = new Audio(soundFile);
@@ -8,7 +10,7 @@ function playSound(soundFile) {
 
 function activateButton(button) {
   button.classList.add("active");
-  setTimeout(() => button.classList.remove("active"), 200);
+  setTimeout(() => button.classList.remove("active"), 500);
 }
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -20,7 +22,7 @@ document.addEventListener("DOMContentLoaded", function () {
   container.append(soundsContainer);
   soundsContainer.classList.add('sound');
 
-  const soundsObj = [
+  const soundsArr = [
     { key: 'a', note: 'do', path: '1.do' },
     { key: 's', note: 're', path: '2.re' },
     { key: 'd', note: 'mi', path: '3.mi' },
@@ -30,19 +32,19 @@ document.addEventListener("DOMContentLoaded", function () {
     { key: 'j', note: 'si', path: '7.si' },
   ];
 
-  soundsObj.forEach((soundData) => {
+  soundsArr.forEach((soundData) => {
     const soundWrapper = document.createElement('div');
     soundWrapper.classList.add('sound__wrapper');
-    soundWrapper.dataset.key = soundData.key;
+    soundWrapper.dataset.note = soundData.note;
 
     const soundButton = document.createElement("button");
     soundButton.classList.add('sound__key');
-    soundButton.dataset.key = soundData.key;
+    soundButton.dataset.note = soundData.note;
     soundButton.innerHTML = `<span class="sound__note">${soundData.note}</span><span class="sound__char">${soundData.key}</span>`;
 
     const soundEditBtn = document.createElement('button');
     soundEditBtn.classList.add('sound__edit-btn');
-    soundEditBtn.dataset.key = soundData.key;
+    soundEditBtn.dataset.note = soundData.note;
     soundEditBtn.innerHTML = `Edit <br> <span class="sound__note--sm">${soundData.note}</span>`
 
     soundWrapper.append(soundButton);
@@ -56,7 +58,7 @@ document.addEventListener("DOMContentLoaded", function () {
         activateButton(soundButton);
       }
       else if (e.target.closest('.sound__edit-btn')) {
-        const editedKey = soundData.key;
+        isPopupOpen = true;
         const popup = document.createElement('div');
         popup.classList.add('popup');
         const popupForm = document.createElement('form');
@@ -79,16 +81,28 @@ document.addEventListener("DOMContentLoaded", function () {
         popup.append(popupForm);
         document.body.append(popup);
 
-        popupForm.addEventListener('submit', function(e) {
-          e.preventDefault();
+        popupInput.addEventListener('input', function(e) {
           const inputValue = e.target.value;
-          if (!inputValue) return;
-          if (soundsObj.some(el => el.key === inputValue)) {
-            popupComment.textContent = 'This key is already taken. Choos another key';
+          console.log(inputValue)
+          console.log(soundsArr.find(el => el.key === inputValue))
+          if (soundsArr.some(el => el.key === inputValue)) {
+            popupComment.textContent = 'This key is already taken. Choose another key';
           }
           else {
+            popupComment.textContent = '';
+          }
+        });
+
+        popupForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const inputValue = popupInput.value;
+          console.log(inputValue)
+          console.log(soundsArr.find(el => el.key === inputValue))
+          if (!inputValue) return;
+          if (!soundsArr.some(el => el.key === inputValue)) {
+            isKeyChange = true;
             soundData.key = inputValue;
-            console.log(soundData)
+            console.log(soundsArr)
           }
         });
       }
@@ -96,17 +110,25 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   window.addEventListener('keydown', function(e) {
+    if (isPopupOpen) return;
     const key = e.key;
     if (pressedKeys.has(key)) return;
-    pressedKeys.add(key);
-    console.log(pressedKeys)
-    const musicPass = soundsObj.find(el => el.key === key).path;
-    if (!musicPass) return;
-    const currentSoundKey = [...document.querySelectorAll('.sound__key')].find(btn => btn.dataset.key === key);
-    if (!currentSoundKey) return;
 
-    playSound(`./assets/audio/${musicPass}.mp3`);
-    activateButton(currentSoundKey);
+    const  currentSoundObj= soundsArr.find(el => el.key === key);
+    if (!currentSoundObj) return;
+    else {
+      const musicPass = currentSoundObj.path;
+      const musicNote = currentSoundObj.note;
+      console.log(musicPass)
+      pressedKeys.add(key);
+      const currentSoundKey = [...document.querySelectorAll('.sound__key')].find(btn => btn.dataset.note === currentSoundObj.note);
+      console.log(currentSoundObj)
+      console.log('key', currentSoundKey)
+      if (!currentSoundKey) return;
+
+      playSound(`./assets/audio/${musicPass}.mp3`);
+      activateButton(currentSoundKey);
+    }
   });
 
   window.addEventListener('keyup', function(e) {
