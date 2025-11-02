@@ -1,4 +1,5 @@
 const pressedKeys = new Set();
+const registeredSounds = ['a', 's', 'd', 'f', 'g', 'h', 'j'];
 
 function playSound(soundFile) {
   const audio = new Audio(soundFile);
@@ -30,11 +31,22 @@ document.addEventListener("DOMContentLoaded", function () {
   ];
 
   soundsObj.forEach((soundData) => {
+    const soundWrapper = document.createElement('div');
+    soundWrapper.classList.add('sound__wrapper');
+
     const soundButton = document.createElement("button");
     soundButton.classList.add('sound__key');
     soundButton.dataset.key = soundData.key;
     soundButton.innerHTML = `<span class="sound__note">${soundData.note}</span><span class="sound__char">${soundData.key}</span>`;
-    soundsContainer.append(soundButton);
+
+    const soundEditBtn = document.createElement('button');
+    soundEditBtn.classList.add('sound__edit-btn');
+    soundButton.dataset.key = soundData.key;
+    soundEditBtn.innerHTML = `Edit <br> <span class="sound__note--sm">${soundData.note}</span>`
+
+    soundWrapper.append(soundButton);
+    soundWrapper.append(soundEditBtn);
+    soundsContainer.append(soundWrapper);
 
     soundButton.addEventListener("click", () => {
       playSound(`./assets/audio/${soundData.path}.mp3`);

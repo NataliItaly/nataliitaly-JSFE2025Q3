@@ -8,7 +8,7 @@
 
 body {
   background-color: rgb(18, 18, 18);
-  padding: 100px;
+  padding: 50px;
 }
 
 .container {
@@ -28,9 +28,10 @@ body {
   flex-direction: column;
   justify-content: flex-end;
   align-items: center;
-  width: 70px;
-  height: 350px;
+  width: 80px;
+  height: 400px;
   padding: 20px;
+  margin-bottom: 20px;
   background-color: antiquewhite;
   border-radius: 5px;
   box-shadow: inset -5px -5px 0 rgb(76, 76, 76), inset -10px -10px 15px rgba(18, 18, 18, 0.6), inset 1px 1px 3px rgba(18, 18, 18, 0.6);
@@ -55,7 +56,35 @@ body {
   text-transform: uppercase;
 }
 
+.sound__note--sm {
+  display: inline-block;
+  font-family: "Condiment", cursive;
+  font-size: 15px;
+  text-transform: uppercase;
+  margin-top: 5px;
+}
+
 .sound__char {
   font-size: 20px;
   text-transform: uppercase;
+}
+
+.sound__edit-btn {
+  width: 100%;
+  color: #616060;
+  background-color: #270127;
+  padding: 5px;
+  border-radius: 5px;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.sound__wrapper:hover .sound__key {
+  background-color: #ffeaea;
+  box-shadow: inset -5px -5px 0 rgb(76, 76, 76), inset -15px -15px 15px rgba(18, 18, 18, 0.6), inset 5px 5px 10px rgba(18, 18, 18, 0.6);
+}
+
+.sound__wrapper:hover .sound__edit-btn {
+  color: #fff;
+  background-color: purple;
 }
