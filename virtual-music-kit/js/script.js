@@ -39,12 +39,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const soundButton = document.createElement("button");
     soundButton.classList.add('sound__key');
-    soundButton.dataset.note = soundData.note;
     soundButton.innerHTML = `<span class="sound__note">${soundData.note}</span><span class="sound__char">${soundData.key}</span>`;
 
     const soundEditBtn = document.createElement('button');
     soundEditBtn.classList.add('sound__edit-btn');
-    soundEditBtn.dataset.note = soundData.note;
     soundEditBtn.innerHTML = `Edit <br> <span class="sound__note--sm">${soundData.note}</span>`
 
     soundWrapper.append(soundButton);
@@ -84,7 +82,6 @@ document.addEventListener("DOMContentLoaded", function () {
         popupInput.addEventListener('input', function(e) {
           const inputValue = e.target.value;
           console.log(inputValue)
-          console.log(soundsArr.find(el => el.key === inputValue))
           if (soundsArr.some(el => el.key === inputValue)) {
             popupComment.textContent = 'This key is already taken. Choose another key';
           }
@@ -102,7 +99,11 @@ document.addEventListener("DOMContentLoaded", function () {
           if (!soundsArr.some(el => el.key === inputValue)) {
             isKeyChange = true;
             soundData.key = inputValue;
-            console.log(soundsArr)
+            popup.remove();
+            const currentSoundWrapper = [...document.querySelectorAll('.sound__wrapper')].find(wrapper => wrapper.dataset.note === soundData.note);
+            console.log(currentSoundWrapper)
+            currentSoundWrapper.dataset.key = inputValue;
+            currentSoundWrapper.querySelector('.sound__char').textContent = inputValue;
           }
         });
       }
@@ -114,17 +115,16 @@ document.addEventListener("DOMContentLoaded", function () {
     const key = e.key;
     if (pressedKeys.has(key)) return;
 
-    const  currentSoundObj= soundsArr.find(el => el.key === key);
+    const currentSoundObj= soundsArr.find(el => el.key === key);
     if (!currentSoundObj) return;
     else {
       const musicPass = currentSoundObj.path;
-      const musicNote = currentSoundObj.note;
       console.log(musicPass)
       pressedKeys.add(key);
-      const currentSoundKey = [...document.querySelectorAll('.sound__key')].find(btn => btn.dataset.note === currentSoundObj.note);
+      const currentSoundWrapper = [...document.querySelectorAll('.sound__wrapper')].find(btn => btn.dataset.note === currentSoundObj.note);
       console.log(currentSoundObj)
-      console.log('key', currentSoundKey)
-      if (!currentSoundKey) return;
+      const currentSoundKey = currentSoundWrapper.querySelector('.sound__key');
+      if (!currentSoundWrapper) return;
 
       playSound(`./assets/audio/${musicPass}.mp3`);
       activateButton(currentSoundKey);
@@ -135,6 +135,4 @@ document.addEventListener("DOMContentLoaded", function () {
     const key = e.key;
     pressedKeys.delete(key);
   });
-  //console.log(document.querySelectorAll('.sound__key'))
-  //document.querySelectorAll('.sound__key').forEach(btn => console.log(btn.dataset.key))
 });
