@@ -33,6 +33,7 @@ document.addEventListener("DOMContentLoaded", function () {
   soundsObj.forEach((soundData) => {
     const soundWrapper = document.createElement('div');
     soundWrapper.classList.add('sound__wrapper');
+    soundWrapper.dataset.key = soundData.key;
 
     const soundButton = document.createElement("button");
     soundButton.classList.add('sound__key');
@@ -41,19 +42,57 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const soundEditBtn = document.createElement('button');
     soundEditBtn.classList.add('sound__edit-btn');
-    soundButton.dataset.key = soundData.key;
+    soundEditBtn.dataset.key = soundData.key;
     soundEditBtn.innerHTML = `Edit <br> <span class="sound__note--sm">${soundData.note}</span>`
 
     soundWrapper.append(soundButton);
     soundWrapper.append(soundEditBtn);
     soundsContainer.append(soundWrapper);
 
-    soundButton.addEventListener("click", () => {
-      playSound(`./assets/audio/${soundData.path}.mp3`);
-      activateButton(soundButton);
+    soundWrapper.addEventListener("click", (e) => {
+      console.log(e.currentTarget)
+      if (e.target.closest('.sound__key')) {
+        playSound(`./assets/audio/${soundData.path}.mp3`);
+        activateButton(soundButton);
+      }
+      else if (e.target.closest('.sound__edit-btn')) {
+        const editedKey = soundData.key;
+        const popup = document.createElement('div');
+        popup.classList.add('popup');
+        const popupForm = document.createElement('form');
+        popupForm.classList.add('popup__form');
+        const popupText = document.createElement('p');
+        popupText.classList.add('popup__text');
+        popupText.textContent = `Enter keyboard name to produce ${soundData.note} sound`;
+        const popupInput = document.createElement('input');
+        popupInput.type = 'text';
+        popupInput.required = true;
+        popupInput.classList.add('popup__input');
+        const popupComment = document.createElement('p');
+        popupComment.classList.add('popup__comment');
+        const popupBtn = document.createElement('button');
+        popupBtn.classList.add('popup__btn');
+        popupBtn.type = 'submit';
+        popupBtn.textContent = 'Done';
+
+        popupForm.append(popupText, popupInput, popupComment, popupBtn);
+        popup.append(popupForm);
+        document.body.append(popup);
+
+        popupForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const inputValue = e.target.value;
+          if (!inputValue) return;
+          if (soundsObj.some(el => el.key === inputValue)) {
+            popupComment.textContent = 'This key is already taken. Choos another key';
+          }
+          else {
+            soundData.key = inputValue;
+            console.log(soundData)
+          }
+        });
+      }
     });
-
-
   });
 
   window.addEventListener('keydown', function(e) {
