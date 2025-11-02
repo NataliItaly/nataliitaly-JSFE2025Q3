@@ -1,7 +1,18 @@
 const pressedKeys = new Set();
-const registeredSounds = ['a', 's', 'd', 'f', 'g', 'h', 'j'];
 let isKeyChange = false;
 let isPopupOpen = false;
+
+const soundsArr = JSON.parse(localStorage.getItem('soundsArr')) || [
+    { key: 'a', note: 'do', path: '1.do' },
+    { key: 's', note: 're', path: '2.re' },
+    { key: 'd', note: 'mi', path: '3.mi' },
+    { key: 'f', note: 'fa', path: '4.fa' },
+    { key: 'g', note: 'sol', path: '5.sol' },
+    { key: 'h', note: 'la', path: '6.la' },
+    { key: 'j', note: 'si', path: '7.si' },
+  ];
+
+
 
 function playSound(soundFile) {
   const audio = new Audio(soundFile);
@@ -22,16 +33,6 @@ document.addEventListener("DOMContentLoaded", function () {
   container.append(soundsContainer);
   soundsContainer.classList.add('sound');
 
-  const soundsArr = [
-    { key: 'a', note: 'do', path: '1.do' },
-    { key: 's', note: 're', path: '2.re' },
-    { key: 'd', note: 'mi', path: '3.mi' },
-    { key: 'f', note: 'fa', path: '4.fa' },
-    { key: 'g', note: 'sol', path: '5.sol' },
-    { key: 'h', note: 'la', path: '6.la' },
-    { key: 'j', note: 'si', path: '7.si' },
-  ];
-
   soundsArr.forEach((soundData) => {
     const soundWrapper = document.createElement('div');
     soundWrapper.classList.add('sound__wrapper');
@@ -50,7 +51,6 @@ document.addEventListener("DOMContentLoaded", function () {
     soundsContainer.append(soundWrapper);
 
     soundWrapper.addEventListener("click", (e) => {
-      console.log(e.currentTarget)
       if (e.target.closest('.sound__key')) {
         playSound(`./assets/audio/${soundData.path}.mp3`);
         activateButton(soundButton);
@@ -81,7 +81,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         popupInput.addEventListener('input', function(e) {
           const inputValue = e.target.value;
-          console.log(inputValue)
+
           if (soundsArr.some(el => el.key === inputValue)) {
             popupComment.textContent = 'This key is already taken. Choose another key';
           }
@@ -93,17 +93,18 @@ document.addEventListener("DOMContentLoaded", function () {
         popupForm.addEventListener('submit', function(e) {
           e.preventDefault();
           const inputValue = popupInput.value;
-          console.log(inputValue)
-          console.log(soundsArr.find(el => el.key === inputValue))
+
           if (!inputValue) return;
           if (!soundsArr.some(el => el.key === inputValue)) {
             isKeyChange = true;
             soundData.key = inputValue;
-            popup.remove();
+            localStorage.setItem('soundsArr', JSON.stringify(soundsArr));
             const currentSoundWrapper = [...document.querySelectorAll('.sound__wrapper')].find(wrapper => wrapper.dataset.note === soundData.note);
-            console.log(currentSoundWrapper)
             currentSoundWrapper.dataset.key = inputValue;
             currentSoundWrapper.querySelector('.sound__char').textContent = inputValue;
+            popup.remove();
+            isKeyChange = false;
+            isPopupOpen = false;
           }
         });
       }
@@ -116,6 +117,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (pressedKeys.has(key)) return;
 
     const currentSoundObj= soundsArr.find(el => el.key === key);
+    console.log('current sound object from keydown', currentSoundObj)
     if (!currentSoundObj) return;
     else {
       const musicPass = currentSoundObj.path;
