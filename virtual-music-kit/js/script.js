@@ -117,14 +117,11 @@ document.addEventListener("DOMContentLoaded", function () {
     if (pressedKeys.has(key)) return;
 
     const currentSoundObj= soundsArr.find(el => el.key === key);
-    console.log('current sound object from keydown', currentSoundObj)
     if (!currentSoundObj) return;
     else {
       const musicPass = currentSoundObj.path;
-      console.log(musicPass)
       pressedKeys.add(key);
       const currentSoundWrapper = [...document.querySelectorAll('.sound__wrapper')].find(btn => btn.dataset.note === currentSoundObj.note);
-      console.log(currentSoundObj)
       const currentSoundKey = currentSoundWrapper.querySelector('.sound__key');
       if (!currentSoundWrapper) return;
 
@@ -137,4 +134,71 @@ document.addEventListener("DOMContentLoaded", function () {
     const key = e.key;
     pressedKeys.delete(key);
   });
+
+  const sequenceWrapper = document.createElement('div');
+  sequenceWrapper.classList.add('sequence');
+  const sequenceList = document.createElement('ul');
+  sequenceList.classList.add('sequence__list');
+  const sequenceItem = document.createElement('li');
+  sequenceItem.classList.add('sequence__item');
+  const sequenceItemBlock = document.createElement('div');
+  sequenceItemBlock.classList.add('sequence__item-block');
+  const sequenceItemText = document.createElement('p');
+  sequenceItemText.classList.add('sequence__item-text');
+  sequenceItemText.textContent = `Do Re Mi Fa Sol`;
+  const sequencePlayBtn = document.createElement('button');
+  sequencePlayBtn.classList.add('sequence__play-btn');
+  sequencePlayBtn.innerHTML = '<span>&#9658;</span>'
+  const sequenceEditBtn = document.createElement('button');
+  sequenceEditBtn.classList.add('sequence__edit-btn');
+  sequenceEditBtn.innerHTML = '<span>&#9998;</span>'
+  const sequenceDeleteBtn = document.createElement('button');
+  sequenceDeleteBtn.classList.add('sequence__delete-btn');
+  sequenceDeleteBtn.innerHTML = '<span>&#10006;</span>';
+  sequenceItemBlock.append(sequenceItemText, sequencePlayBtn, sequenceEditBtn, sequenceDeleteBtn);
+  sequenceItem.append(sequenceItemBlock)
+  sequenceList.append(sequenceItem);
+
+  sequenceItem.addEventListener('click', function(e) {
+    console.log(e.target)
+    if (e.target.closest('.sequence__delete-btn')) {
+      this.remove();
+    }
+    if (e.target.closest('.sequence__edit-btn')) {
+      const sequenceEditWrapper = document.createElement('p');
+      sequenceEditWrapper.classList.add('sequence__edit-wrapper');
+      const sequenceItemInput = document.createElement('input');
+      sequenceItemInput.type = 'text';
+      sequenceItemInput.classList.add('sequence__item-input');
+      sequenceItemInput.value = sequenceItemText.textContent
+      const sequenceOkBtn = document.createElement('button');
+      sequenceOkBtn.classList.add('sequence__ok-btn');
+      sequenceOkBtn.innerHTML = '<span>&#10004;</span>'
+      sequenceEditWrapper.append(sequenceItemInput, sequenceOkBtn);
+      sequenceItemBlock.replaceWith(sequenceEditWrapper);
+
+      sequenceOkBtn.addEventListener('click', function(e) {
+        const newSequence = sequenceItemInput.value;
+        sequenceEditWrapper.replaceWith(sequenceItemBlock);
+        sequenceItemText.textContent = newSequence;
+      });
+    }
+
+
+  });
+
+  const sequenceBtn = document.createElement('button');
+  sequenceBtn.classList.add('sequence__btn');
+  sequenceBtn.innerHTML = '<span>Your sequences</span><span>&#9660;</span>';
+
+  sequenceWrapper.append(sequenceBtn, sequenceList)
+  document.body.append(sequenceWrapper);
 });
+
+/* <p>
+        <span>${soundsArr.do}</span>
+        <span>${soundsArr.re}</span>
+        <span>${soundsArr.mi}</span>
+        <span>${soundsArr.fa}</span>
+        <span>${soundsArr.sol}</span>
+      </p> */
