@@ -171,11 +171,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
   sequenceItem.append(createSequenceBlock('Do Re Mi Fa Sol'))
   sequenceList.append(sequenceItem);
+  if (sequenceList.innerHTML === '') {
+    sequenceList.textContent = "You don't have any sequence yet";
+  }
 
   sequenceItem.addEventListener('click', function(e) {
     console.log(e.target)
     if (e.target.closest('.sequence__delete-btn')) {
+      const list = e.target.closest('.sequence__list');
+      console.log(list);
       this.remove();
+      if (list.innerHTML === '') {
+        list.textContent = "You don't have any sequence yet";
+      }
       return;
     }
 
@@ -237,17 +245,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.body.append(sequenceWrapper);
 });
 
-/* sequencePlayBtn.addEventListener('click', function() {
 
-        const sequenceNotes = sequenceItemText.textContent.split(' ');
-        sequenceNotes.forEach(note => {
-          const musicPass = soundsArr.find(el => el.note === note.toLowerCase())?.path;
-          const currentSoundWrapper = [...document.querySelectorAll('.sound__wrapper')].find(btn => btn.dataset.note === currentSoundObj.note);
-          const currentSoundKey = currentSoundWrapper.querySelector('.sound__key');
-          playSound(`./assets/audio/${musicPass}.mp3`);
-          activateButton(currentSoundKey);
-        });
-      }); */
 
 /* <p>
         <span>${soundsArr.do}</span>
