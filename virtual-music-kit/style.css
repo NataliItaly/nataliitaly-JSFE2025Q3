@@ -215,6 +215,8 @@ button {
   word-spacing: 7px;
   text-transform: capitalize;
   background-color: inherit;
-  padding: 10px 0;
+  padding: 5px 0;
+  border-bottom: 1px solid #bcfe49;
+  outline: none;
 }
 
