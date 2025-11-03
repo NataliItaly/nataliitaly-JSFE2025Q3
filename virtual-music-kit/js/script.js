@@ -138,6 +138,10 @@ document.addEventListener("DOMContentLoaded", function () {
   const sequenceWrapper = document.createElement('div');
   sequenceWrapper.classList.add('sequence');
 
+  const sequenceTitle = document.createElement('h2');
+  sequenceTitle.classList.add('sequence__title');
+  sequenceTitle.innerHTML = '<span>Your sequences</span><span class="sequence__span">&#9660;</span>';
+
   const sequenceList = document.createElement('ul');
   sequenceList.classList.add('sequence__list');
 
@@ -237,11 +241,11 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-  const sequenceBtn = document.createElement('button');
-  sequenceBtn.classList.add('sequence__btn');
-  sequenceBtn.innerHTML = '<span>Your sequences</span><span>&#9660;</span>';
+  const sequenceAddBtn = document.createElement('button');
+  sequenceAddBtn.classList.add('sequence__add-btn');
+  sequenceAddBtn.innerHTML = 'Add new sequence <span class="sequence__span">+</span>';
 
-  sequenceWrapper.append(sequenceBtn, sequenceList)
+  sequenceWrapper.append(sequenceTitle, sequenceAddBtn, sequenceList)
   document.body.append(sequenceWrapper);
 });
 

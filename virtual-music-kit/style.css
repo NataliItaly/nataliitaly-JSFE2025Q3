@@ -153,9 +153,25 @@ button {
   top: 0;
   right: 0;
   width: 300px;
+  padding-top: 20px;
 }
 
-.sequence__btn {
+.sequence__title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Condiment", cursive;
+  word-spacing: 7px;
+  color: #fa03fa;
+  font-weight: 400;
+  padding: 0 20px;
+}
+
+.sequence__span {
+  font-size: 16px;
+}
+
+.sequence__add-btn {
   display: flex;
   justify-content: space-between;
   gap: 50px;
@@ -167,13 +183,21 @@ button {
   transition: 0.3s;
 }
 
-.sequence__btn:hover {
+.sequence__add-btn .sequence__span {
+  font-size: 30px;
+  line-height: 0.7;
+}
+
+.sequence__add-btn:hover {
   color: #bcfe49;
 }
 
 .sequence__list {
-  padding: 20px;
   color: #bcfe49;
+}
+
+.sequence__item {
+  padding: 20px 15px 20px 20px;
 }
 
 .sequence__item-block,
