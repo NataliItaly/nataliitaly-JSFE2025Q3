@@ -247,6 +247,33 @@ document.addEventListener("DOMContentLoaded", function () {
 
   sequenceWrapper.append(sequenceTitle, sequenceAddBtn, sequenceList)
   document.body.append(sequenceWrapper);
+
+  sequenceWrapper.addEventListener('click', function(e) {
+    if (e.target.closest('.sequence__add-btn')) {
+      const template = document.createElement('div');
+      template.classList.add('template');
+
+      for (let i = 0; i < 5; i += 1) {
+        const stringTemplate = document.createElement('p');
+        stringTemplate.classList.add('template__string');
+        template.append(stringTemplate);
+      }
+
+      const buttonsWrapper = document.createElement('div');
+      buttonsWrapper.classList.add('template__buttons');
+
+      for (let i = 0; i < soundsArr.length; i += 1) {
+        const soundKey = document.createElement('button');
+        soundKey.classList.add('template__key');
+        soundKey.dataset.note = soundsArr[i].note;
+        buttonsWrapper.append(soundKey);
+        console.log(soundsArr)
+      }
+
+      template.append(buttonsWrapper)
+      sequenceWrapper.append(template);
+    }
+  });
 });
 
 
