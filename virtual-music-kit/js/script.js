@@ -12,6 +12,8 @@ const soundsArr = JSON.parse(localStorage.getItem('soundsArr')) || [
     { key: 'j', note: 'si', path: '7.si' },
   ];
 
+const userSequenceList =  JSON.parse(localStorage.getItem('userList')) || ['Do Re Mi Fa Sol'];
+
 
 
 function playSound(soundFile) {
@@ -22,6 +24,103 @@ function playSound(soundFile) {
 function activateButton(button) {
   button.classList.add("active");
   setTimeout(() => button.classList.remove("active"), 500);
+}
+
+function createSequenceItem(text) {
+  const sequenceItem = document.createElement('li');
+  sequenceItem.classList.add('sequence__item');
+
+  const createSequenceBlock = (text) => {
+    const sequenceItemBlock = document.createElement('div');
+    sequenceItemBlock.classList.add('sequence__item-block');
+
+    const sequenceItemText = document.createElement('p');
+    sequenceItemText.classList.add('sequence__item-text');
+    sequenceItemText.textContent = text;
+    sequenceItemText.dataset.sequence = text; //.toLowerCase().replace(/\s+/g, '-');
+
+    const sequencePlayBtn = document.createElement('button');
+    sequencePlayBtn.classList.add('sequence__play-btn');
+    sequencePlayBtn.innerHTML = '<span>&#9658;</span>'
+
+    const sequenceEditBtn = document.createElement('button');
+    sequenceEditBtn.classList.add('sequence__edit-btn');
+    sequenceEditBtn.innerHTML = '<span>&#9998;</span>'
+
+    const sequenceDeleteBtn = document.createElement('button');
+    sequenceDeleteBtn.classList.add('sequence__delete-btn');
+    sequenceDeleteBtn.innerHTML = '<span>&#10006;</span>';
+
+    sequenceItemBlock.append(sequenceItemText, sequencePlayBtn, sequenceEditBtn, sequenceDeleteBtn);
+    return sequenceItemBlock;
+  }
+  sequenceItem.append(createSequenceBlock(text));
+
+  sequenceItem.addEventListener('click', function(e) {
+    console.log(e.target)
+    if (e.target.closest('.sequence__delete-btn')) {
+      const list = e.target.closest('.sequence__list');
+      const sequenceData = e.target.closest('.sequence__item').dataset.sequence
+      this.remove();
+      if (list.innerHTML === '') {
+        list.textContent = "You don't have any sequence yet";
+      }
+      return;
+    }
+
+    if (e.target.closest('.sequence__edit-btn')) {
+      const block = e.target.closest('.sequence__item-block');
+      const textEl = block.querySelector('.sequence__item-text');
+
+      const sequenceEditWrapper = document.createElement('p');
+      sequenceEditWrapper.classList.add('sequence__edit-wrapper');
+
+      const sequenceItemInput = document.createElement('input');
+      sequenceItemInput.type = 'text';
+      sequenceItemInput.classList.add('sequence__item-input');
+      sequenceItemInput.value = textEl.textContent;
+
+      const sequenceOkBtn = document.createElement('button');
+      sequenceOkBtn.classList.add('sequence__ok-btn');
+      sequenceOkBtn.innerHTML = '<span>&#10004;</span>'
+
+      sequenceEditWrapper.append(sequenceItemInput, sequenceOkBtn);
+      block.replaceWith(sequenceEditWrapper);
+      return;
+    }
+
+    if (e.target.closest('.sequence__ok-btn')) {
+      console.log('ok')
+      const sequenceEditWrapper = e.target.closest('.sequence__edit-wrapper');
+      const input = sequenceEditWrapper.querySelector('.sequence__item-input');
+      const newSequenceData = input.value.trim();
+      console.log('new sequence', newSequenceData)
+
+      const newBlock = createSequenceBlock(newSequenceData);
+      sequenceEditWrapper.replaceWith(newBlock);
+    }
+
+    if (e.target.closest('.sequence__play-btn')) {
+      const playBlock = e.target.closest('.sequence__item-block');
+      const sequenceNotes = playBlock.querySelector('.sequence__item-text').dataset.sequence.split('-');
+      console.log(sequenceNotes)
+      sequenceNotes.forEach((note, index) => {
+        const musicPass = soundsArr.find(el => el.note === note.toLowerCase())?.path;
+        console.log(musicPass)
+
+        setTimeout(() => {
+          playSound(`./assets/audio/${musicPass}.mp3`);
+          const currentSoundWrapper = [...document.querySelectorAll('.sound__wrapper')].find(btn => btn.dataset.note === note);
+          const currentSoundKey = currentSoundWrapper.querySelector('.sound__key');
+          activateButton(currentSoundKey);
+        }, index * 500);
+      });
+
+      return;
+    }
+  });
+
+  return sequenceItem;
 }
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -145,101 +244,14 @@ document.addEventListener("DOMContentLoaded", function () {
   const sequenceList = document.createElement('ul');
   sequenceList.classList.add('sequence__list');
 
-  const sequenceItem = document.createElement('li');
-  sequenceItem.classList.add('sequence__item');
-
-  const createSequenceBlock = (text) => {
-    const sequenceItemBlock = document.createElement('div');
-    sequenceItemBlock.classList.add('sequence__item-block');
-
-    const sequenceItemText = document.createElement('p');
-    sequenceItemText.classList.add('sequence__item-text');
-    sequenceItemText.textContent = text;
-    sequenceItemText.dataset.sequence = text.toLowerCase().replace(/\s+/g, '-');
-
-    const sequencePlayBtn = document.createElement('button');
-    sequencePlayBtn.classList.add('sequence__play-btn');
-    sequencePlayBtn.innerHTML = '<span>&#9658;</span>'
-
-    const sequenceEditBtn = document.createElement('button');
-    sequenceEditBtn.classList.add('sequence__edit-btn');
-    sequenceEditBtn.innerHTML = '<span>&#9998;</span>'
-
-    const sequenceDeleteBtn = document.createElement('button');
-    sequenceDeleteBtn.classList.add('sequence__delete-btn');
-    sequenceDeleteBtn.innerHTML = '<span>&#10006;</span>';
-
-    sequenceItemBlock.append(sequenceItemText, sequencePlayBtn, sequenceEditBtn, sequenceDeleteBtn);
-    return sequenceItemBlock;
+  if (userSequenceList.length > 0) {
+    userSequenceList.forEach(text => {
+      const sequenceItem = createSequenceItem(text);
+      sequenceList.append(sequenceItem);
+    });
+  } else {
+    sequenceList.innerHTML = `<p class="sequence__empty-list">You don't have any sequence yet</p>`;
   }
-
-  sequenceItem.append(createSequenceBlock('Do Re Mi Fa Sol'))
-  sequenceList.append(sequenceItem);
-  if (sequenceList.innerHTML === '') {
-    sequenceList.textContent = "You don't have any sequence yet";
-  }
-
-  sequenceItem.addEventListener('click', function(e) {
-    console.log(e.target)
-    if (e.target.closest('.sequence__delete-btn')) {
-      const list = e.target.closest('.sequence__list');
-      console.log(list);
-      this.remove();
-      if (list.innerHTML === '') {
-        list.textContent = "You don't have any sequence yet";
-      }
-      return;
-    }
-
-    if (e.target.closest('.sequence__edit-btn')) {
-      const block = e.target.closest('.sequence__item-block');
-      const textEl = block.querySelector('.sequence__item-text');
-
-      const sequenceEditWrapper = document.createElement('p');
-      sequenceEditWrapper.classList.add('sequence__edit-wrapper');
-
-      const sequenceItemInput = document.createElement('input');
-      sequenceItemInput.type = 'text';
-      sequenceItemInput.classList.add('sequence__item-input');
-      sequenceItemInput.value = textEl.textContent;
-
-      const sequenceOkBtn = document.createElement('button');
-      sequenceOkBtn.classList.add('sequence__ok-btn');
-      sequenceOkBtn.innerHTML = '<span>&#10004;</span>'
-
-      sequenceEditWrapper.append(sequenceItemInput, sequenceOkBtn);
-      block.replaceWith(sequenceEditWrapper);
-      return;
-    }
-
-    if (e.target.closest('.sequence__ok-btn')) {
-      console.log('ok')
-      const sequenceEditWrapper = e.target.closest('.sequence__edit-wrapper');
-      const input = sequenceEditWrapper.querySelector('.sequence__item-input');
-      const newSequenceData = input.value.trim();
-      console.log('new sequence', newSequenceData)
-
-      const newBlock = createSequenceBlock(newSequenceData);
-      sequenceEditWrapper.replaceWith(newBlock);
-    }
-
-    if (e.target.closest('.sequence__play-btn')) {
-      const playBlock = e.target.closest('.sequence__item-block');
-      const sequenceNotes = playBlock.querySelector('.sequence__item-text').dataset.sequence.split('-');
-      console.log(sequenceNotes)
-      sequenceNotes.forEach((note, index) => {
-        const musicPass = soundsArr.find(el => el.note === note.toLowerCase())?.path;
-        console.log(musicPass)
-
-        setTimeout(() => {
-          playSound(`./assets/audio/${musicPass}.mp3`);
-          const currentSoundWrapper = [...document.querySelectorAll('.sound__wrapper')].find(btn => btn.dataset.note === note);
-          const currentSoundKey = currentSoundWrapper.querySelector('.sound__key');
-          activateButton(currentSoundKey);
-        }, index * 500);
-      });
-    }
-  });
 
   const sequenceAddBtn = document.createElement('button');
   sequenceAddBtn.classList.add('sequence__add-btn');
@@ -250,6 +262,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
   sequenceWrapper.addEventListener('click', function(e) {
     if (e.target.closest('.sequence__add-btn')) {
+      const templateWrapper = document.createElement('div');
+      templateWrapper.classList.add('template__wrapper');
+
       const template = document.createElement('div');
       template.classList.add('template');
 
@@ -267,11 +282,43 @@ document.addEventListener("DOMContentLoaded", function () {
         soundKey.classList.add('template__key');
         soundKey.dataset.note = soundsArr[i].note;
         buttonsWrapper.append(soundKey);
-        console.log(soundsArr)
       }
 
-      template.append(buttonsWrapper)
-      sequenceWrapper.append(template);
+      const templateContent = document.createElement('div');
+      templateContent.classList.add('template__content');
+
+      const templateInput = document.createElement('input');
+      templateInput.classList.add('sequence__input', 'template__input');
+      templateInput.type = 'text';
+      templateInput.focus();
+
+      const templateAddBtn = document.createElement('button');
+      templateAddBtn.classList.add('template__add-btn');
+      templateAddBtn.innerHTML = '&#10003;';
+
+      template.append(buttonsWrapper);
+      templateContent.append(templateInput, templateAddBtn);
+      templateWrapper.append(template, templateContent);
+      sequenceWrapper.append(templateWrapper);
+    }
+
+    if (e.target.closest('.template__key')) {
+      const key = e.target.closest('.template__key').dataset.note;
+      const input = sequenceWrapper.querySelector('.template__input');
+      const newTemplate = [];
+      newTemplate.push(key);
+      input.value += ' ' + key;
+    }
+
+    if (e.target.closest('.template__add-btn')) {
+      const newSequenceText = sequenceWrapper.querySelector('.template__input').value.trim();
+
+      const newSequenceItem = createSequenceItem(newSequenceText);
+      sequenceWrapper.querySelector('.sequence__list').append(newSequenceItem);
+      sequenceWrapper.querySelector('.template__wrapper').remove();
+      userSequenceList.push(newSequenceText);
+      console.log(userSequenceList)
+      localStorage.setItem('userList', JSON.stringify(userSequenceList));
     }
   });
 });
