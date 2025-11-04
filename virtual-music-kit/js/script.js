@@ -1,11 +1,13 @@
 const pressedKeys = new Set();
-let isKeyChange = false;
 let isPopupOpen = false;
 let isEditing = false;
+let isKeyChange = false;
 
 import highlightNotes from './highlightNotes.js';
 import validateNotes from './validateNotes.js';
 import placeCaretAtEnd from './placeCaretAtEnd.js';
+import createElement from './createElement.js';
+import createButton from './createButton.js';
 
 const soundsArr = JSON.parse(localStorage.getItem('soundsArr')) || [
     { key: 'a', note: 'do', path: '1.do' },
@@ -32,37 +34,25 @@ function activateButton(button) {
 }
 
 function createEmptyList() {
-  const emptyList = document.createElement('p');
-  emptyList.classList.add('sequence__empty-list');
+  const emptyList = createElement('p', 'sequence__empty-list');
   emptyList.textContent = `You don't have any sequence yet`;
   return emptyList;
 }
 
 function createSequenceItem(id, text) {
-  const sequenceItem = document.createElement('li');
-  sequenceItem.classList.add('sequence__item');
+  const sequenceItem = createElement('li', 'sequence__item');
   sequenceItem.dataset.id = id;
 
   const createSequenceBlock = (text) => {
-    const sequenceItemBlock = document.createElement('div');
-    sequenceItemBlock.classList.add('sequence__item-block');
+    const sequenceItemBlock = createElement('div', 'sequence__item-block');
 
-    const sequenceItemText = document.createElement('p');
-    sequenceItemText.classList.add('sequence__item-text');
+    const sequenceItemText = createElement('p', 'sequence__item-text');
     sequenceItemText.textContent = text;
-    sequenceItemText.dataset.sequence = text; //.toLowerCase().replace(/\s+/g, '-');
+    sequenceItemText.dataset.sequence = text;
 
-    const sequencePlayBtn = document.createElement('button');
-    sequencePlayBtn.classList.add('sequence__play-btn');
-    sequencePlayBtn.innerHTML = '<span>&#9658;</span>'
-
-    const sequenceEditBtn = document.createElement('button');
-    sequenceEditBtn.classList.add('sequence__edit-btn');
-    sequenceEditBtn.innerHTML = '<span>&#9998;</span>'
-
-    const sequenceDeleteBtn = document.createElement('button');
-    sequenceDeleteBtn.classList.add('sequence__delete-btn');
-    sequenceDeleteBtn.innerHTML = '<span>&#10006;</span>';
+    const sequencePlayBtn = createButton('sequence__play-btn', 'button', '<span>&#9658;</span>');
+    const sequenceEditBtn = createButton('sequence__edit-btn', 'button', '<span>&#9998;</span>');
+    const sequenceDeleteBtn = createButton('sequence__delete-btn', 'button', '<span>&#10006;</span>');
 
     sequenceItemBlock.append(sequenceItemText, sequencePlayBtn, sequenceEditBtn, sequenceDeleteBtn);
     return sequenceItemBlock;
@@ -86,17 +76,13 @@ function createSequenceItem(id, text) {
       const block = e.target.closest('.sequence__item-block');
       const textEl = block.querySelector('.sequence__item-text');
 
-      const sequenceEditWrapper = document.createElement('p');
-      sequenceEditWrapper.classList.add('sequence__edit-wrapper');
+      const sequenceEditWrapper = createElement('p', 'sequence__edit-wrapper');
 
-      const sequenceItemInput = document.createElement('input');
+      const sequenceItemInput = createElement('input', 'sequence__item-input');
       sequenceItemInput.type = 'text';
-      sequenceItemInput.classList.add('sequence__item-input');
       sequenceItemInput.value = textEl.textContent;
 
-      const sequenceOkBtn = document.createElement('button');
-      sequenceOkBtn.classList.add('sequence__ok-btn');
-      sequenceOkBtn.innerHTML = '<span>&#10004;</span>'
+      const sequenceOkBtn = createButton('sequence__ok-btn', 'button', '<span>&#10004;</span>');
 
       sequenceEditWrapper.append(sequenceItemInput, sequenceOkBtn);
       block.replaceWith(sequenceEditWrapper);
@@ -124,7 +110,6 @@ function createSequenceItem(id, text) {
     }
 
     if (e.target.closest('.sequence__play-btn')) {
-      const playBlock = e.target.closest('.sequence__item-block');
       const currentId = e.target.closest('.sequence__item').dataset.id;
       const currentSequenceNotes = userSequenceList.find(el => el.id == currentId).text.split(' ');
       currentSequenceNotes.forEach((note, index) => {
@@ -146,26 +131,19 @@ function createSequenceItem(id, text) {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-  const container = document.createElement("div");
+  const container = createElement('div', 'container');
   document.body.append(container);
-  container.classList.add('container');
 
-  const soundsContainer = document.createElement("div");
+  const soundsContainer = createElement('div', 'sound');
   container.append(soundsContainer);
-  soundsContainer.classList.add('sound');
 
   soundsArr.forEach((soundData) => {
-    const soundWrapper = document.createElement('div');
-    soundWrapper.classList.add('sound__wrapper');
+    const soundWrapper = createElement('div', 'sound__wrapper');
     soundWrapper.dataset.note = soundData.note;
 
-    const soundButton = document.createElement("button");
-    soundButton.classList.add('sound__key');
-    soundButton.innerHTML = `<span class="sound__note">${soundData.note}</span><span class="sound__char">${soundData.key}</span>`;
+    const soundButton = createButton('sound__key', 'button', `<span class="sound__note">${soundData.note}</span><span class="sound__char">${soundData.key}</span>`);
 
-    const soundEditBtn = document.createElement('button');
-    soundEditBtn.classList.add('sound__edit-btn');
-    soundEditBtn.innerHTML = `Edit <br> <span class="sound__note--sm">${soundData.note}</span>`
+    const soundEditBtn = createButton('sound__edit-btn', 'button', `Edit <br> <span class="sound__note--sm">${soundData.note}</span>`);
 
     soundWrapper.append(soundButton);
     soundWrapper.append(soundEditBtn);
@@ -178,23 +156,15 @@ document.addEventListener("DOMContentLoaded", function () {
       }
       else if (e.target.closest('.sound__edit-btn')) {
         isPopupOpen = true;
-        const popup = document.createElement('div');
-        popup.classList.add('popup');
-        const popupForm = document.createElement('form');
-        popupForm.classList.add('popup__form');
-        const popupText = document.createElement('p');
-        popupText.classList.add('popup__text');
+        const popup = createElement('div', 'popup');
+        const popupForm = createElement('form', 'popup__form');
+        const popupText = createElement('p', 'popup__text');
         popupText.textContent = `Enter keyboard name to produce ${soundData.note} sound`;
-        const popupInput = document.createElement('input');
+        const popupInput = createElement('input', 'popup__input');
         popupInput.type = 'text';
         popupInput.required = true;
-        popupInput.classList.add('popup__input');
-        const popupComment = document.createElement('p');
-        popupComment.classList.add('popup__comment');
-        const popupBtn = document.createElement('button');
-        popupBtn.classList.add('popup__btn');
-        popupBtn.type = 'submit';
-        popupBtn.textContent = 'Done';
+        const popupComment = createElement('p', 'popup__comment');
+        const popupBtn = createButton('popup__btn', 'submit', 'Done');
 
         popupForm.append(popupText, popupInput, popupComment, popupBtn);
         popup.append(popupForm);
@@ -256,21 +226,16 @@ document.addEventListener("DOMContentLoaded", function () {
     pressedKeys.delete(key);
   });
 
-  const sequenceWrapper = document.createElement('div');
-  sequenceWrapper.classList.add('sequence');
+  const sequenceWrapper = createElement('div', 'sequence');
 
-  const sequenceTitle = document.createElement('h2');
-  sequenceTitle.classList.add('sequence__title');
+  const sequenceTitle = createElement('h2', 'sequence__title');
   sequenceTitle.innerHTML = '<span>Your sequences</span><span class="sequence__span">&#9660;</span>';
 
-  const sequenceAddBtn = document.createElement('button');
-  sequenceAddBtn.classList.add('sequence__add-btn');
-  sequenceAddBtn.innerHTML = 'Add new sequence <span class="sequence__span">+</span>';
+  const sequenceAddBtn = createButton('sequence__add-btn', 'button', 'Add new sequence <span class="sequence__span">+</span>');
 
   sequenceWrapper.append(sequenceTitle, sequenceAddBtn);
 
-  const sequenceList = document.createElement('ul');
-  sequenceList.classList.add('sequence__list');
+  const sequenceList = createElement('ul', 'sequence__list');
   sequenceWrapper.append(sequenceList);
 
   if (userSequenceList.length > 0) {
@@ -287,54 +252,42 @@ document.addEventListener("DOMContentLoaded", function () {
   sequenceWrapper.addEventListener('click', function(e) {
     if (e.target.closest('.sequence__add-btn')) {
       isEditing = true;
-      const templateWrapper = document.createElement('div');
-      templateWrapper.classList.add('template__wrapper');
+      const templateWrapper = createElement('div', 'template__wrapper');
 
-      const templateCloseBtn = document.createElement('button');
-      templateCloseBtn.classList.add('template__close-btn');
-      templateCloseBtn.innerHTML = '<span>&#10006;</span>';
+      const templateCloseBtn = createButton('template__close-btn', 'button', '<span>&#10006;</span>');
 
-      const template = document.createElement('div');
-      template.classList.add('template');
+      const template = createElement('div', 'template');
 
       for (let i = 0; i < 5; i += 1) {
-        const stringTemplate = document.createElement('p');
-        stringTemplate.classList.add('template__string');
+        const stringTemplate = createElement('p', 'template__string');
         template.append(stringTemplate);
       }
 
-      const buttonsWrapper = document.createElement('div');
-      buttonsWrapper.classList.add('template__buttons');
+      const buttonsWrapper = createElement('div', 'template__buttons');
 
-      const templateExplain = document.createElement('p');
-      templateExplain.classList.add('template__explain');
+      const templateExplain = createElement('p', 'template__explain');
       templateExplain.textContent = 'Choose music key and click on it';
       buttonsWrapper.append(templateExplain);
 
       for (let i = 0; i < soundsArr.length; i += 1) {
-        const soundKey = document.createElement('button');
-        soundKey.classList.add('template__key');
+        const soundKey = createButton('template__key', 'button', '');
         soundKey.dataset.note = soundsArr[i].note;
         buttonsWrapper.append(soundKey);
       }
 
-      const templateForm = document.createElement('form');
-      templateForm.classList.add('template__form');
+      const templateForm = createElement('form', 'template__form');
 
-      const templateLabel = document.createElement('label');
-      templateLabel.classList.add('template__label');
+      const templateLabel = createElement('label', 'template__label');
       templateLabel.textContent = 'Enter names of notes separated by whitespaces';
       templateLabel.htmlFor = 'template-input';
 
-      const templateInput = document.createElement('div');
-      templateInput.classList.add('template__input');
+      const templateInput = createElement('div', 'template__input');
       templateInput.id = 'template-input';
       templateInput.setAttribute('contenteditable', 'true');
       templateInput.setAttribute('data-placeholder', 'do re mi fa sol la si');
       templateInput.focus();
 
-      const templateLine = document.createElement('div');
-      templateLine.classList.add('template__line');
+      const templateLine = createElement('div', 'template__line');
 
       templateInput.addEventListener('input', function() {
         const text = templateInput.textContent;
@@ -350,9 +303,7 @@ document.addEventListener("DOMContentLoaded", function () {
         placeCaretAtEnd(templateInput);
       });
 
-      const templateAddBtn = document.createElement('button');
-      templateAddBtn.classList.add('template__add-btn');
-      templateAddBtn.innerHTML = '&#10003;';
+      const templateAddBtn = createButton('template__add-btn', 'submit', '&#10003;');
 
       template.append(buttonsWrapper);
       templateForm.append(templateLabel, templateInput, templateAddBtn, templateLine);
