@@ -267,6 +267,22 @@ button {
   position: relative;
 }
 
+.template__close-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: #680168;
+  font-size: 20px;
+  line-height: 0.9;
+  padding: 10px;
+  z-index: 10;
+  transition: 0.3s;
+}
+
+.template__close-btn:hover {
+  color: #fa03fa;
+}
+
 .template__wrapper {
   width: 100%;
   position: absolute;

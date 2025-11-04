@@ -286,6 +286,10 @@ document.addEventListener("DOMContentLoaded", function () {
       const templateWrapper = document.createElement('div');
       templateWrapper.classList.add('template__wrapper');
 
+      const templateCloseBtn = document.createElement('button');
+      templateCloseBtn.classList.add('template__close-btn');
+      templateCloseBtn.innerHTML = '<span>&#10006;</span>';
+
       const template = document.createElement('div');
       template.classList.add('template');
 
@@ -320,8 +324,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
       template.append(buttonsWrapper);
       templateContent.append(templateInput, templateAddBtn);
-      templateWrapper.append(template, templateContent);
+      templateWrapper.append(templateCloseBtn, template, templateContent);
       sequenceWrapper.append(templateWrapper);
+    }
+
+    if (e.target.closest('.template__close-btn')) {
+      const currentTemplate = e.target.closest('.template__wrapper');
+      currentTemplate.remove();
     }
 
     if (e.target.closest('.template__key')) {
