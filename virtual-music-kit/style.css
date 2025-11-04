@@ -9,7 +9,7 @@
 
 body {
   background-color: rgb(18, 18, 18);
-  padding: 50px;
+  padding: 50px 4vw;
 }
 
 button {
@@ -18,6 +18,9 @@ button {
 }
 
 .container {
+  display: flex;
+  justify-content: space-between;
+  gap: 50px;
   max-width: 1200px;
   margin: 0 auto;
 }
@@ -149,9 +152,6 @@ button {
 }
 
 .sequence {
-  position: absolute;
-  top: 0;
-  right: 0;
   width: 300px;
   padding-top: 20px;
 }
@@ -387,5 +387,42 @@ button {
 
 .template__add-btn:hover {
   color: #bcfe49;
+}
+
+@media (max-width: 965px) {
+  .container {
+    flex-direction: column-reverse;
+  }
+}
+
+@media (max-width: 700px) {
+  .sound__key {
+    width: 10vw;
+    height: 60vw;
+    padding: 20px 15px;
+  }
+
+  .sound__note {
+    font-size: 4vw;
+  }
+
+  .sound__note--sm {
+    font-size: 14px;
+  }
+
+  .sound__char {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  body {
+    padding: 30px 10px;
+  }
+  .sound__key {
+    width: 9vw;
+    height: 50vw;
+    padding: 20px 5px;
+  }
 }
 

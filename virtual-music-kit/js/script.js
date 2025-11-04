@@ -1,6 +1,7 @@
 const pressedKeys = new Set();
 let isKeyChange = false;
 let isPopupOpen = false;
+const allowdNotes = ['do', 're', 'mi', 'fa', 'sol', 'la', 'si'];
 
 const soundsArr = JSON.parse(localStorage.getItem('soundsArr')) || [
     { key: 'a', note: 'do', path: '1.do' },
@@ -282,7 +283,7 @@ document.addEventListener("DOMContentLoaded", function () {
     sequenceWrapper.append(createEmptyList());
   }
 
-  document.body.append(sequenceWrapper);
+  document.querySelector('.container').append(sequenceWrapper);
 
   sequenceWrapper.addEventListener('click', function(e) {
     if (e.target.closest('.sequence__add-btn')) {
