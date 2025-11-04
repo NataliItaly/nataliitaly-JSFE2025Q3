@@ -351,6 +351,10 @@ button {
   background-color: #680168;
 }
 
+.template__key.active::before {
+  background-color: #fa03fa;
+}
+
 .template__key:nth-of-type(2) {
   bottom: -4px;
 }
@@ -379,6 +383,10 @@ button {
   right: 5px;
 }
 
+.template__key.active {
+  background-color: #fa03fa;
+}
+
 .template__form {
   display: flex;
   flex-wrap: wrap;
@@ -398,9 +406,6 @@ button {
 .template__input {
   width: 240px;
   flex-grow: 1;
-  font-family: "Condiment", cursive;
-  font-size: 16px;
-  word-spacing: 7px;
   color: #bcfe49;
   text-transform: capitalize;
   background-color: inherit;
@@ -410,7 +415,9 @@ button {
   transition: 0.3s;
 }
 
-.template__input::placeholder {
+.template__input[contenteditable]:empty::before {
+  content: attr(data-placeholder);
+  color: #aaa;
   font-family: sans-serif;
   font-size: 12px;
   text-transform: none;
@@ -428,6 +435,24 @@ button {
 
 .template__add-btn:hover {
   color: #bcfe49;
+}
+
+.template__line {
+  width: 100%;
+  color: #bcfe49;
+  font-family: "Condiment", cursive;
+  font-size: 20px;
+  word-spacing: 7px;
+  text-transform: capitalize;
+  padding: 20px 10px 0;
+}
+
+.note--valid {
+  color: #b2fa35;
+}
+
+.note--invalid {
+  color: #fa037e;
 }
 
 @media (max-width: 965px) {

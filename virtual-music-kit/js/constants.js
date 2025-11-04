@@ -1,0 +1,1 @@
+export const allowedNotes = ['do', 're', 'mi', 'fa', 'sol', 'la', 'si'];

@@ -1,8 +1,11 @@
 const pressedKeys = new Set();
 let isKeyChange = false;
 let isPopupOpen = false;
-isEditing = false;
-const allowdNotes = ['do', 're', 'mi', 'fa', 'sol', 'la', 'si'];
+let isEditing = false;
+
+import highlightNotes from './highlightNotes.js';
+import validateNotes from './validateNotes.js';
+import placeCaretAtEnd from './placeCaretAtEnd.js';
 
 const soundsArr = JSON.parse(localStorage.getItem('soundsArr')) || [
     { key: 'a', note: 'do', path: '1.do' },
@@ -323,26 +326,42 @@ document.addEventListener("DOMContentLoaded", function () {
       templateLabel.textContent = 'Enter names of notes separated by whitespaces';
       templateLabel.htmlFor = 'template-input';
 
-      const templateInput = document.createElement('input');
+      const templateInput = document.createElement('div');
       templateInput.classList.add('template__input');
-      templateInput.type = 'text';
       templateInput.id = 'template-input';
-      templateInput.required = true;
-      templateInput.placeholder = "do re mi fa sol la si";
+      templateInput.setAttribute('contenteditable', 'true');
+      templateInput.setAttribute('data-placeholder', 'do re mi fa sol la si');
       templateInput.focus();
+
+      const templateLine = document.createElement('div');
+      templateLine.classList.add('template__line');
+
+      templateInput.addEventListener('input', function() {
+        const text = templateInput.textContent;
+        templateInput.innerHTML = highlightNotes(text);
+        if (templateInput.innerHTML.includes('note--valid')) {
+          const newNote = `<span class="template__line--note" data-note="${templateInput.textContent}" title="Click to Delete">${templateInput.textContent}</span> `;
+          templateLine.innerHTML += newNote;
+          const keys = document.querySelectorAll('.template__key');
+          const currentKey = [...keys].find(k => k.dataset.note === templateInput.textContent)
+          activateButton(currentKey);
+          console.log(currentKey, templateInput.textContent)
+        }
+        placeCaretAtEnd(templateInput);
+      });
 
       const templateAddBtn = document.createElement('button');
       templateAddBtn.classList.add('template__add-btn');
       templateAddBtn.innerHTML = '&#10003;';
 
       template.append(buttonsWrapper);
-      templateForm.append(templateLabel, templateInput, templateAddBtn);
+      templateForm.append(templateLabel, templateInput, templateAddBtn, templateLine);
       templateWrapper.append(templateCloseBtn, template, templateForm);
       sequenceWrapper.append(templateWrapper);
 
       templateForm.addEventListener('submit', function(e) {
         e.preventDefault();
-        const newSequenceText = sequenceWrapper.querySelector('.template__input').value.trim();
+        const newSequenceText = sequenceWrapper.querySelector('.template__line').textContent.trim();
         if (newSequenceText === '') return;
         const id = userSequenceList.length + 1;
         const newSequenceItem = createSequenceItem(id, newSequenceText);
@@ -364,10 +383,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (e.target.closest('.template__key')) {
       const key = e.target.closest('.template__key').dataset.note;
-      const input = sequenceWrapper.querySelector('.template__input');
+      const line = sequenceWrapper.querySelector('.template__line');
       const newTemplate = [];
       newTemplate.push(key);
-      input.value += ' ' + key;
+      line.textContent += ' ' + key;
     }
   });
 });
