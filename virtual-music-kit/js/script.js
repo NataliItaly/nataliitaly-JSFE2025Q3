@@ -283,6 +283,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   sequenceWrapper.addEventListener('click', function(e) {
     if (e.target.closest('.sequence__add-btn')) {
+      isEditing = true;
       const templateWrapper = document.createElement('div');
       templateWrapper.classList.add('template__wrapper');
 
@@ -302,6 +303,11 @@ document.addEventListener("DOMContentLoaded", function () {
       const buttonsWrapper = document.createElement('div');
       buttonsWrapper.classList.add('template__buttons');
 
+      const templateExplain = document.createElement('p');
+      templateExplain.classList.add('template__explain');
+      templateExplain.textContent = 'Choose music key and click on it';
+      buttonsWrapper.append(templateExplain);
+
       for (let i = 0; i < soundsArr.length; i += 1) {
         const soundKey = document.createElement('button');
         soundKey.classList.add('template__key');
@@ -312,10 +318,17 @@ document.addEventListener("DOMContentLoaded", function () {
       const templateForm = document.createElement('form');
       templateForm.classList.add('template__form');
 
+      const templateLabel = document.createElement('label');
+      templateLabel.classList.add('template__label');
+      templateLabel.textContent = 'Enter names of notes separated by whitespaces';
+      templateLabel.htmlFor = 'template-input';
+
       const templateInput = document.createElement('input');
       templateInput.classList.add('template__input');
       templateInput.type = 'text';
+      templateInput.id = 'template-input';
       templateInput.required = true;
+      templateInput.placeholder = "do re mi fa sol la si";
       templateInput.focus();
 
       const templateAddBtn = document.createElement('button');
@@ -323,7 +336,7 @@ document.addEventListener("DOMContentLoaded", function () {
       templateAddBtn.innerHTML = '&#10003;';
 
       template.append(buttonsWrapper);
-      templateForm.append(templateInput, templateAddBtn);
+      templateForm.append(templateLabel, templateInput, templateAddBtn);
       templateWrapper.append(templateCloseBtn, template, templateForm);
       sequenceWrapper.append(templateWrapper);
 
@@ -340,6 +353,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
         userSequenceList.push({id, text: newSequenceText});
         localStorage.setItem('userList', JSON.stringify(userSequenceList));
+        isEditing = false;
       });
     }
 
