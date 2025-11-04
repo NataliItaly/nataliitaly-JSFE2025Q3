@@ -12,7 +12,7 @@ const soundsArr = JSON.parse(localStorage.getItem('soundsArr')) || [
     { key: 'j', note: 'si', path: '7.si' },
   ];
 
-const userSequenceList =  JSON.parse(localStorage.getItem('userList')) || ['Do Re Mi Fa Sol'];
+let userSequenceList = JSON.parse(localStorage.getItem('userList')) || [{id: '1', text: 'Do Re Mi Fa Sol'}];
 
 
 
@@ -26,9 +26,17 @@ function activateButton(button) {
   setTimeout(() => button.classList.remove("active"), 500);
 }
 
-function createSequenceItem(text) {
+function createEmptyList() {
+  const emptyList = document.createElement('p');
+  emptyList.classList.add('sequence__empty-list');
+  emptyList.textContent = `You don't have any sequence yet`;
+  return emptyList;
+}
+
+function createSequenceItem(id, text) {
   const sequenceItem = document.createElement('li');
   sequenceItem.classList.add('sequence__item');
+  sequenceItem.dataset.id = id;
 
   const createSequenceBlock = (text) => {
     const sequenceItemBlock = document.createElement('div');
@@ -57,14 +65,17 @@ function createSequenceItem(text) {
   sequenceItem.append(createSequenceBlock(text));
 
   sequenceItem.addEventListener('click', function(e) {
-    console.log(e.target)
     if (e.target.closest('.sequence__delete-btn')) {
-      const list = e.target.closest('.sequence__list');
-      const sequenceData = e.target.closest('.sequence__item').dataset.sequence
-      this.remove();
-      if (list.innerHTML === '') {
-        list.textContent = "You don't have any sequence yet";
+      const id = e.target.closest('.sequence__item').dataset.id;
+      console.log('id', id)
+      userSequenceList = userSequenceList.filter(el => el.id != id);
+      console.log('list after delete',  userSequenceList)
+      localStorage.setItem('userList', JSON.stringify(userSequenceList));
+      console.log(e.target)
+      if (userSequenceList.length === 0) {
+        e.target.closest('.sequence').append(createEmptyList());
       }
+      this.remove();
       return;
     }
 
@@ -86,18 +97,29 @@ function createSequenceItem(text) {
 
       sequenceEditWrapper.append(sequenceItemInput, sequenceOkBtn);
       block.replaceWith(sequenceEditWrapper);
+
       return;
     }
 
     if (e.target.closest('.sequence__ok-btn')) {
-      console.log('ok')
+      const id = e.target.closest('.sequence__item').dataset.id;
+      console.log(id) // 1
       const sequenceEditWrapper = e.target.closest('.sequence__edit-wrapper');
       const input = sequenceEditWrapper.querySelector('.sequence__item-input');
       const newSequenceData = input.value.trim();
-      console.log('new sequence', newSequenceData)
 
       const newBlock = createSequenceBlock(newSequenceData);
       sequenceEditWrapper.replaceWith(newBlock);
+
+      const currentIndex = userSequenceList.findIndex(el => el.id === id); // -1 ?
+      console.log(userSequenceList)
+      console.log(currentIndex)
+      if (currentIndex === -1) return;
+      userSequenceList[currentIndex].text = newSequenceData;
+      console.log(userSequenceList)
+      localStorage.setItem('userList', JSON.stringify(userSequenceList));
+
+      return;
     }
 
     if (e.target.closest('.sequence__play-btn')) {
@@ -241,23 +263,25 @@ document.addEventListener("DOMContentLoaded", function () {
   sequenceTitle.classList.add('sequence__title');
   sequenceTitle.innerHTML = '<span>Your sequences</span><span class="sequence__span">&#9660;</span>';
 
-  const sequenceList = document.createElement('ul');
-  sequenceList.classList.add('sequence__list');
-
-  if (userSequenceList.length > 0) {
-    userSequenceList.forEach(text => {
-      const sequenceItem = createSequenceItem(text);
-      sequenceList.append(sequenceItem);
-    });
-  } else {
-    sequenceList.innerHTML = `<p class="sequence__empty-list">You don't have any sequence yet</p>`;
-  }
-
   const sequenceAddBtn = document.createElement('button');
   sequenceAddBtn.classList.add('sequence__add-btn');
   sequenceAddBtn.innerHTML = 'Add new sequence <span class="sequence__span">+</span>';
 
-  sequenceWrapper.append(sequenceTitle, sequenceAddBtn, sequenceList)
+  sequenceWrapper.append(sequenceTitle, sequenceAddBtn);
+
+  const sequenceList = document.createElement('ul');
+  sequenceList.classList.add('sequence__list');
+  sequenceWrapper.append(sequenceList);
+
+  if (userSequenceList.length > 0) {
+    userSequenceList.forEach((el) => {
+      const sequenceItem = createSequenceItem(el.id, el.text);
+      sequenceList.append(sequenceItem);
+    });
+  } else {
+    sequenceWrapper.append(createEmptyList());
+  }
+
   document.body.append(sequenceWrapper);
 
   sequenceWrapper.addEventListener('click', function(e) {
@@ -312,11 +336,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (e.target.closest('.template__add-btn')) {
       const newSequenceText = sequenceWrapper.querySelector('.template__input').value.trim();
-
-      const newSequenceItem = createSequenceItem(newSequenceText);
+      const id = userSequenceList.length + 1;
+      const newSequenceItem = createSequenceItem(id, newSequenceText);
       sequenceWrapper.querySelector('.sequence__list').append(newSequenceItem);
       sequenceWrapper.querySelector('.template__wrapper').remove();
-      userSequenceList.push(newSequenceText);
+      if (sequenceWrapper.querySelector('.sequence__empty-list')) {
+        sequenceWrapper.querySelector('.sequence__empty-list').remove();
+      }
+      userSequenceList.push({id, text: newSequenceText});
       console.log(userSequenceList)
       localStorage.setItem('userList', JSON.stringify(userSequenceList));
     }

@@ -199,10 +199,16 @@ button {
 
 .sequence__empty-list {
   padding: 20px 10px;
+  color: #bcfe49;
 }
 
 .sequence__item {
-  padding: 20px 15px 20px 20px;
+  padding: 15px 15px 10px 20px;
+  transition: 0.3s;
+}
+
+.sequence__item:hover {
+  background-color: #350135;
 }
 
 .sequence__item-block,
@@ -251,16 +257,20 @@ button {
 }
 
 .template {
-  position: absolute;
-  top: 0;
-  right: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-evenly;
   gap: 30px;
-  width: 100%;
   background: #ffeaea;
-  padding: 20px 20px 45px 20px;
+  padding: 40px 15px 45px 15px;
+  position: relative;
+}
+
+.template__wrapper {
+  width: 100%;
+  position: absolute;
+  top: 0;
+  right: 0;
 }
 
 .template__buttons {
