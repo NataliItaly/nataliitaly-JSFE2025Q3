@@ -309,8 +309,8 @@ document.addEventListener("DOMContentLoaded", function () {
         buttonsWrapper.append(soundKey);
       }
 
-      const templateContent = document.createElement('div');
-      templateContent.classList.add('template__content');
+      const templateForm = document.createElement('form');
+      templateForm.classList.add('template__form');
 
       const templateInput = document.createElement('input');
       templateInput.classList.add('template__input');
@@ -323,9 +323,24 @@ document.addEventListener("DOMContentLoaded", function () {
       templateAddBtn.innerHTML = '&#10003;';
 
       template.append(buttonsWrapper);
-      templateContent.append(templateInput, templateAddBtn);
-      templateWrapper.append(templateCloseBtn, template, templateContent);
+      templateForm.append(templateInput, templateAddBtn);
+      templateWrapper.append(templateCloseBtn, template, templateForm);
       sequenceWrapper.append(templateWrapper);
+
+      templateForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const newSequenceText = sequenceWrapper.querySelector('.template__input').value.trim();
+        if (newSequenceText === '') return;
+        const id = userSequenceList.length + 1;
+        const newSequenceItem = createSequenceItem(id, newSequenceText);
+        sequenceWrapper.querySelector('.sequence__list').prepend(newSequenceItem);
+        sequenceWrapper.querySelector('.template__wrapper').remove();
+        if (sequenceWrapper.querySelector('.sequence__empty-list')) {
+          sequenceWrapper.querySelector('.sequence__empty-list').remove();
+        }
+        userSequenceList.push({id, text: newSequenceText});
+        localStorage.setItem('userList', JSON.stringify(userSequenceList));
+      });
     }
 
     if (e.target.closest('.template__close-btn')) {
@@ -339,20 +354,6 @@ document.addEventListener("DOMContentLoaded", function () {
       const newTemplate = [];
       newTemplate.push(key);
       input.value += ' ' + key;
-    }
-
-    if (e.target.closest('.template__add-btn')) {
-      const newSequenceText = sequenceWrapper.querySelector('.template__input').value.trim();
-      if (newSequenceText === '') return;
-      const id = userSequenceList.length + 1;
-      const newSequenceItem = createSequenceItem(id, newSequenceText);
-      sequenceWrapper.querySelector('.sequence__list').append(newSequenceItem);
-      sequenceWrapper.querySelector('.template__wrapper').remove();
-      if (sequenceWrapper.querySelector('.sequence__empty-list')) {
-        sequenceWrapper.querySelector('.sequence__empty-list').remove();
-      }
-      userSequenceList.push({id, text: newSequenceText});
-      localStorage.setItem('userList', JSON.stringify(userSequenceList));
     }
   });
 });

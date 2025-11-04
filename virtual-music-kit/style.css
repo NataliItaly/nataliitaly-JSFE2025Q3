@@ -369,7 +369,7 @@ button {
   right: 5px;
 }
 
-.template__content {
+.template__form {
   display: flex;
   gap: 10px;
   justify-content: space-between;
