@@ -313,8 +313,9 @@ document.addEventListener("DOMContentLoaded", function () {
       templateContent.classList.add('template__content');
 
       const templateInput = document.createElement('input');
-      templateInput.classList.add('sequence__input', 'template__input');
+      templateInput.classList.add('template__input');
       templateInput.type = 'text';
+      templateInput.required = true;
       templateInput.focus();
 
       const templateAddBtn = document.createElement('button');
@@ -337,6 +338,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (e.target.closest('.template__add-btn')) {
       const newSequenceText = sequenceWrapper.querySelector('.template__input').value.trim();
+      if (newSequenceText === '') return;
       const id = userSequenceList.length + 1;
       const newSequenceItem = createSequenceItem(id, newSequenceText);
       sequenceWrapper.querySelector('.sequence__list').append(newSequenceItem);
@@ -353,10 +355,4 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
-/* <p>
-        <span>${soundsArr.do}</span>
-        <span>${soundsArr.re}</span>
-        <span>${soundsArr.mi}</span>
-        <span>${soundsArr.fa}</span>
-        <span>${soundsArr.sol}</span>
-      </p> */
+

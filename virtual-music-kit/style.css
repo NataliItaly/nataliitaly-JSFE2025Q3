@@ -154,6 +154,7 @@ button {
 .sequence {
   width: 300px;
   padding-top: 20px;
+  position: relative;
 }
 
 .sequence__title {
