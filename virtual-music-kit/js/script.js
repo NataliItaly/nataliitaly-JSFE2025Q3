@@ -1,6 +1,7 @@
 const pressedKeys = new Set();
 let isKeyChange = false;
 let isPopupOpen = false;
+isEditing = false;
 const allowdNotes = ['do', 're', 'mi', 'fa', 'sol', 'la', 'si'];
 
 const soundsArr = JSON.parse(localStorage.getItem('soundsArr')) || [
@@ -68,11 +69,8 @@ function createSequenceItem(id, text) {
   sequenceItem.addEventListener('click', function(e) {
     if (e.target.closest('.sequence__delete-btn')) {
       const id = e.target.closest('.sequence__item').dataset.id;
-      console.log('id', id)
       userSequenceList = userSequenceList.filter(el => el.id != id);
-      console.log('list after delete',  userSequenceList)
       localStorage.setItem('userList', JSON.stringify(userSequenceList));
-      console.log(e.target)
       if (userSequenceList.length === 0) {
         e.target.closest('.sequence').append(createEmptyList());
       }
@@ -81,6 +79,7 @@ function createSequenceItem(id, text) {
     }
 
     if (e.target.closest('.sequence__edit-btn')) {
+      isEditing = true;
       const block = e.target.closest('.sequence__item-block');
       const textEl = block.querySelector('.sequence__item-text');
 
@@ -104,7 +103,6 @@ function createSequenceItem(id, text) {
 
     if (e.target.closest('.sequence__ok-btn')) {
       const id = e.target.closest('.sequence__item').dataset.id;
-      console.log(id) // 1
       const sequenceEditWrapper = e.target.closest('.sequence__edit-wrapper');
       const input = sequenceEditWrapper.querySelector('.sequence__item-input');
       const newSequenceData = input.value.trim();
@@ -113,12 +111,11 @@ function createSequenceItem(id, text) {
       sequenceEditWrapper.replaceWith(newBlock);
 
       const currentIndex = userSequenceList.findIndex(el => el.id === id);
-      console.log(userSequenceList)
-      console.log(currentIndex)
       if (currentIndex === -1) return;
       userSequenceList[currentIndex].text = newSequenceData;
-      console.log(userSequenceList)
       localStorage.setItem('userList', JSON.stringify(userSequenceList));
+
+      isEditing = false;
 
       return;
     }
@@ -126,12 +123,9 @@ function createSequenceItem(id, text) {
     if (e.target.closest('.sequence__play-btn')) {
       const playBlock = e.target.closest('.sequence__item-block');
       const currentId = e.target.closest('.sequence__item').dataset.id;
-      console.log('current', currentId);
       const currentSequenceNotes = userSequenceList.find(el => el.id == currentId).text.split(' ');
-      console.log(currentSequenceNotes)
       currentSequenceNotes.forEach((note, index) => {
         const musicPass = soundsArr.find(el => el.note === note.toLowerCase())?.path;
-        console.log(musicPass)
 
         setTimeout(() => {
           playSound(`./assets/audio/${musicPass}.mp3`);
@@ -236,7 +230,7 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   window.addEventListener('keydown', function(e) {
-    if (isPopupOpen) return;
+    if (isPopupOpen || isEditing) return;
     const key = e.key;
     if (pressedKeys.has(key)) return;
 
@@ -349,7 +343,6 @@ document.addEventListener("DOMContentLoaded", function () {
         sequenceWrapper.querySelector('.sequence__empty-list').remove();
       }
       userSequenceList.push({id, text: newSequenceText});
-      console.log(userSequenceList)
       localStorage.setItem('userList', JSON.stringify(userSequenceList));
     }
   });
