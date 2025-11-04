@@ -391,8 +391,16 @@ button {
 }
 
 @media (max-width: 965px) {
+  body {
+    padding-top: 20px;
+  }
+
   .container {
     flex-direction: column-reverse;
+  }
+
+  .sequence {
+    margin: 0 auto;
   }
 }
 

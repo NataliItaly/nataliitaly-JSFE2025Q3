@@ -112,7 +112,7 @@ function createSequenceItem(id, text) {
       const newBlock = createSequenceBlock(newSequenceData);
       sequenceEditWrapper.replaceWith(newBlock);
 
-      const currentIndex = userSequenceList.findIndex(el => el.id === id); // -1 ?
+      const currentIndex = userSequenceList.findIndex(el => el.id === id);
       console.log(userSequenceList)
       console.log(currentIndex)
       if (currentIndex === -1) return;
@@ -125,9 +125,11 @@ function createSequenceItem(id, text) {
 
     if (e.target.closest('.sequence__play-btn')) {
       const playBlock = e.target.closest('.sequence__item-block');
-      const sequenceNotes = playBlock.querySelector('.sequence__item-text').dataset.sequence.split('-');
-      console.log(sequenceNotes)
-      sequenceNotes.forEach((note, index) => {
+      const currentId = e.target.closest('.sequence__item').dataset.id;
+      console.log('current', currentId);
+      const currentSequenceNotes = userSequenceList.find(el => el.id == currentId).text.split(' ');
+      console.log(currentSequenceNotes)
+      currentSequenceNotes.forEach((note, index) => {
         const musicPass = soundsArr.find(el => el.note === note.toLowerCase())?.path;
         console.log(musicPass)
 
