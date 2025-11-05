@@ -2,8 +2,7 @@ import createElement from "./createElement.js";
 import createButton from "./createButton.js";
 import {state} from './constants.js';
 import { soundsArr } from "./constants.js";
-import playSound from "./playSound.js";
-import activateButton from "./activateButton.js";
+import setPlaybackState from "./setPlaybackState.js";
 
 export default function createSequenceItem(id, text) {
   const sequenceItem = createElement('li', 'sequence__item');
@@ -25,7 +24,7 @@ export default function createSequenceItem(id, text) {
   }
   sequenceItem.append(createSequenceBlock(text));
 
-  sequenceItem.addEventListener('click', function(e) {
+  sequenceItem.addEventListener('click', async function(e) {
     if (e.target.closest('.sequence__delete-btn')) {
       const id = e.target.closest('.sequence__item').dataset.id;
       state.userSequenceList = state.userSequenceList.filter(el => el.id != id);
@@ -62,6 +61,7 @@ export default function createSequenceItem(id, text) {
 
     if (e.target.closest('.sequence__ok-btn')) {
       const id = e.target.closest('.sequence__item').dataset.id;
+      console.log('id', id)
       const sequenceEditWrapper = e.target.closest('.sequence__edit-wrapper');
       const input = sequenceEditWrapper.querySelector('.sequence__item-input');
       const newSequenceData = input.value.trim();
@@ -71,7 +71,7 @@ export default function createSequenceItem(id, text) {
 
       const currentIndex = state.userSequenceList.findIndex(el => el.id === id);
       if (currentIndex === -1) return;
-      state.userSequenceList[currentIndex].text = newSequenceData;
+      state.userSequenceList[currentIndex].text = newSequenceData.toLowerCase();
       localStorage.setItem('userList', JSON.stringify(state.userSequenceList));
 
       state.isEditing = false;
@@ -80,10 +80,32 @@ export default function createSequenceItem(id, text) {
     }
 
     if (e.target.closest('.sequence__play-btn')) {
-      state.isSoundDisabled = true;
       const currentId = e.target.closest('.sequence__item').dataset.id;
       const currentSequenceNotes = state.userSequenceList.find(el => el.id == currentId).text.split(' ');
-      currentSequenceNotes.forEach((note, index) => {
+
+      setPlaybackState(true);
+      console.log(currentSequenceNotes)
+      for (const note of currentSequenceNotes) {
+        const musicPass = soundsArr.find(el => el.note === note.toLowerCase())?.path;
+        console.log(musicPass)
+        if (!musicPass) continue;
+
+        const currentSoundWrapper = [...document.querySelectorAll('.sound__wrapper')]
+          .find(btn => btn.dataset.note.toLowerCase() === note);
+
+        const currentSoundKey = currentSoundWrapper.querySelector('.sound__key');
+        currentSoundKey.classList.add('active');
+
+        await new Promise(resolve => {
+          const audio = new Audio(`./assets/audio/${musicPass}.mp3`);
+          audio.play();
+          audio.addEventListener('ended', resolve);
+        });
+
+        currentSoundKey.classList.remove('active');
+      }
+
+      /*currentSequenceNotes.forEach((note, index) => {
       const musicPass = soundsArr.find(el => el.note === note.toLowerCase())?.path;
 
         setTimeout(() => {
@@ -92,8 +114,10 @@ export default function createSequenceItem(id, text) {
           const currentSoundKey = currentSoundWrapper.querySelector('.sound__key');
           activateButton(currentSoundKey);
         }, index * 500);
-      });
-      state.isSoundDisabled = false;
+      });*/
+
+      setPlaybackState(false);
+
       return;
     }
   });

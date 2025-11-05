@@ -167,7 +167,7 @@ document.addEventListener("DOMContentLoaded", function () {
           const keys = document.querySelectorAll('.template__key');
           const currentKey = [...keys].find(k => k.dataset.note === templateInput.textContent)
           activateButton(currentKey);
-          console.log(currentKey, templateInput.textContent)
+
         }
         placeCaretAtEnd(templateInput);
       });

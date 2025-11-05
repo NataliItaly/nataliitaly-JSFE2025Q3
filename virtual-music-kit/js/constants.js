@@ -23,5 +23,5 @@ export const state = {
   isSoundDisabled: false,
   isKeyChange: false,
   isEditing: false,
-  userSequenceList: JSON.parse(localStorage.getItem('userList')) || [{id: '1', text: 'Do Re Mi Fa Sol'}]
+  userSequenceList: JSON.parse(localStorage.getItem('userList')) || [{id: '1', text: 'do re mi fa sol la si si la sol fa mi re do'}]
 };

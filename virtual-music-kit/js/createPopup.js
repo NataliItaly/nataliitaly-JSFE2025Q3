@@ -5,7 +5,7 @@ import createButton from "./createButton.js";
 
 export default function createPopup(soundData) {
   state.isSoundDisabled = true;
-  console.log(soundData)
+
   const popup = createElement('div', 'popup');
   const popupForm = createElement('form', 'popup__form');
   const popupText = createElement('p', 'popup__text');
