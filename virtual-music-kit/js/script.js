@@ -9,6 +9,7 @@ import createSequenceItem from './createSequenceItem.js';
 import { pressedKeys, soundsArr, allowedNotes, state } from './constants.js';
 import createPopup from './createPopup.js';
 import normalizeKey from './normalizeKey.js';
+import setPlaybackState from './setPlaybackState.js';
 
 document.addEventListener("DOMContentLoaded", function () {
   const container = createElement('div', 'container');
