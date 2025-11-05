@@ -8,6 +8,7 @@ import activateButton from './activateButton.js';
 import createSequenceItem from './createSequenceItem.js';
 import { pressedKeys, soundsArr, allowedNotes, state } from './constants.js';
 import createPopup from './createPopup.js';
+import normalizeKey from './normalizeKey.js';
 
 document.addEventListener("DOMContentLoaded", function () {
   const container = createElement('div', 'container');
@@ -15,7 +16,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const soundsContainer = createElement('div', 'sound');
   container.append(soundsContainer);
-console.log(state)
+
   soundsArr.forEach((soundData) => {
     const soundWrapper = createElement('div', 'sound__wrapper');
     soundWrapper.dataset.note = soundData.note;
@@ -28,20 +29,40 @@ console.log(state)
     soundWrapper.append(soundEditBtn);
     soundsContainer.append(soundWrapper);
 
+    soundButton.addEventListener("mousedown", () => {
+      if (!state.isSoundDisabled) {
+        state.isSoundDisabled = true;
+        soundButton.classList.add("active");
+        playSound(`./assets/audio/${soundData.path}.mp3`);
+      }
+    });
+
+    soundButton.addEventListener("mouseup", () => {
+      soundButton.classList.remove("active");
+        state.isSoundDisabled = false;
+    });
+
+    soundButton.addEventListener("mouseleave", () => {
+      soundButton.classList.remove("active");
+        state.isSoundDisabled = false;
+    });
+
     soundWrapper.addEventListener("click", (e) => {
-      if (e.target.closest('.sound__key')) {
+      /* if (e.target.closest('.sound__key') && !state.isSoundDisabled) {
         playSound(`./assets/audio/${soundData.path}.mp3`);
         activateButton(soundButton);
-      }
-      else if (e.target.closest('.sound__edit-btn')) {
+      } */
+      if (e.target.closest('.sound__edit-btn')) {
         createPopup(soundData);
       }
     });
   });
 
   window.addEventListener('keydown', function(e) {
-    if (state.isPopupOpen || state.isEditing) return;
-    const key = e.key;
+    if (state.isSoundDisabled || state.isEditing) return;
+
+    state.isSoundDisabled = true;
+    const key = normalizeKey(e.key);
     if (pressedKeys.has(key)) return;
 
     const currentSoundObj= soundsArr.find(el => el.key === key);
@@ -52,15 +73,25 @@ console.log(state)
       const currentSoundWrapper = [...document.querySelectorAll('.sound__wrapper')].find(btn => btn.dataset.note === currentSoundObj.note);
       const currentSoundKey = currentSoundWrapper.querySelector('.sound__key');
       if (!currentSoundWrapper) return;
+      currentSoundKey.classList.add('active');
 
       playSound(`./assets/audio/${musicPass}.mp3`);
-      activateButton(currentSoundKey);
     }
   });
 
   window.addEventListener('keyup', function(e) {
     const key = e.key;
     pressedKeys.delete(key);
+
+    const currentSoundObj= soundsArr.find(el => el.key === key);
+    if (!currentSoundObj) return;
+
+    const currentSoundWrapper = [...document.querySelectorAll('.sound__wrapper')].find(btn => btn.dataset.note === currentSoundObj.note);
+    const currentSoundKey = currentSoundWrapper.querySelector('.sound__key');
+    if (!currentSoundWrapper) return;
+    currentSoundKey.classList.remove('active');
+
+    state.isSoundDisabled = false;
   });
 
   const sequenceWrapper = createElement('div', 'sequence');

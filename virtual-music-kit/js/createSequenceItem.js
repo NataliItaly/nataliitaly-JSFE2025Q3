@@ -38,22 +38,26 @@ export default function createSequenceItem(id, text) {
     }
 
     if (e.target.closest('.sequence__edit-btn')) {
-      state.isEditing = true;
-      const block = e.target.closest('.sequence__item-block');
-      const textEl = block.querySelector('.sequence__item-text');
+      if (!state.isSoundDisabled) {
+        state.isEditing = true;
+        state.isSoundDisabled = true;
+        const block = e.target.closest('.sequence__item-block');
+        const textEl = block.querySelector('.sequence__item-text');
 
-      const sequenceEditWrapper = createElement('p', 'sequence__edit-wrapper');
+        const sequenceEditWrapper = createElement('p', 'sequence__edit-wrapper');
 
-      const sequenceItemInput = createElement('input', 'sequence__item-input');
-      sequenceItemInput.type = 'text';
-      sequenceItemInput.value = textEl.textContent;
+        const sequenceItemInput = createElement('input', 'sequence__item-input');
+        sequenceItemInput.type = 'text';
+        sequenceItemInput.value = textEl.textContent;
 
-      const sequenceOkBtn = createButton('sequence__ok-btn', 'button', '<span>&#10004;</span>');
+        const sequenceOkBtn = createButton('sequence__ok-btn', 'button', '<span>&#10004;</span>');
 
-      sequenceEditWrapper.append(sequenceItemInput, sequenceOkBtn);
-      block.replaceWith(sequenceEditWrapper);
+        sequenceEditWrapper.append(sequenceItemInput, sequenceOkBtn);
+        block.replaceWith(sequenceEditWrapper);
 
-      return;
+        state.isSoundDisabled = false;
+        return;
+      }
     }
 
     if (e.target.closest('.sequence__ok-btn')) {
@@ -76,10 +80,11 @@ export default function createSequenceItem(id, text) {
     }
 
     if (e.target.closest('.sequence__play-btn')) {
+      state.isSoundDisabled = true;
       const currentId = e.target.closest('.sequence__item').dataset.id;
       const currentSequenceNotes = state.userSequenceList.find(el => el.id == currentId).text.split(' ');
       currentSequenceNotes.forEach((note, index) => {
-        const musicPass = soundsArr.find(el => el.note === note.toLowerCase())?.path;
+      const musicPass = soundsArr.find(el => el.note === note.toLowerCase())?.path;
 
         setTimeout(() => {
           playSound(`./assets/audio/${musicPass}.mp3`);
@@ -88,7 +93,7 @@ export default function createSequenceItem(id, text) {
           activateButton(currentSoundKey);
         }, index * 500);
       });
-
+      state.isSoundDisabled = false;
       return;
     }
   });

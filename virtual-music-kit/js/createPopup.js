@@ -4,7 +4,7 @@ import createElement from "./createElement.js";
 import createButton from "./createButton.js";
 
 export default function createPopup(soundData) {
-  state.isPopupOpen = true;
+  state.isSoundDisabled = true;
   console.log(soundData)
   const popup = createElement('div', 'popup');
   const popupForm = createElement('form', 'popup__form');
@@ -67,7 +67,7 @@ export default function createPopup(soundData) {
       currentSoundWrapper.querySelector('.sound__char').textContent = inputValue;
       popup.remove();
       state.isKeyChange = false;
-      state.isPopupOpen = false;
+      state.isSoundDisabled = false;
     }
   });
 

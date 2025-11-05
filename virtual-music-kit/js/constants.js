@@ -20,7 +20,7 @@ export const ruToEnMap = {
 export const allowedNotes = ['do', 're', 'mi', 'fa', 'sol', 'la', 'si'];
 
 export const state = {
-  isPopupOpen: false,
+  isSoundDisabled: false,
   isKeyChange: false,
   isEditing: false,
   userSequenceList: JSON.parse(localStorage.getItem('userList')) || [{id: '1', text: 'Do Re Mi Fa Sol'}]
