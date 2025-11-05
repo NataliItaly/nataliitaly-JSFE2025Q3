@@ -128,6 +128,11 @@ button {
   background-color: #350135;
   border: 1px solid #bcfe49;
   padding: 10px;
+  text-transform: uppercase;
+}
+
+.popup__input::placeholder {
+  color: #ffeaea;
 }
 
 .popup__comment {
