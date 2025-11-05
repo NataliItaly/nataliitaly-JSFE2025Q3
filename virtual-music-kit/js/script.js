@@ -1,15 +1,11 @@
-import highlightNotes from './highlightNotes.js';
-import validateNotes from './validateNotes.js';
-import placeCaretAtEnd from './placeCaretAtEnd.js';
 import createElement from './createElement.js';
 import createButton from './createButton.js';
 import playSound from './playSound.js';
-import activateButton from './activateButton.js';
 import createSequenceItem from './createSequenceItem.js';
-import { pressedKeys, soundsArr, allowedNotes, state } from './constants.js';
+import { pressedKeys, soundsArr, state } from './constants.js';
 import createPopup from './createPopup.js';
 import normalizeKey from './normalizeKey.js';
-import setPlaybackState from './setPlaybackState.js';
+import createEmptyList from './createEmptyList.js';
 
 document.addEventListener("DOMContentLoaded", function () {
   const container = createElement('div', 'container');
@@ -21,6 +17,7 @@ document.addEventListener("DOMContentLoaded", function () {
   soundsArr.forEach((soundData) => {
     const soundWrapper = createElement('div', 'sound__wrapper');
     soundWrapper.dataset.note = soundData.note;
+    soundWrapper.dataset.key = soundData.key;
 
     const soundButton = createButton('sound__key', 'button', `<span class="sound__note">${soundData.note}</span><span class="sound__char">${soundData.key}</span>`);
 
@@ -125,65 +122,60 @@ document.addEventListener("DOMContentLoaded", function () {
 
       const templateCloseBtn = createButton('template__close-btn', 'button', '<span>&#10006;</span>');
 
-      const template = createElement('div', 'template');
-
-      for (let i = 0; i < 5; i += 1) {
-        const stringTemplate = createElement('p', 'template__string');
-        template.append(stringTemplate);
-      }
-
-      const buttonsWrapper = createElement('div', 'template__buttons');
-
-      const templateExplain = createElement('p', 'template__explain');
-      templateExplain.textContent = 'Choose music key and click on it';
-      buttonsWrapper.append(templateExplain);
-
-      for (let i = 0; i < soundsArr.length; i += 1) {
-        const soundKey = createButton('template__key', 'button', '');
-        soundKey.dataset.note = soundsArr[i].note;
-        buttonsWrapper.append(soundKey);
-      }
-
       const templateForm = createElement('form', 'template__form');
 
+      const assignedKeys = soundsArr.map(el => el.key.toLowerCase()).join('');
+      console.log(assignedKeys)
+      const maxLength = assignedKeys.length * 2;
+
       const templateLabel = createElement('label', 'template__label');
-      templateLabel.textContent = 'Enter names of notes separated by whitespaces';
+      templateLabel.textContent = `Enter a sequence using the assigned keys: ${assignedKeys}`;
       templateLabel.htmlFor = 'template-input';
 
-      const templateInput = createElement('div', 'template__input');
+      const templateInput = createElement('input', 'template__input');
+      templateInput.type = 'text';
       templateInput.id = 'template-input';
-      templateInput.setAttribute('contenteditable', 'true');
-      templateInput.setAttribute('data-placeholder', 'do re mi fa sol la si');
+      templateInput.setAttribute('placeholder', assignedKeys);
       templateInput.focus();
 
       const templateLine = createElement('div', 'template__line');
+      const templateNotesLine = createElement('p', 'template__notes-line');
+      const templateKeysLine = createElement('p', 'template__keys-line');
+      templateLine.append(templateNotesLine, templateKeysLine);
 
-      templateInput.addEventListener('input', function() {
-        const text = templateInput.textContent;
-        templateInput.innerHTML = highlightNotes(text);
-        if (templateInput.innerHTML.includes('note--valid')) {
-          const newNote = `<span class="template__line--note" data-note="${templateInput.textContent}" title="Click to Delete">${templateInput.textContent}</span> `;
-          templateLine.innerHTML += newNote;
-          const keys = document.querySelectorAll('.template__key');
-          const currentKey = [...keys].find(k => k.dataset.note === templateInput.textContent)
-          activateButton(currentKey);
 
+      templateInput.addEventListener('input', function(e) {
+        let value = e.target.value;
+        console.log(value)
+        value = value.replace(/\s+/g, '');
+        value = value
+          .split('')
+          .filter(ch => assignedKeys.includes(ch.toLowerCase()))
+          .join('');
+        console.log(value)
+
+        if (value.length > maxLength) {
+          value = value.slice(0, maxLength);
         }
-        placeCaretAtEnd(templateInput);
+
+        templateKeysLine.textContent = value;
+
+        e.target.value = value;
       });
 
       const templateAddBtn = createButton('template__add-btn', 'submit', '&#10003;');
 
-      template.append(buttonsWrapper);
       templateForm.append(templateLabel, templateInput, templateAddBtn, templateLine);
-      templateWrapper.append(templateCloseBtn, template, templateForm);
+      templateWrapper.append(templateCloseBtn, templateForm);
       sequenceWrapper.append(templateWrapper);
 
       templateForm.addEventListener('submit', function(e) {
         e.preventDefault();
-        const newSequenceText = sequenceWrapper.querySelector('.template__line').textContent.trim();
+        console.log(templateNotesLine)
+        const newSequenceText = templateInput.value.trim();
+        console.log(newSequenceText)
         if (newSequenceText === '') return;
-        const id = state.userSequenceList.length + 1;
+        const id = Date.now();
         const newSequenceItem = createSequenceItem(id, newSequenceText);
         sequenceWrapper.querySelector('.sequence__list').prepend(newSequenceItem);
         sequenceWrapper.querySelector('.template__wrapper').remove();

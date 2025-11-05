@@ -24,6 +24,11 @@ export default function setPlaybackState(isPlaying) {
     btn.classList.toggle('disabled', isPlaying);
   });
 
+  document.querySelectorAll('.sequence__delete-btn').forEach(btn => {
+    btn.disabled = isPlaying;
+    btn.classList.toggle('disabled', isPlaying);
+  });
+
   const addBtn = document.querySelector('.sequence__add-btn');
   if (addBtn) {
     addBtn.disabled = isPlaying;

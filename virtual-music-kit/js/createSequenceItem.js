@@ -3,8 +3,10 @@ import createButton from "./createButton.js";
 import {state} from './constants.js';
 import { soundsArr } from "./constants.js";
 import setPlaybackState from "./setPlaybackState.js";
+import createEmptyList from "./createEmptyList.js";
 
 export default function createSequenceItem(id, text) {
+  console.log('text', text)
   const sequenceItem = createElement('li', 'sequence__item');
   sequenceItem.dataset.id = id;
 
@@ -12,7 +14,7 @@ export default function createSequenceItem(id, text) {
     const sequenceItemBlock = createElement('div', 'sequence__item-block');
 
     const sequenceItemText = createElement('p', 'sequence__item-text');
-    sequenceItemText.textContent = text;
+    sequenceItemText.textContent = text.split('').join(' ').toUpperCase();
     sequenceItemText.dataset.sequence = text;
 
     const sequencePlayBtn = createButton('sequence__play-btn', 'button', '<span>&#9658;</span>');
@@ -47,7 +49,8 @@ export default function createSequenceItem(id, text) {
 
         const sequenceItemInput = createElement('input', 'sequence__item-input');
         sequenceItemInput.type = 'text';
-        sequenceItemInput.value = textEl.textContent;
+        console.log('el text' , textEl.textContent.split(' ').join(''))
+        sequenceItemInput.value = textEl.textContent.split(' ').join('');
 
         const sequenceOkBtn = createButton('sequence__ok-btn', 'button', '<span>&#10004;</span>');
 
@@ -64,14 +67,15 @@ export default function createSequenceItem(id, text) {
       console.log('id', id)
       const sequenceEditWrapper = e.target.closest('.sequence__edit-wrapper');
       const input = sequenceEditWrapper.querySelector('.sequence__item-input');
-      const newSequenceData = input.value.trim();
+      const newSequenceData = input.value.trim().toLowerCase();
 
       const newBlock = createSequenceBlock(newSequenceData);
       sequenceEditWrapper.replaceWith(newBlock);
 
       const currentIndex = state.userSequenceList.findIndex(el => el.id === id);
       if (currentIndex === -1) return;
-      state.userSequenceList[currentIndex].text = newSequenceData.toLowerCase();
+      state.userSequenceList[currentIndex].text = newSequenceData //.toLowerCase();
+      console.log(state.userSequenceList[currentIndex])
       localStorage.setItem('userList', JSON.stringify(state.userSequenceList));
 
       state.isEditing = false;
@@ -81,18 +85,20 @@ export default function createSequenceItem(id, text) {
 
     if (e.target.closest('.sequence__play-btn')) {
       const currentId = e.target.closest('.sequence__item').dataset.id;
-      const currentSequenceNotes = state.userSequenceList.find(el => el.id == currentId).text.split(' ');
+      const currentSequenceNotes = state.userSequenceList.find(el => el.id == currentId).text.split('');
+      console.log(state.userSequenceList)
 
       setPlaybackState(true);
       console.log(currentSequenceNotes)
-      for (const note of currentSequenceNotes) {
-        const musicPass = soundsArr.find(el => el.note === note.toLowerCase())?.path;
+      for (const char of currentSequenceNotes) {
+        console.log('char', char)
+        const musicPass = soundsArr.find(el => el.key === char.toLowerCase() && el).path;
         console.log(musicPass)
         if (!musicPass) continue;
-
+[...document.querySelectorAll('.sound__wrapper')].forEach(el => console.log(el.dataset.key))
         const currentSoundWrapper = [...document.querySelectorAll('.sound__wrapper')]
-          .find(btn => btn.dataset.note.toLowerCase() === note);
-
+          .find(el => el.dataset.key === char);
+console.log(currentSoundWrapper)
         const currentSoundKey = currentSoundWrapper.querySelector('.sound__key');
         currentSoundKey.classList.add('active');
 
@@ -104,17 +110,6 @@ export default function createSequenceItem(id, text) {
 
         currentSoundKey.classList.remove('active');
       }
-
-      /*currentSequenceNotes.forEach((note, index) => {
-      const musicPass = soundsArr.find(el => el.note === note.toLowerCase())?.path;
-
-        setTimeout(() => {
-          playSound(`./assets/audio/${musicPass}.mp3`);
-          const currentSoundWrapper = [...document.querySelectorAll('.sound__wrapper')].find(btn => btn.dataset.note === note);
-          const currentSoundKey = currentSoundWrapper.querySelector('.sound__key');
-          activateButton(currentSoundKey);
-        }, index * 500);
-      });*/
 
       setPlaybackState(false);
 

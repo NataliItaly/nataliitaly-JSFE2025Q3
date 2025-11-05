@@ -252,10 +252,10 @@ button {
 
 .sequence__item-input {
   flex-grow: 1;
-  font-family: "Condiment", cursive;
+  /*font-family: "Condiment", cursive;*/
   font-size: 16px;
   word-spacing: 7px;
-  text-transform: capitalize;
+  text-transform: uppercase;
   background-color: inherit;
   padding: 5px 0;
   border-bottom: 1px solid #bcfe49;
@@ -412,7 +412,7 @@ button {
   width: 240px;
   flex-grow: 1;
   color: #bcfe49;
-  text-transform: capitalize;
+  text-transform: uppercase;
   background-color: inherit;
   padding: 5px 0;
   border-bottom: 1px solid #fa03fa;
@@ -448,8 +448,12 @@ button {
   font-family: "Condiment", cursive;
   font-size: 20px;
   word-spacing: 7px;
-  text-transform: capitalize;
+  text-transform: uppercase;
   padding: 20px 10px 0;
+}
+
+.template__keys-line {
+  font-family: sans-serif;
 }
 
 .note--valid {
