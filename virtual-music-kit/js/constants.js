@@ -17,5 +17,4 @@ export const state = {
   isKeyChange: false,
   isEditing: false,
   userSequenceList: JSON.parse(localStorage.getItem('userList')) || [{id: '1', text: 'Do Re Mi Fa Sol'}]
-
 };

@@ -1,6 +1,9 @@
 import { state } from "./constants.js";
+import { soundsArr } from "./constants.js";
+import createElement from "./createElement.js";
+import createButton from "./createButton.js";
 
-export default function createPopup() {
+export default function createPopup(soundData) {
   state.isPopupOpen = true;
     const popup = createElement('div', 'popup');
     const popupForm = createElement('form', 'popup__form');

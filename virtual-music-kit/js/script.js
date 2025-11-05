@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const soundsContainer = createElement('div', 'sound');
   container.append(soundsContainer);
-
+console.log(state)
   soundsArr.forEach((soundData) => {
     const soundWrapper = createElement('div', 'sound__wrapper');
     soundWrapper.dataset.note = soundData.note;
@@ -34,13 +34,13 @@ document.addEventListener("DOMContentLoaded", function () {
         activateButton(soundButton);
       }
       else if (e.target.closest('.sound__edit-btn')) {
-        createPopup()
+        createPopup(soundData);
       }
     });
   });
 
   window.addEventListener('keydown', function(e) {
-    if (isPopupOpen || state.isEditing) return;
+    if (state.isPopupOpen || state.isEditing) return;
     const key = e.key;
     if (pressedKeys.has(key)) return;
 

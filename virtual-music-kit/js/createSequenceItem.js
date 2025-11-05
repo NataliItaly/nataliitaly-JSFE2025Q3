@@ -1,6 +1,9 @@
 import createElement from "./createElement.js";
 import createButton from "./createButton.js";
 import {state} from './constants.js';
+import { soundsArr } from "./constants.js";
+import playSound from "./playSound.js";
+import activateButton from "./activateButton.js";
 
 export default function createSequenceItem(id, text) {
   const sequenceItem = createElement('li', 'sequence__item');
