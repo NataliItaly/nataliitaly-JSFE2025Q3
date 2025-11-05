@@ -252,7 +252,6 @@ button {
 
 .sequence__item-input {
   flex-grow: 1;
-  /*font-family: "Condiment", cursive;*/
   font-size: 16px;
   word-spacing: 7px;
   text-transform: uppercase;

@@ -121,7 +121,6 @@ document.addEventListener("DOMContentLoaded", function () {
       const templateForm = createElement('form', 'template__form');
 
       const assignedKeys = soundsArr.map(el => el.key.toLowerCase()).join('');
-      console.log(assignedKeys)
       const maxLength = assignedKeys.length * 2;
 
       const templateLabel = createElement('label', 'template__label');
@@ -142,13 +141,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
       templateInput.addEventListener('input', function(e) {
         let value = e.target.value;
-        console.log(value)
         value = value.replace(/\s+/g, '');
         value = value
           .split('')
           .filter(ch => assignedKeys.includes(ch.toLowerCase()))
           .join('');
-        console.log(value)
 
         if (value.length > maxLength) {
           value = value.slice(0, maxLength);
@@ -167,9 +164,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       templateForm.addEventListener('submit', function(e) {
         e.preventDefault();
-        console.log(templateNotesLine)
         const newSequenceText = templateInput.value.trim();
-        console.log(newSequenceText)
         if (newSequenceText === '') return;
         const id = Date.now();
         const newSequenceItem = createSequenceItem(id, newSequenceText);

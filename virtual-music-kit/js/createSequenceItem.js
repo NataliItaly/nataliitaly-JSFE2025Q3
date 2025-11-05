@@ -6,7 +6,6 @@ import setPlaybackState from "./setPlaybackState.js";
 import createEmptyList from "./createEmptyList.js";
 
 export default function createSequenceItem(id, text) {
-  console.log('text', text)
   const sequenceItem = createElement('li', 'sequence__item');
   sequenceItem.dataset.id = id;
 
@@ -49,7 +48,6 @@ export default function createSequenceItem(id, text) {
 
         const sequenceItemInput = createElement('input', 'sequence__item-input');
         sequenceItemInput.type = 'text';
-        console.log('el text' , textEl.textContent.split(' ').join(''))
         sequenceItemInput.value = textEl.textContent.split(' ').join('');
 
         const sequenceOkBtn = createButton('sequence__ok-btn', 'button', '<span>&#10004;</span>');
@@ -64,7 +62,6 @@ export default function createSequenceItem(id, text) {
 
     if (e.target.closest('.sequence__ok-btn')) {
       const id = Number(e.target.closest('.sequence__item').dataset.id);
-      console.log(id)
       const sequenceEditWrapper = e.target.closest('.sequence__edit-wrapper');
       const input = sequenceEditWrapper.querySelector('.sequence__item-input');
       const newSequenceData = input.value.trim().toLowerCase();
@@ -73,12 +70,9 @@ export default function createSequenceItem(id, text) {
       sequenceEditWrapper.replaceWith(newBlock);
 
       const currentIndex = state.userSequenceList.findIndex(el => el.id === id);
-      console.log('current', currentIndex)
       if (currentIndex === -1) return;
-      state.userSequenceList[currentIndex].text = newSequenceData
-      console.log(state.userSequenceList[currentIndex])
+      state.userSequenceList[currentIndex].text = newSequenceData;
       localStorage.setItem('userList', JSON.stringify(state.userSequenceList));
-      console.log('Сохранено:', JSON.parse(localStorage.getItem('userList')));
 
       state.isEditing = false;
 
@@ -88,14 +82,10 @@ export default function createSequenceItem(id, text) {
     if (e.target.closest('.sequence__play-btn')) {
       const currentId = e.target.closest('.sequence__item').dataset.id;
       const currentSequenceNotes = state.userSequenceList.find(el => el.id == currentId).text.split('');
-      console.log(state.userSequenceList)
 
       setPlaybackState(true);
-      console.log(currentSequenceNotes)
       for (const char of currentSequenceNotes) {
-        console.log('char', char)
         const musicPass = soundsArr.find(el => el.key === char.toLowerCase() && el).path;
-        console.log(musicPass)
         if (!musicPass) continue;
 
         const currentSoundWrapper = [...document.querySelectorAll('.sound__wrapper')]
