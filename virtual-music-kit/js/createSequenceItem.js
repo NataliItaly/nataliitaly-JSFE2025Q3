@@ -63,8 +63,8 @@ export default function createSequenceItem(id, text) {
     }
 
     if (e.target.closest('.sequence__ok-btn')) {
-      const id = e.target.closest('.sequence__item').dataset.id;
-      console.log('id', id)
+      const id = Number(e.target.closest('.sequence__item').dataset.id);
+      console.log(id)
       const sequenceEditWrapper = e.target.closest('.sequence__edit-wrapper');
       const input = sequenceEditWrapper.querySelector('.sequence__item-input');
       const newSequenceData = input.value.trim().toLowerCase();
@@ -73,10 +73,12 @@ export default function createSequenceItem(id, text) {
       sequenceEditWrapper.replaceWith(newBlock);
 
       const currentIndex = state.userSequenceList.findIndex(el => el.id === id);
+      console.log('current', currentIndex)
       if (currentIndex === -1) return;
-      state.userSequenceList[currentIndex].text = newSequenceData //.toLowerCase();
+      state.userSequenceList[currentIndex].text = newSequenceData
       console.log(state.userSequenceList[currentIndex])
       localStorage.setItem('userList', JSON.stringify(state.userSequenceList));
+      console.log('Сохранено:', JSON.parse(localStorage.getItem('userList')));
 
       state.isEditing = false;
 
@@ -95,10 +97,10 @@ export default function createSequenceItem(id, text) {
         const musicPass = soundsArr.find(el => el.key === char.toLowerCase() && el).path;
         console.log(musicPass)
         if (!musicPass) continue;
-[...document.querySelectorAll('.sound__wrapper')].forEach(el => console.log(el.dataset.key))
+
         const currentSoundWrapper = [...document.querySelectorAll('.sound__wrapper')]
           .find(el => el.dataset.key === char);
-console.log(currentSoundWrapper)
+
         const currentSoundKey = currentSoundWrapper.querySelector('.sound__key');
         currentSoundKey.classList.add('active');
 

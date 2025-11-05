@@ -2,6 +2,7 @@ import { state } from "./constants.js";
 import { soundsArr, ruToEnMap } from "./constants.js";
 import createElement from "./createElement.js";
 import createButton from "./createButton.js";
+import createSequenceItem from "./createSequenceItem.js";
 
 export default function createPopup(soundData) {
   state.isSoundDisabled = true;
@@ -60,11 +61,26 @@ export default function createPopup(soundData) {
 
     if (!soundsArr.some(el => el.key === inputValue)) {
       state.isKeyChange = true;
+      const oldKey = soundData.key;
       soundData.key = inputValue;
       localStorage.setItem('soundsArr', JSON.stringify(soundsArr));
       const currentSoundWrapper = [...document.querySelectorAll('.sound__wrapper')].find(wrapper => wrapper.dataset.note === soundData.note);
       currentSoundWrapper.dataset.key = inputValue;
       currentSoundWrapper.querySelector('.sound__char').textContent = inputValue;
+      console.log(state.userSequenceList)
+
+      state.userSequenceList = state.userSequenceList.map(seq => ({...seq, text: seq.text.split('').map(char => char === oldKey ? inputValue : char).join('')}));
+      console.log(state.userSequenceList)
+      localStorage.setItem('userList', JSON.stringify(state.userSequenceList));
+
+      state.userSequenceList.forEach(seq => {
+        const updatedItem = createSequenceItem(seq.id, seq.text);
+        document.querySelector('.sequence__list').innerHTML = '';
+        document.querySelector('.sequence__list').append(updatedItem);
+      })
+
+
+
       popup.remove();
       state.isKeyChange = false;
       state.isSoundDisabled = false;

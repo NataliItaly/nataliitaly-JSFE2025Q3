@@ -46,10 +46,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     soundWrapper.addEventListener("click", (e) => {
-      /* if (e.target.closest('.sound__key') && !state.isSoundDisabled) {
-        playSound(`./assets/audio/${soundData.path}.mp3`);
-        activateButton(soundButton);
-      } */
       if (e.target.closest('.sound__edit-btn')) {
         createPopup(soundData);
       }
