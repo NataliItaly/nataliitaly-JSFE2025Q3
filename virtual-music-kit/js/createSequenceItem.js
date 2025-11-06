@@ -4,6 +4,7 @@ import {state} from './constants.js';
 import { soundsArr } from "./constants.js";
 import setPlaybackState from "./setPlaybackState.js";
 import createEmptyList from "./createEmptyList.js";
+import normalizeKey from "./normalizeKey.js";
 
 
 /**
@@ -71,7 +72,8 @@ console.log(text)
 
         sequenceItemInput.addEventListener('input', function(e) {
         let value = e.target.value;
-        value = value.replace(/\s+/g, '');
+        value = value.replace(/\s+/g, '').toLowerCase();
+        console.log('before', value, 'normal', normalizeKey(value))
 
         const assignedKeys = soundsArr.map(el => el.key.toLowerCase()).join('');
         const maxLength = assignedKeys.length * 2;
@@ -79,6 +81,7 @@ console.log(text)
         console.log('assignedKeys', assignedKeys)
         value = value
           .split('')
+          .map(ch => normalizeKey(ch))
           .filter(ch => assignedKeys.includes(ch.toLowerCase()))
           .join('');
 
