@@ -7,6 +7,9 @@ import createPopup from './createPopup.js';
 import normalizeKey from './normalizeKey.js';
 import createEmptyList from './createEmptyList.js';
 
+let activeKey = null; // current active key
+let activeButton = null;
+
 document.addEventListener("DOMContentLoaded", function () {
   const container = createElement('div', 'container');
   document.body.append(container);
@@ -28,14 +31,33 @@ document.addEventListener("DOMContentLoaded", function () {
     soundsContainer.append(soundWrapper);
 
     soundButton.addEventListener("mousedown", () => {
+      /*if (state.isSoundDisabled || state.isEditing) return;
+
       if (!state.isSoundDisabled) {
         state.isSoundDisabled = true;
         soundButton.classList.add("active");
         playSound(`./assets/audio/${soundData.path}.mp3`);
-      }
+      }*/
+      if (activeKey) return;
+
+      activeKey = soundData.key;
+      activeButton = soundButton;
+      soundButton.classList.add('active');
+      playSound(`./assets/audio/${soundData.path}.mp3`);
     });
 
-    soundButton.addEventListener("mouseup", () => {
+     const releaseMouse = () => {
+    if (activeKey === soundData.key) {
+      soundButton.classList.remove('active');
+      activeKey = null;
+      activeButton = null;
+    }
+  };
+
+  soundButton.addEventListener('mouseup', releaseMouse);
+  soundButton.addEventListener('mouseleave', releaseMouse);
+
+    /*soundButton.addEventListener("mouseup", () => {
       soundButton.classList.remove("active");
         state.isSoundDisabled = false;
     });
@@ -43,7 +65,7 @@ document.addEventListener("DOMContentLoaded", function () {
     soundButton.addEventListener("mouseleave", () => {
       soundButton.classList.remove("active");
         state.isSoundDisabled = false;
-    });
+    });*/
 
     soundWrapper.addEventListener("click", (e) => {
       if (e.target.closest('.sound__edit-btn')) {
@@ -53,28 +75,34 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   window.addEventListener('keydown', function(e) {
-    if (state.isSoundDisabled || state.isEditing) return;
-
-    state.isSoundDisabled = true;
     const key = normalizeKey(e.key);
-    if (pressedKeys.has(key)) return;
+    if (activeKey) return;
+    //if (pressedKeys.has(key)) return;
 
     const currentSoundObj= soundsArr.find(el => el.key === key);
     if (!currentSoundObj) return;
-    else {
-      const musicPass = currentSoundObj.path;
-      pressedKeys.add(key);
-      const currentSoundWrapper = [...document.querySelectorAll('.sound__wrapper')].find(btn => btn.dataset.note === currentSoundObj.note);
-      const currentSoundKey = currentSoundWrapper.querySelector('.sound__key');
-      if (!currentSoundWrapper) return;
-      currentSoundKey.classList.add('active');
 
-      playSound(`./assets/audio/${musicPass}.mp3`);
-    }
+    const musicPass = currentSoundObj.path;
+    //pressedKeys.add(key);
+    const currentSoundWrapper = [...document.querySelectorAll('.sound__wrapper')].find(btn => btn.dataset.note === currentSoundObj.note);
+    if (!currentSoundWrapper) return;
+
+    const currentSoundKey = currentSoundWrapper.querySelector('.sound__key');
+    activeKey = key;
+    activeButton = currentSoundKey;
+    currentSoundKey.classList.add('active');
+
+    playSound(`./assets/audio/${musicPass}.mp3`);
   });
 
   window.addEventListener('keyup', function(e) {
-    const key = e.key;
+    const key = normalizeKey(e.key);
+    if (key === activeKey && activeButton) {
+      activeButton.classList.remove('active');
+      activeKey = null;
+      activeButton = null;
+    }
+    /*state.isSoundDisabled = false;
     pressedKeys.delete(key);
 
     const currentSoundObj= soundsArr.find(el => el.key === key);
@@ -83,9 +111,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const currentSoundWrapper = [...document.querySelectorAll('.sound__wrapper')].find(btn => btn.dataset.note === currentSoundObj.note);
     const currentSoundKey = currentSoundWrapper.querySelector('.sound__key');
     if (!currentSoundWrapper) return;
-    currentSoundKey.classList.remove('active');
+    currentSoundKey.classList.remove('active');*/
 
-    state.isSoundDisabled = false;
   });
 
   const sequenceWrapper = createElement('div', 'sequence');
