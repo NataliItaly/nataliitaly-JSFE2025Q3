@@ -71,26 +71,26 @@ console.log(text)
         sequenceItemInput.value = textEl.textContent.split(' ').join('');
 
         sequenceItemInput.addEventListener('input', function(e) {
-        let value = e.target.value;
-        value = value.replace(/\s+/g, '').toLowerCase();
-        console.log('before', value, 'normal', normalizeKey(value))
+          let value = e.target.value;
+          value = value.replace(/\s+/g, '').toLowerCase();
+          console.log('before', value, 'normal', normalizeKey(value))
 
-        const assignedKeys = soundsArr.map(el => el.key.toLowerCase()).join('');
-        const maxLength = assignedKeys.length * 2;
+          const assignedKeys = soundsArr.map(el => el.key.toLowerCase()).join('');
+          const maxLength = assignedKeys.length * 2;
 
-        console.log('assignedKeys', assignedKeys)
-        value = value
-          .split('')
-          .map(ch => normalizeKey(ch))
-          .filter(ch => assignedKeys.includes(ch.toLowerCase()))
-          .join('');
+          console.log('assignedKeys', assignedKeys)
+          value = value
+            .split('')
+            .map(ch => normalizeKey(ch))
+            .filter(ch => assignedKeys.includes(ch.toLowerCase()))
+            .join('');
 
-        if (value.length > maxLength) {
-          value = value.slice(0, maxLength);
-        }
+          if (value.length > maxLength) {
+            value = value.slice(0, maxLength);
+          }
 
-        e.target.value = value;
-      });
+          e.target.value = value;
+        });
 
         const sequenceOkBtn = createButton('sequence__ok-btn', 'button', '<span>&#10004;</span>');
 

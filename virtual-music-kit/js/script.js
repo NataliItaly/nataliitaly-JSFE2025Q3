@@ -130,6 +130,28 @@ document.addEventListener("DOMContentLoaded", function () {
       templateInput.setAttribute('placeholder', assignedKeys);
       templateInput.focus();
 
+      templateInput.addEventListener('input', function(e) {
+                let value = e.target.value;
+                value = value.replace(/\s+/g, '').toLowerCase();
+                console.log('before', value, 'normal', normalizeKey(value))
+
+                const assignedKeys = soundsArr.map(el => el.key.toLowerCase()).join('');
+                const maxLength = assignedKeys.length * 2;
+
+                console.log('assignedKeys', assignedKeys)
+                value = value
+                  .split('')
+                  .map(ch => normalizeKey(ch))
+                  .filter(ch => assignedKeys.includes(ch.toLowerCase()))
+                  .join('');
+
+                if (value.length > maxLength) {
+                  value = value.slice(0, maxLength);
+                }
+
+                e.target.value = value;
+              });
+
       const templateLine = createElement('div', 'template__line');
       const templateNotesLine = createElement('p', 'template__notes-line');
       const templateKeysLine = createElement('p', 'template__keys-line');
