@@ -1,6 +1,6 @@
 export const pressedKeys = new Set();
 
-export const soundsArr = JSON.parse(localStorage.getItem('soundsArr')) || [
+export const soundsArr = [
     { key: 'a', note: 'do', path: '1.do' },
     { key: 's', note: 're', path: '2.re' },
     { key: 'd', note: 'mi', path: '3.mi' },
@@ -8,7 +8,7 @@ export const soundsArr = JSON.parse(localStorage.getItem('soundsArr')) || [
     { key: 'g', note: 'sol', path: '5.sol' },
     { key: 'h', note: 'la', path: '6.la' },
     { key: 'j', note: 'si', path: '7.si' },
-  ];
+  ]; // JSON.parse(localStorage.getItem('soundsArr')) ||
 
 export const ruToEnMap = {
   'ф': 'a', 'и': 'b', 'с': 'c', 'в': 'd', 'у': 'e', 'а': 'f', 'п': 'g',
@@ -23,5 +23,5 @@ export const state = {
   isSoundDisabled: false,
   isKeyChange: false,
   isEditing: false,
-  userSequenceList: JSON.parse(localStorage.getItem('userList')) || []
-};
+  userSequenceList: []
+}; //JSON.parse(localStorage.getItem('userList')) ||

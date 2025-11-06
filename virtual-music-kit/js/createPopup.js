@@ -65,13 +65,13 @@ export default function createPopup(soundData) {
       state.isKeyChange = true;
       const oldKey = soundData.key;
       soundData.key = inputValue;
-      localStorage.setItem('soundsArr', JSON.stringify(soundsArr));
+      //localStorage.setItem('soundsArr', JSON.stringify(soundsArr));
       const currentSoundWrapper = [...document.querySelectorAll('.sound__wrapper')].find(wrapper => wrapper.dataset.note === soundData.note);
       currentSoundWrapper.dataset.key = inputValue;
       currentSoundWrapper.querySelector('.sound__char').textContent = inputValue;
 
       state.userSequenceList = state.userSequenceList.map(seq => ({...seq, text: seq.text.split('').map(char => char === oldKey ? inputValue : char).join('')}));
-      localStorage.setItem('userList', JSON.stringify(state.userSequenceList));
+      //localStorage.setItem('userList', JSON.stringify(state.userSequenceList));
 
       state.userSequenceList.forEach(seq => {
         const updatedItem = createSequenceItem(seq.id, seq.text);

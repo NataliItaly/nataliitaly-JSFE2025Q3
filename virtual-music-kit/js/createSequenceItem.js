@@ -29,7 +29,7 @@ export default function createSequenceItem(id, text) {
     if (e.target.closest('.sequence__delete-btn')) {
       const id = e.target.closest('.sequence__item').dataset.id;
       state.userSequenceList = state.userSequenceList.filter(el => el.id != id);
-      localStorage.setItem('userList', JSON.stringify(state.userSequenceList));
+      //localStorage.setItem('userList', JSON.stringify(state.userSequenceList));
       if (state.userSequenceList.length === 0) {
         e.target.closest('.sequence').append(createEmptyList());
       }
@@ -72,7 +72,7 @@ export default function createSequenceItem(id, text) {
       const currentIndex = state.userSequenceList.findIndex(el => el.id === id);
       if (currentIndex === -1) return;
       state.userSequenceList[currentIndex].text = newSequenceData;
-      localStorage.setItem('userList', JSON.stringify(state.userSequenceList));
+      //localStorage.setItem('userList', JSON.stringify(state.userSequenceList));
 
       state.isEditing = false;
 

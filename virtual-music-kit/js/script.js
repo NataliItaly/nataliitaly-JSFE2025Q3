@@ -31,13 +31,6 @@ document.addEventListener("DOMContentLoaded", function () {
     soundsContainer.append(soundWrapper);
 
     soundButton.addEventListener("mousedown", () => {
-      /*if (state.isSoundDisabled || state.isEditing) return;
-
-      if (!state.isSoundDisabled) {
-        state.isSoundDisabled = true;
-        soundButton.classList.add("active");
-        playSound(`./assets/audio/${soundData.path}.mp3`);
-      }*/
       if (activeKey) return;
 
       activeKey = soundData.key;
@@ -54,18 +47,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   };
 
-  soundButton.addEventListener('mouseup', releaseMouse);
-  soundButton.addEventListener('mouseleave', releaseMouse);
-
-    /*soundButton.addEventListener("mouseup", () => {
-      soundButton.classList.remove("active");
-        state.isSoundDisabled = false;
-    });
-
-    soundButton.addEventListener("mouseleave", () => {
-      soundButton.classList.remove("active");
-        state.isSoundDisabled = false;
-    });*/
+    soundButton.addEventListener('mouseup', releaseMouse);
+    soundButton.addEventListener('mouseleave', releaseMouse);
 
     soundWrapper.addEventListener("click", (e) => {
       if (e.target.closest('.sound__edit-btn')) {
@@ -77,13 +60,11 @@ document.addEventListener("DOMContentLoaded", function () {
   window.addEventListener('keydown', function(e) {
     const key = normalizeKey(e.key);
     if (activeKey) return;
-    //if (pressedKeys.has(key)) return;
 
     const currentSoundObj= soundsArr.find(el => el.key === key);
     if (!currentSoundObj) return;
 
     const musicPass = currentSoundObj.path;
-    //pressedKeys.add(key);
     const currentSoundWrapper = [...document.querySelectorAll('.sound__wrapper')].find(btn => btn.dataset.note === currentSoundObj.note);
     if (!currentSoundWrapper) return;
 
@@ -102,17 +83,6 @@ document.addEventListener("DOMContentLoaded", function () {
       activeKey = null;
       activeButton = null;
     }
-    /*state.isSoundDisabled = false;
-    pressedKeys.delete(key);
-
-    const currentSoundObj= soundsArr.find(el => el.key === key);
-    if (!currentSoundObj) return;
-
-    const currentSoundWrapper = [...document.querySelectorAll('.sound__wrapper')].find(btn => btn.dataset.note === currentSoundObj.note);
-    const currentSoundKey = currentSoundWrapper.querySelector('.sound__key');
-    if (!currentSoundWrapper) return;
-    currentSoundKey.classList.remove('active');*/
-
   });
 
   const sequenceWrapper = createElement('div', 'sequence');
@@ -201,7 +171,7 @@ document.addEventListener("DOMContentLoaded", function () {
           sequenceWrapper.querySelector('.sequence__empty-list').remove();
         }
         state.userSequenceList.push({id, text: newSequenceText});
-        localStorage.setItem('userList', JSON.stringify(state.userSequenceList));
+        //localStorage.setItem('userList', JSON.stringify(state.userSequenceList));
         state.isEditing = false;
       });
     }
