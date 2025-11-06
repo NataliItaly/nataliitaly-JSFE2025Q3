@@ -28,7 +28,9 @@ export default function createPopup(soundData) {
 
     // change russian letters to english
     if (ruToEnMap[inputValue]) {
-      inputValue = ruToEnMap[value];
+      console.log(inputValue)
+      inputValue = ruToEnMap[inputValue];
+      console.log(inputValue)
     }
 
     // only english letters are allowed, max 1 symbol
