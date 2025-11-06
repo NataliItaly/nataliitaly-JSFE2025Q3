@@ -164,6 +164,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const newSequenceText = templateInput.value.trim();
         if (newSequenceText === '') return;
         const id = Date.now();
+        console.log('newSequence', newSequenceText)
         const newSequenceItem = createSequenceItem(id, newSequenceText);
         sequenceWrapper.querySelector('.sequence__list').prepend(newSequenceItem);
         sequenceWrapper.querySelector('.template__wrapper').remove();

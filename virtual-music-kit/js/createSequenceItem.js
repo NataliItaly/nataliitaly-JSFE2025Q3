@@ -5,14 +5,32 @@ import { soundsArr } from "./constants.js";
 import setPlaybackState from "./setPlaybackState.js";
 import createEmptyList from "./createEmptyList.js";
 
+
+/**
+ *
+ * @param {*} id
+ * @param {*} text
+ * @returns
+ *
+ * asd
+createSequenceItem.js:16 <p class=​"sequence__item-text" data-sequence=​"asd">​A S D​</p>​
+createSequenceItem.js:14 <input class=​"sequence__item-input" type=​"text">​
+createSequenceItem.js:16 <p class=​"sequence__item-text">​</p>​
+createSequenceItem.js:17  Uncaught (in promise) TypeError: text.split is not a function
+    at createSequenceBlock (createSequenceItem.js:17:41)
+    at HTMLLIElement.<anonymous> (createSequenceItem.js:89:24)
+ *
+ */
+
 export default function createSequenceItem(id, text) {
   const sequenceItem = createElement('li', 'sequence__item');
   sequenceItem.dataset.id = id;
 
   const createSequenceBlock = (text) => {
     const sequenceItemBlock = createElement('div', 'sequence__item-block');
-
+console.log(text)
     const sequenceItemText = createElement('p', 'sequence__item-text');
+    console.log(sequenceItemText)
     sequenceItemText.textContent = text.split('').join(' ').toUpperCase();
     sequenceItemText.dataset.sequence = text;
 
@@ -38,6 +56,7 @@ export default function createSequenceItem(id, text) {
     }
 
     if (e.target.closest('.sequence__edit-btn')) {
+
       if (!state.isSoundDisabled) {
         state.isEditing = true;
         state.isSoundDisabled = true;
@@ -49,6 +68,26 @@ export default function createSequenceItem(id, text) {
         const sequenceItemInput = createElement('input', 'sequence__item-input');
         sequenceItemInput.type = 'text';
         sequenceItemInput.value = textEl.textContent.split(' ').join('');
+
+        sequenceItemInput.addEventListener('input', function(e) {
+        let value = e.target.value;
+        value = value.replace(/\s+/g, '');
+
+        const assignedKeys = soundsArr.map(el => el.key.toLowerCase()).join('');
+        const maxLength = assignedKeys.length * 2;
+
+        console.log('assignedKeys', assignedKeys)
+        value = value
+          .split('')
+          .filter(ch => assignedKeys.includes(ch.toLowerCase()))
+          .join('');
+
+        if (value.length > maxLength) {
+          value = value.slice(0, maxLength);
+        }
+
+        e.target.value = value;
+      });
 
         const sequenceOkBtn = createButton('sequence__ok-btn', 'button', '<span>&#10004;</span>');
 
@@ -64,6 +103,7 @@ export default function createSequenceItem(id, text) {
       const id = Number(e.target.closest('.sequence__item').dataset.id);
       const sequenceEditWrapper = e.target.closest('.sequence__edit-wrapper');
       const input = sequenceEditWrapper.querySelector('.sequence__item-input');
+
       const newSequenceData = input.value.trim().toLowerCase();
 
       const newBlock = createSequenceBlock(newSequenceData);
