@@ -7,6 +7,12 @@
   box-sizing: border-box;
 }
 
+button {
+  cursor: pointer;
+  padding: 10px 20px;
+  margin: 10px;
+}
+
 .container {
   max-width: 1200px;
   padding: 0 20px;
@@ -26,6 +32,10 @@
   position: absolute;
   top: 20px;
   left: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
 .author__icon {
