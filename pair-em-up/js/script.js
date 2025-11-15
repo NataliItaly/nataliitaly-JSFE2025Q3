@@ -1,27 +1,31 @@
 import createElement from './createElement.js';
+import createGrid from './createGrid.js';
+import createHeader from './createHeader.js';
+import createToolbar from './createToolbar.js';
+import { rowsNumber, colsNumber, digitsArr, digitsQuantity, gameStage } from './variables.js';
+export const MODE = {value: 'classic'};
 
-const header = createElement('header', 'header', '');
-const container = createElement('div', 'container', '');
-
-const heading = createElement('h1', 'heading', 'pair-em-up')
-const author = createElement('a', 'author', '', [{href: 'https://github.com/NataliItaly'}, {target: '_blank'}]);
-const authorIcon = createElement('img', 'author__icon', '', [{src: './assets/github.svg'}, {alt: 'GitHub Icon'}])
-const authorName = createElement('span', 'author__name', 'NataliItaly');
-
-author.append(authorIcon, authorName);
-container.append(heading, author);
-header.append(container);
-
-const toolbar = createElement('div', 'toolbar', '');
-const toolbarMode = createElement('div', 'toolbar__mode', 'Mode');
-const toolbarModeClassic = createElement('button', 'toolbar__mode-btn', 'Classic', [{id: 'classic-mode'}]);
-const toolbarModeRandom = createElement('button', 'toolbar__mode-btn', 'Random', [{id: 'random-mode'}]);
-const toolbarModeChaotic = createElement('button', 'toolbar__mode-btn', 'Chaotic', [{id: 'chaotic-mode'}]);
-toolbarMode.append(toolbarModeClassic, toolbarModeRandom, toolbarModeChaotic);
-
-toolbar.append(toolbarMode);
-
-const result = createElement('div', 'result', 'Result');
+const header = createHeader();
+const toolbar = createToolbar();
+const main = createElement('div', 'main', '');
+const grid = createGrid();
+main.append(grid);
+document.body.append(header, toolbar, main);
 
 
-document.body.append(header, toolbar, result);
+let n = 1;
+
+while (digitsArr.length < digitsQuantity * gameStage) {
+  let str = String(n);
+  for (let char of str) {
+    if (char !== '0') digitsArr.push(char);
+    if (digitsArr.length === 27) break;
+  }
+  n++;
+}
+
+const cells = Array.from(document.querySelectorAll('.grid__cell'));
+
+for (let i = 0; i < digitsArr.length; i++) {
+  cells[i].textContent = digitsArr[i];
+}
