@@ -5,6 +5,8 @@ export const GAME = {
   maxRowsNumber: 50,
   colsNumber: 9,
   digitsArr: [],
+  round: {prev: null, current: null},
+  moves: 0,
   addNumbersCount: 0,
   maxAddNumbers: 10,
   eraserCount: 0,

@@ -111,14 +111,16 @@ button:hover {
 }
 
 .toolbar__mode--active,
-.timer__btn {
+.timer__btn,
+#no-btn {
   color: #360357;
   background-color: #ec8a70;
   border-width: 4px;
 }
 
 .toolbar__mode--active:hover,
-.timer__btn:hover {
+.timer__btn:hover,
+#no-btn:hover {
   color: #f74312;
   background-color: #f7a38b;
 }
@@ -131,6 +133,10 @@ button:hover {
 .timer__span {
   color: #ec8a70;
   font-size: 24px;
+}
+
+.timer__btn {
+  width: 160px;
 }
 
 .main {
@@ -173,7 +179,46 @@ button:hover {
   background-color: #4a027a;
 }
 
-.grid__add-numbers:disabled {
-  opacity: 0.5;
+.grid__cell--disabled {
+  opacity: 0.6;
   pointer-events: none;
+}
+
+.grid__add-numbers:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.popup {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.popup__content {
+  padding: 30px;
+  color: #290143;
+  background-color: #f0b184;
+  border-radius: 15px;
+}
+
+.popup__text {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.popup__btns {
+  display: flex;
+  justify-content: space-between;
+}
+
+#yes-btn {
+  background-color: #360357;
+  border-width: medium;
 }

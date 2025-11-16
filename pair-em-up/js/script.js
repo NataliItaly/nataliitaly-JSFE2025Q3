@@ -20,3 +20,4 @@ if (GAME.mode === 'classic') {
     setClassicMode();
   }
 
+document.querySelectorAll('.grid__cell').forEach(cell => cell.classList.add('grid__cell--disabled'));

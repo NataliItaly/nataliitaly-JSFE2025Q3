@@ -3,7 +3,7 @@ import { GAME } from "./variables.js";
 import setClassicMode from "./setClassicMode.js";
 
 export default function addNumbersBtn() {
-  const btn = createElement('button', 'grid__add-numbers', 'Add Numbers');
+  const btn = createElement('button', 'grid__add-numbers', 'Add Numbers', [{id: 'add-numbers'}]);
   btn.disabled = true;
   btn.addEventListener('click', function() {
     GAME.stage++;
