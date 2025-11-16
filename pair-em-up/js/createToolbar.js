@@ -1,6 +1,8 @@
 import createElement from "./createElement.js";
 import { GAME } from "./variables.js";
 import setClassicMode from "./setClassicMode.js";
+import setRandomMode from "./setRandomMode.js";
+import setChaoticMode from "./setChaoticMode.js";
 
 export default function createToolbar() {
   const toolbar = createElement('div', 'toolbar', '');
@@ -18,18 +20,16 @@ export default function createToolbar() {
       GAME.mode = e.target.id;
     }
 
-    /*if (e.target.id === 'classic-mode') {
+    if (e.target.id === 'classic') {
       setClassicMode();
     }
-    if (e.target.id === 'random-mode') {
-      GAME.mode = 'random';
-      toolbarBtns.forEach(btn => btn.classList.remove('toolbar__mode--active'));
+    if (e.target.id === 'random') {
+      setRandomMode();
+      console.log('random arr', GAME.digitsArr)
     }
-    if (e.target.id === 'chaotic-mode') {
-      GAME.mode = 'chaotic';
-      toolbarBtns.forEach(btn => btn.classList.remove('toolbar__mode--active'));
-    }*/
-    console.log(GAME)
+    if (e.target.id === 'chaotic') {
+      setChaoticMode();
+    }
   });
 
   const timer = createElement('div', 'timer', '');

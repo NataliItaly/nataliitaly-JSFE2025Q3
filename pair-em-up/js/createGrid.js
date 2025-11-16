@@ -1,13 +1,11 @@
 import createElement from "./createElement.js";
+import setClassicMode from "./setClassicMode.js";
 import { GAME } from "./variables.js";
+import createGridCells from "./createGridCells.js";
 
 export default function createGrid() {
   const grid = createElement('div', 'grid', '');
-
-  for (let i = 0; i < GAME.rowsNumber * GAME.colsNumber; i++) {
-    const gridCell = createElement('div', 'grid__cell', '');
-    grid.append(gridCell)
-  }
-
+  const cells = createGridCells();
+  grid.append(cells);
   return grid;
 }
