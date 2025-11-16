@@ -18,6 +18,9 @@ export default function setChaoticMode() {
   const cellsArr = [...grid.children];
 
   for (let i = 0; i < chaoticArr.length; i++) {
-    cellsArr[i].textContent = chaoticArr[i]
+    cellsArr[i].textContent = chaoticArr[i];
+    cellsArr[i].dataset.value = chaoticArr[i];
   }
+
+  GAME.digitsArr = chaoticArr;
 }

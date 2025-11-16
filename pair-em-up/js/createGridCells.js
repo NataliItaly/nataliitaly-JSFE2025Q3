@@ -6,6 +6,9 @@ export default function createGridCells() {
 
   for (let i = 0; i < (GAME.stage + 2) * GAME.colsNumber; i++) {
     const gridCell = createElement('div', 'grid__cell', '');
+    gridCell.addEventListener('click', function(e) {
+
+    });
     cells.append(gridCell);
   }
   return cells;

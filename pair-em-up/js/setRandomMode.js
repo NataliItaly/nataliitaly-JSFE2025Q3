@@ -4,10 +4,10 @@ import { GAME } from "./variables.js";
 import shuffleArray from "./shuffleArray.js";
 
 export default function setRandomMode() {
-  setSequenceNumbers()
+  const currentArr = setSequenceNumbers();
   const totalArr = [];
-  for (let i = 0; i < GAME.digitsArr.length / GAME.colsNumber; i++) {
-    const rowArr = GAME.digitsArr.slice(i * GAME.colsNumber, (i + 1) * GAME.colsNumber);
+  for (let i = 0; i < currentArr.length / GAME.colsNumber; i++) {
+    const rowArr = currentArr.slice(i * GAME.colsNumber, (i + 1) * GAME.colsNumber);
     totalArr.push(rowArr);
   }
 
@@ -16,7 +16,6 @@ export default function setRandomMode() {
     const shuffledRow = shuffleArray(row);
     shuffledArr.push(...shuffledRow);
   }
-  console.log('shuffle arr', shuffledArr);
 
   const cells = createGridCells();
   const grid =  document.querySelector('.grid')
@@ -25,8 +24,9 @@ export default function setRandomMode() {
   const cellsArr = [...grid.children];
 
   for (let i = 0; i < shuffledArr.length; i++) {
-    console.log(shuffledArr[i])
-    console.log(cells[i])
-    cellsArr[i].textContent = shuffledArr[i]
+    cellsArr[i].textContent = shuffledArr[i];
+    cellsArr[i].dataset.value = shuffledArr[i];
   }
+
+  GAME.digitsArr = shuffledArr;
 }

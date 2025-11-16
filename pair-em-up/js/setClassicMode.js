@@ -1,12 +1,20 @@
 import { GAME } from "./variables.js";
 import setSequenceNumbers from "./setSequenceNumbers.js";
+import createGridCells from "./createGridCells.js";
 
 export default function setClassicMode() {
-  setSequenceNumbers();
+  const currentArr = setSequenceNumbers();
 
-  const cells = Array.from(document.querySelectorAll('.grid__cell'));
-  for (let i = 0; i < GAME.digitsArr.length; i++) {
-    cells[i].textContent = '';
-    cells[i].textContent = GAME.digitsArr[i];
+  const cells = createGridCells();
+  const grid =  document.querySelector('.grid')
+  grid.innerHTML = '';
+  grid.append(cells);
+  const cellsArr = [...grid.children];
+
+  for (let i = 0; i < currentArr.length; i++) {
+    cellsArr[i].textContent = currentArr[i];
+    cellsArr[i].dataset.value = currentArr[i];
   }
+
+  GAME.digitsArr = currentArr;
 }

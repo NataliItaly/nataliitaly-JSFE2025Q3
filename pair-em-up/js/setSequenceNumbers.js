@@ -3,14 +3,17 @@ import { GAME } from "./variables.js";
 export default function setSequenceNumbers() {
   let n = 1;
 
-  let currentNumbers = (GAME.stage === 1 && GAME.stage + 2 <= GAME.maxRowsNumber) ? GAME.colsNumber * 3 : GAME.colsNumber * (GAME.stage + 2);
+  let currentNumbers = GAME.colsNumber * (GAME.stage + 2);
+  const arr = [];
 
-  while (GAME.digitsArr.length < currentNumbers) {
+  while (arr.length < currentNumbers) {
     let str = String(n);
     for (let char of str) {
-      if (char !== '0') GAME.digitsArr.push(char);
-      if (GAME.digitsArr.length === 27) break;
+      if (char !== '0') arr.push(char);
+      if (arr.length === currentNumbers) break;
     }
     n++;
   }
+
+  return arr;
 }
