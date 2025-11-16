@@ -6,11 +6,12 @@ import setChaoticMode from "./setChaoticMode.js";
 
 export default function createToolbar() {
   const toolbar = createElement('div', 'toolbar', '');
-  const toolbarMode = createElement('div', 'toolbar__mode', 'Mode');
+  const toolbarMode = createElement('div', 'toolbar__mode', '');
+  const toolbarModeTitle = createElement('span', 'toolbar__mode-title', 'Mode');
   const toolbarModeClassic = createElement('button', 'toolbar__mode-btn', 'Classic', [{id: 'classic'}]);
   const toolbarModeRandom = createElement('button', 'toolbar__mode-btn', 'Random', [{id: 'random'}]);
   const toolbarModeChaotic = createElement('button', 'toolbar__mode-btn', 'Chaotic', [{id: 'chaotic'}]);
-  toolbarMode.append(toolbarModeClassic, toolbarModeRandom, toolbarModeChaotic);
+  toolbarMode.append(toolbarModeTitle, toolbarModeClassic, toolbarModeRandom, toolbarModeChaotic);
 
   toolbar.addEventListener('click', function(e) {
     if (e.target.classList.contains('toolbar__mode-btn')) {

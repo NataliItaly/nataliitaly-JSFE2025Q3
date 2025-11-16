@@ -5,7 +5,7 @@ import createGridCells from "./createGridCells.js";
 
 export default function createGrid() {
   const grid = createElement('div', 'grid', '');
-  const cells = createGridCells();
-  grid.append(cells);
+  /* const cells = createGridCells();
+  grid.append(cells); */
   return grid;
 }
