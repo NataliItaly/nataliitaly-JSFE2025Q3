@@ -54,12 +54,23 @@ button {
   justify-content: space-between;
 }
 
+.toolbar__mode--active {
+  background-color: gray;
+}
+
+.main {
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  gap: 100px;
+  padding-top: 50px;
+}
+
 .grid {
   width: 400px;
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
-  margin: 50px auto;
 }
 
 .grid__row {
