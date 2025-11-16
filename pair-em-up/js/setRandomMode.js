@@ -23,7 +23,7 @@ export default function setRandomMode() {
   grid.innerHTML = '';
   grid.append(cells);
   const cellsArr = [...grid.children];
-  console.log(document.querySelector('.grid'));
+
   for (let i = 0; i < shuffledArr.length; i++) {
     console.log(shuffledArr[i])
     console.log(cells[i])
