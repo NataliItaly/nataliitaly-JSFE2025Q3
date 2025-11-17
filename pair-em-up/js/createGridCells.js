@@ -19,26 +19,26 @@ export default function createGridCells() {
         document.querySelector(`[data-num="${GAME.step.current.num}"]`).classList.add('grid__cell--active');
 console.log('e.target.dataset.value', e.target.dataset.value, 'GAME.step.current.value', GAME.step.current.value)
         if (
-          (e.target.dataset.num === GAME.step.current.num - 1)
-          || (e.target.dataset.num === GAME.step.current.num + 1)
-          || ((e.target.dataset.x === GAME.step.current.coords[0]) && (e.target.dataset.y === GAME.step.current.coords[1] - 1))
-          || ((e.target.dataset.x === GAME.step.current.coords[0]) && (e.target.dataset.y === GAME.step.current.coords[1] + 1))
+          (Number(e.target.dataset.num) == Number(GAME.step.current.num) - 1)
+          || (Number(e.target.dataset.num) == Number(GAME.step.current.num) + 1)
+          || ((Number(e.target.dataset.x) == Number(GAME.step.current.coords[0])) && (Number(e.target.dataset.y) == Number(GAME.step.current.coords[1]) - 1))
+          || ((Number(e.target.dataset.x) == Number(GAME.step.current.coords[0])) && (Number(e.target.dataset.y) == Number(GAME.step.current.coords[1]) + 1))
         ) {
           console.log('click near')
-          if (e.target.dataset.value === 5 && GAME.step.current.value === 5) {
+          if (e.target.dataset.value == 5 && GAME.step.current.value == 5) {
             GAME.score += RULES.doubleFivePair;
             console.log(GAME.score)
             e.target.textContent = '';
             document.querySelector(`[data-num="${GAME.step.current.num}"]`).textContent = '';
 
           }
-          else if (e.target.dataset.value === GAME.step.current.value) {
+          else if (e.target.dataset.value == GAME.step.current.value) {
             GAME.score += RULES.identicalPair;
             e.target.textContent = '';
             document.querySelector(`[data-num="${GAME.step.current.num}"]`).textContent = '';
             console.log(GAME.score)
           }
-          else if (e.target.dataset.value + GAME.step.current.value === 10) {
+          else if (Number(e.target.dataset.value) + Number(GAME.step.current.value) === 10) {
             GAME.score += RULES.sumToTenPair;
             e.target.textContent = '';
             document.querySelector(`[data-num="${GAME.step.current.num}"]`).textContent = '';
