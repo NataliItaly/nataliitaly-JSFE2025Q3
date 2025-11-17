@@ -1,6 +1,7 @@
 import { GAME } from "./variables.js";
 import { RULES } from "./variables.js";
 import createElement from "./createElement.js";
+import playAudio from "./playAudio.js";
 
 export default function createGridCells() {
   const cells = document.createDocumentFragment();
@@ -12,12 +13,14 @@ export default function createGridCells() {
     gridCell.addEventListener('click', function(e) {
       if (!GAME.isPlaying) return;
 
+      GAME.moves++;
+
       document.querySelectorAll('.grid__cell').forEach(cell => cell.classList.remove('grid__cell--active'));
       e.target.classList.add('grid__cell--active');
 
       if (GAME.step.current.value) {
-        document.querySelector(`[data-num="${GAME.step.current.num}"]`).classList.add('grid__cell--active');
-console.log('e.target.dataset.value', e.target.dataset.value, 'GAME.step.current.value', GAME.step.current.value)
+        const prevElement = document.querySelector(`[data-num="${GAME.step.current.num}"]`);
+        prevElement.classList.add('grid__cell--active');
         if (
           (Number(e.target.dataset.num) == Number(GAME.step.current.num) - 1)
           || (Number(e.target.dataset.num) == Number(GAME.step.current.num) + 1)
@@ -27,27 +30,67 @@ console.log('e.target.dataset.value', e.target.dataset.value, 'GAME.step.current
           console.log('click near')
           if (e.target.dataset.value == 5 && GAME.step.current.value == 5) {
             GAME.score += RULES.doubleFivePair;
-            console.log(GAME.score)
+            setTimeout(function() {
+              e.target.classList.add('pair');
+              prevElement.classList.add('pair');
+            }, 1000);
             e.target.textContent = '';
-            document.querySelector(`[data-num="${GAME.step.current.num}"]`).textContent = '';
+            prevElement.textContent = '';
 
           }
           else if (e.target.dataset.value == GAME.step.current.value) {
             GAME.score += RULES.identicalPair;
-            e.target.textContent = '';
-            document.querySelector(`[data-num="${GAME.step.current.num}"]`).textContent = '';
-            console.log(GAME.score)
+            e.target.classList.add('pair');
+            prevElement.classList.add('pair');
+            setTimeout(function() {
+              playAudio('pair');
+              e.target.classList.remove('pair');
+              prevElement.classList.remove('pair');
+              e.target.classList.remove('grid__cell--active');
+              prevElement.classList.remove('grid__cell--active');
+              e.target.textContent = '';
+              prevElement.textContent = '';
+              console.log(GAME)
+              console.log('pair')
+
+            }, 400);
+            GAME.step.current.value = null;
+            GAME.step.current.num = null;
+            GAME.step.current.coords[0] = null;
+            GAME.step.current.coords[1] = null;
+            prevElement.dataset.value = '';
+            e.target.dataset.value = '';
+            GAME.digitsArr[prevElement.dataset.num] = '';
+            GAME.digitsArr[e.target.dataset.num] = ''
+            console.log(GAME)
+
+            const scoreElement = document.querySelector('.result__current');
+
+            setTimeout(function() {
+              scoreElement.textContent = GAME.score;
+              scoreElement.classList.add('result__current--active');
+              setTimeout(function() {
+                scoreElement.classList.remove('result__current--active');
+                playAudio('score');
+                console.log('score')
+              }, 400)
+
+            }, 700);
+
           }
           else if (Number(e.target.dataset.value) + Number(GAME.step.current.value) === 10) {
             GAME.score += RULES.sumToTenPair;
+            setTimeout(function() {
+              e.target.classList.add('pair');
+              prevElement.classList.add('pair');
+            }, 1000);
             e.target.textContent = '';
-            document.querySelector(`[data-num="${GAME.step.current.num}"]`).textContent = '';
-            console.log(GAME.score)
+            prevElement.textContent = '';
           }
           else {
             return;
           }
-
+          console.log(GAME.score)
         }
       }
 

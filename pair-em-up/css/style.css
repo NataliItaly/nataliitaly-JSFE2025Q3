@@ -90,6 +90,7 @@ button:hover {
 
 .result__current {
   text-align: right;
+  transition: all 0.5s;
 }
 
 .result__current,
@@ -97,6 +98,11 @@ button:hover {
   width: 50px;
   font-family: "Caveat Brush", cursive;
   font-size: 40px;
+}
+
+.result__current--active {
+  color: #f74312;
+  font-size: 70px;
 }
 
 .toolbar {
@@ -171,7 +177,7 @@ button:hover {
   border: 3px solid #f06944;
   border-radius: 8px;
   cursor: pointer;
-  transition: 0.4s;
+  transition: all 0.4s;
 }
 
 .grid__cell:hover {
@@ -231,4 +237,10 @@ button:hover {
 #yes-btn {
   background-color: #360357;
   border-width: medium;
+}
+
+.pair {
+  color: #ff2600;
+  background-color: #ece270;
+  border: 4px solid #ff2600;
 }
