@@ -184,6 +184,16 @@ button:hover {
   pointer-events: none;
 }
 
+.grid__cell--active {
+  color: #290143;
+  background-color: #f0b184;
+}
+
+.grid__cell--active:hover {
+  color: #f06944;
+  background-color: #f0b4a4;
+}
+
 .grid__add-numbers:disabled {
   opacity: 0.4;
   pointer-events: none;
