@@ -1,0 +1,38 @@
+import { GAME, RULES } from "./variables.js";
+import resetGameStep from "./resetGameStep.js";
+import playAudio from "./playAudio.js";
+
+export default function updateSuccessStep(el1, el2) {
+  resetGameStep();
+
+  GAME.digitsArr[el1.dataset.num] = ''
+  GAME.digitsArr[el2.dataset.num] = '';
+
+  el1.classList.add('pair');
+  el2.classList.add('pair');
+
+  setTimeout(function() {
+    playAudio('pair');
+    el1.classList.remove('pair');
+    el2.classList.remove('pair');
+    el1.classList.remove('grid__cell--active');
+    el2.classList.remove('grid__cell--active');
+    el1.textContent = '';
+    el2.textContent = '';
+  }, 400);
+
+  el1.dataset.value = '';
+  el2.dataset.value = '';
+
+  const scoreElement = document.querySelector('.result__current');
+
+  setTimeout(function() {
+    scoreElement.textContent = GAME.score;
+    scoreElement.classList.add('result__current--active');
+    setTimeout(function() {
+      scoreElement.classList.remove('result__current--active');
+      playAudio('score');
+    }, 400)
+
+  }, 1000);
+}
