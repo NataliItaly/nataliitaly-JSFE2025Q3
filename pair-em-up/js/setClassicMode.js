@@ -3,7 +3,9 @@ import setSequenceNumbers from "./setSequenceNumbers.js";
 import createGridCells from "./createGridCells.js";
 
 export default function setClassicMode() {
-  const currentArr = setSequenceNumbers();
+  const addedArr = setSequenceNumbers().slice(GAME.digitsArr.length);
+  const currentArr = [...GAME.digitsArr, ...addedArr];
+  GAME.digitsArr = currentArr;
 
   const cells = createGridCells();
   const grid =  document.querySelector('.grid')
@@ -15,6 +17,9 @@ export default function setClassicMode() {
     cellsArr[i].textContent = currentArr[i];
     cellsArr[i].dataset.value = currentArr[i];
   }
-document.querySelectorAll('.grid__cell').forEach(cell => cell.classList.add('grid__cell--disabled'));
+
+  if (!GAME.isPlaying) {
+    document.querySelectorAll('.grid__cell').forEach(cell => cell.classList.add('grid__cell--disabled'));
+  }
   GAME.digitsArr = currentArr;
 }

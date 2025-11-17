@@ -17,7 +17,7 @@ document.body.append(header, toolbar, main);
 document.querySelector(`#${GAME.mode}`).classList.add('toolbar__mode--active');
 
 if (GAME.mode === 'classic') {
-    setClassicMode();
-  }
+  setClassicMode();
+}
 
 

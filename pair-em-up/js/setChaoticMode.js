@@ -11,16 +11,20 @@ export default function setChaoticMode() {
     chaoticArr.push(...shuffledArr);
   }
 
+  const currentArr = [...GAME.digitsArr, ...chaoticArr.slice(GAME.digitsArr.length)];
+  GAME.digitsArr = currentArr;
+
   const cells = createGridCells();
   const grid =  document.querySelector('.grid')
   grid.innerHTML = '';
   grid.append(cells);
   const cellsArr = [...grid.children];
 
-  for (let i = 0; i < chaoticArr.length; i++) {
-    cellsArr[i].textContent = chaoticArr[i];
-    cellsArr[i].dataset.value = chaoticArr[i];
+  for (let i = 0; i < currentArr.length; i++) {
+    cellsArr[i].textContent = currentArr[i];
+    cellsArr[i].dataset.value = currentArr[i];
   }
-  document.querySelectorAll('.grid__cell').forEach(cell => cell.classList.add('grid__cell--disabled'));
-  GAME.digitsArr = chaoticArr;
+  if (!GAME.isPlaying) {
+    document.querySelectorAll('.grid__cell').forEach(cell => cell.classList.add('grid__cell--disabled'));
+  }
 }
