@@ -5,7 +5,5 @@ import createGridCells from "./createGridCells.js";
 
 export default function createGrid() {
   const grid = createElement('div', 'grid', '', [{title: 'Click Start Game Button to start the game'}]);
-  /* const cells = createGridCells();
-  grid.append(cells); */
   return grid;
 }

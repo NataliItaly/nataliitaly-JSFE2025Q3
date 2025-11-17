@@ -35,14 +35,7 @@ export default function createToolbar() {
     }
   });
 
-  const timer = createElement('div', 'timer', '');
-  const setTimer = () => {
-    let time = 0;
-      time += 1;
-      const hours = Math.floor(time / 60);
-      const minutes = time % 60;
-      return `${hours}:${minutes}`;
-  }
+  const timerEl = createElement('div', 'timer', '');
   const timerSpan = createElement('span', 'timer__span', '00:00');
   const timerBtn = createElement('button', 'timer__btn', 'Start Game');
   timerBtn.addEventListener('click', function(e) {
@@ -53,9 +46,9 @@ export default function createToolbar() {
       finishGame(e);
     }
   });
-  timer.append(timerSpan, timerBtn);
+  timerEl.append(timerSpan, timerBtn);
 
-  toolbar.append(toolbarMode, timer);
+  toolbar.append(toolbarMode, timerEl);
 
   return toolbar;
 }

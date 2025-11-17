@@ -1,8 +1,12 @@
 import createElement from "./createElement.js";
+import setTimer from "./setTimer.js";
 import { GAME } from "./variables.js";
 
-export default function startGame(e) {
+export default function finishGame(e) {
   GAME.isPlaying = false;
+
+  clearInterval(GAME.timerId);
+
   e.target.textContent = 'Start Game';
   document.getElementById('add-numbers').disabled = true;
   document.querySelectorAll('.grid__cell').forEach(cell => cell.classList.add('grid__cell--disabled'));

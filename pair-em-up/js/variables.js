@@ -10,6 +10,7 @@ export const GAME = {
   moves: 0,
   addNumbersCount: 0,
   eraserCount: 0,
+  timerId: null
 }
 
 export const RULES = {
