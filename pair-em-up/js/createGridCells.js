@@ -11,6 +11,7 @@ export default function createGridCells() {
     const cellX = i % RULES.colsNumber;
     const cellY = Math.floor(i / RULES.colsNumber);
     const gridCell = createElement('div', 'grid__cell', '', [{'data-x': cellX}, {'data-y': cellY}, {'data-num': i}]);
+
     gridCell.addEventListener('click', function(e) {
       if (!GAME.isPlaying) return;
 
@@ -28,19 +29,41 @@ export default function createGridCells() {
         const isSumToTen = !isDoubleFive && Number(e.target.dataset.value) + Number(GAME.step.current.value) === 10;
 
         if (isDoubleFive || isIdentical || isSumToTen) {
-          if (
-            (Number(e.target.dataset.num) == Number(GAME.step.current.num) - 1)
-            || (Number(e.target.dataset.num) == Number(GAME.step.current.num) + 1)
-            || ((Number(e.target.dataset.x) == Number(GAME.step.current.coords[0])) && (Number(e.target.dataset.y) == Number(GAME.step.current.coords[1]) - 1))
-            || ((Number(e.target.dataset.x) == Number(GAME.step.current.coords[0])) && (Number(e.target.dataset.y) == Number(GAME.step.current.coords[1]) + 1))
-          ) {
-            console.log('click near')
-
+          // check if no numbers between in the same row with boundaries
+          if (GAME.digitsArr.slice(Math.min(e.target.dataset.num, GAME.step.current.num), Math.max(e.target.dataset.num, GAME.step.current.num) + 1).filter(el => el !== '').length === 2) {
+            console.log('click between empty')
             if (isDoubleFive) GAME.score += RULES.doubleFivePair;
             if (isIdentical) GAME.score += RULES.identicalPair;
             if (isSumToTen) GAME.score += RULES.sumToTenPair;
 
             updateSuccessStep(e.target, prevElement)
+          }
+          // check if there are empty field between vertically
+          else if (e.target.dataset.x == GAME.step.current.coords[0]) {
+            const arr = [];
+            const startNum = Math.min(e.target.dataset.num, GAME.step.current.num);
+            const endNum = Math.max(e.target.dataset.num, GAME.step.current.num) + 1;
+            let k = startNum
+            while (k <= endNum) {
+              arr.push(GAME.digitsArr[k]);
+              k += RULES.colsNumber;
+            }
+            console.log(arr);
+            if (arr.filter(el => el !== '').length === 2) {
+              if (isDoubleFive) GAME.score += RULES.doubleFivePair;
+              if (isIdentical) GAME.score += RULES.identicalPair;
+              if (isSumToTen) GAME.score += RULES.sumToTenPair;
+
+              updateSuccessStep(e.target, prevElement)
+            }
+            else {
+              updateFailStep(e.target, prevElement);
+              return;
+            }
+          }
+          else {
+            updateFailStep(e.target, prevElement);
+            return;
           }
         }
         else {
