@@ -24,7 +24,7 @@ export default function updateSuccessStep(el1, el2) {
   el1.dataset.value = '';
   el2.dataset.value = '';
 
-  const scoreElement = document.querySelector('.result__current');
+  const scoreElement = document.getElementById('score');
 
   setTimeout(function() {
     scoreElement.textContent = GAME.score;

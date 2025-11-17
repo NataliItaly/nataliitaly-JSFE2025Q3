@@ -84,6 +84,7 @@ button:hover {
   justify-content: center;
   align-items: center;
   gap: 10px;
+  color: #f06944;
   color: #ec8c72;
   text-transform: uppercase;
 }
@@ -127,6 +128,21 @@ button:hover {
 .toolbar__mode--active:hover,
 .timer__btn:hover,
 #no-btn:hover {
+  color: #f74312;
+  background-color: #f7a38b;
+}
+
+.toolbar__mode-btn:disabled {
+  opacity: 0.8;
+  cursor: not-allowed;
+}
+
+.toolbar__mode-btn:disabled:hover {
+  color: #ec7351;
+  background-color: inherit;
+}
+
+.toolbar__mode--active:disabled:hover {
   color: #f74312;
   background-color: #f7a38b;
 }
@@ -218,10 +234,22 @@ button:hover {
 }
 
 .popup__content {
-  padding: 30px;
+  padding: 45px 30px 30px;
   color: #290143;
   background-color: #f0b184;
   border-radius: 15px;
+  position: relative;
+}
+
+.popup__close {
+  position: absolute;
+  top: 5px;
+  right: 0;
+  color: #ec7351;
+  font-family: monospace;
+  font-size: 20px;
+  line-height: 16px;
+  padding: 3px 5px;
 }
 
 .popup__text {

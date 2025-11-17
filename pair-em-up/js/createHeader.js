@@ -23,7 +23,7 @@ export default function createHeader() {
  */
 
   const result = createElement('div', 'result', 'Score');
-  const resultCurrent = createElement('div', 'result__current', '0');
+  const resultCurrent = createElement('div', 'result__current', '0', [{id: 'score'}]);
   const resultTotal = createElement('div', 'result__total', '100');
   result.append(resultCurrent, '/', resultTotal);
 

@@ -1,9 +1,9 @@
-import { GAME } from "./variables.js";
+import { GAME, RULES } from "./variables.js";
 
 export default function setSequenceNumbers() {
   let n = 1;
 
-  let currentNumbers = GAME.colsNumber * (GAME.stage + 2);
+  let currentNumbers = RULES.colsNumber * (GAME.stage + 2);
   const arr = [];
 
   while (arr.length < currentNumbers) {

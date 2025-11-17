@@ -1,13 +1,13 @@
 import setSequenceNumbers from "./setSequenceNumbers.js";
 import createGridCells from "./createGridCells.js";
-import { GAME } from "./variables.js";
+import { GAME, RULES } from "./variables.js";
 import shuffleArray from "./shuffleArray.js";
 
 export default function setRandomMode() {
   const currentArr = setSequenceNumbers();
   const totalArr = [];
-  for (let i = 0; i < currentArr.length / GAME.colsNumber; i++) {
-    const rowArr = currentArr.slice(i * GAME.colsNumber, (i + 1) * GAME.colsNumber);
+  for (let i = 0; i < currentArr.length / RULES.colsNumber; i++) {
+    const rowArr = currentArr.slice(i * RULES.colsNumber, (i + 1) * RULES.colsNumber);
     totalArr.push(rowArr);
   }
 
