@@ -3,6 +3,7 @@ import { GAME } from "./variables.js";
 import setClassicMode from "./setClassicMode.js";
 import setRandomMode from "./setRandomMode.js";
 import setChaoticMode from "./setChaoticMode.js";
+import setTimerString from "./setTimerString.js";
 import startGame from "./startGame.js";
 import finishGame from "./finishGame.js";
 
@@ -36,7 +37,8 @@ export default function createToolbar() {
   });
 
   const timerEl = createElement('div', 'timer', '');
-  const timerSpan = createElement('span', 'timer__span', '00:00');
+  const timerStr = setTimerString(GAME.currentTime);
+  const timerSpan = createElement('span', 'timer__span', timerStr);
   const timerBtn = createElement('button', 'timer__btn', 'Start Game');
   timerBtn.addEventListener('click', function(e) {
     if (GAME.isPlaying === false) {

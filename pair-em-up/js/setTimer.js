@@ -1,9 +1,13 @@
+import { GAME } from "./variables.js";
+import setTimerString from "./setTimerString.js";
+
 export default function setTimer() {
-  let count = 0;
+  let count = GAME.currentTime;
   const timerSpan = document.querySelector('.timer__span');
   const intervalId = setInterval(function() {
-    count++;
-    timerSpan.textContent = `${String(Math.floor(count / 60)).padStart(2, '0')}:${String(count % 60).padStart(2, '0')}`;
+    GAME.currentTime++;
+
+    timerSpan.textContent = setTimerString(GAME.currentTime);
   }, 1000);
   return intervalId;
 }

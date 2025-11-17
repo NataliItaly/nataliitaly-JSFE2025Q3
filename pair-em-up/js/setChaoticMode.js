@@ -21,6 +21,6 @@ export default function setChaoticMode() {
     cellsArr[i].textContent = chaoticArr[i];
     cellsArr[i].dataset.value = chaoticArr[i];
   }
-
+  document.querySelectorAll('.grid__cell').forEach(cell => cell.classList.add('grid__cell--disabled'));
   GAME.digitsArr = chaoticArr;
 }

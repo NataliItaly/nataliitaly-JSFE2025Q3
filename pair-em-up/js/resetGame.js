@@ -1,4 +1,7 @@
 import { GAME } from "./variables.js";
+import setClassicMode from "./setClassicMode.js";
+import setRandomMode from "./setRandomMode.js";
+import setChaoticMode from "./setChaoticMode.js";
 
 export default function resetGame() {
   GAME.isPlaying = false;
@@ -11,5 +14,10 @@ export default function resetGame() {
   GAME.addNumbersCount = 0;
   GAME.eraserCount = 0;
   GAME.timerId = null;
+  GAME.currentTime = 0;
+
+  if (GAME.mode === 'classic') setClassicMode();
+  else if (GAME.mode === 'random') setRandomMode();
+  else if (GAME.mode === 'chaotic') setChaoticMode();
 }
 

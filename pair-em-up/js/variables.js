@@ -8,7 +8,8 @@ export const GAME = {
   moves: 0,
   addNumbersCount: 0,
   eraserCount: 0,
-  timerId: null
+  timerId: null,
+  currentTime: 0
 }
 
 export const RULES = {

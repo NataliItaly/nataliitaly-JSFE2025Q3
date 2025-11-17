@@ -1,6 +1,7 @@
 import createElement from "./createElement.js";
 import resetGame from "./resetGame.js";
 import setTimer from "./setTimer.js";
+import setTimerString from "./setTimerString.js";
 import { GAME } from "./variables.js";
 
 export default function finishGame(e) {
@@ -17,12 +18,15 @@ export default function finishGame(e) {
   popup.append(popupContent);
   document.body.append(popup);
 
-  clearInterval(GAME.timerId);  // ?
+  clearInterval(GAME.timerId);
+  GAME.isPlaying = false;
 
   // 1- replay game after pause;
   popupClose.addEventListener('click', function(e) {
     e.target.closest('.popup').remove();
-    // continue timer
+    GAME.timerId = setTimer();
+    GAME.isPlaying = true;
+    return;
   });
 
   // 2- no save game - finish the game and reset UI
@@ -44,7 +48,8 @@ export default function finishGame(e) {
     });
 
     document.getElementById('score').textContent = GAME.score;
-    document.querySelector('.timer__span').textContent = '00:00';
+    document.querySelector('.timer__span').textContent = setTimerString(GAME.currentTime);
+    e.target.textContent = 'Start Game';
   });
 
   // 3- save the game
@@ -57,12 +62,4 @@ export default function finishGame(e) {
     document.querySelector('.toolbar').append(continueBtn);
     e.target.closest('.popup').remove();
   });
-
-  GAME.isPlaying = false;
-
-  clearInterval(GAME.timerId);
-
-  e.target.textContent = 'Start Game';
-  document.getElementById('add-numbers').disabled = true;
-  document.querySelectorAll('.grid__cell').forEach(cell => cell.classList.add('grid__cell--disabled'));
 }

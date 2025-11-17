@@ -27,6 +27,6 @@ export default function setRandomMode() {
     cellsArr[i].textContent = shuffledArr[i];
     cellsArr[i].dataset.value = shuffledArr[i];
   }
-
+  document.querySelectorAll('.grid__cell').forEach(cell => cell.classList.add('grid__cell--disabled'));
   GAME.digitsArr = shuffledArr;
 }

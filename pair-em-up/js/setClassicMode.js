@@ -15,6 +15,6 @@ export default function setClassicMode() {
     cellsArr[i].textContent = currentArr[i];
     cellsArr[i].dataset.value = currentArr[i];
   }
-
+document.querySelectorAll('.grid__cell').forEach(cell => cell.classList.add('grid__cell--disabled'));
   GAME.digitsArr = currentArr;
 }
