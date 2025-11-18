@@ -11,7 +11,9 @@ export default function startGame(e) {
     btn.title = "You cannot change mode after starting the game";
   });
 
+  const toolsPanelBtns = document.getElementById('tools-panel').querySelectorAll('button');
+  toolsPanelBtns.forEach(btn => btn.disabled = false);
+
   e.target.textContent = 'Stop Game';
-  document.getElementById('add-numbers').disabled = false;
   document.querySelectorAll('.grid__cell').forEach(cell => cell.classList.remove('grid__cell--disabled'));
 }

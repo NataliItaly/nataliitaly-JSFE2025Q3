@@ -8,10 +8,10 @@ export default function createHeader() {
   const authorName = createElement('span', 'author__name', 'NataliItaly');
   author.append(authorIcon, authorName);
 
-  const settings = createElement('div', 'settings', '');
+  /*const settings = createElement('div', 'settings', '');
   const settingsIconBtn = createElement('button', 'settings__icon-btn', '');
   const settingsIcon = createElement('img', 'settings__icon', '', [{src: './assets/images/settings.svg'}, {alt: 'Open settings'}]);
-  settingsIconBtn.append(settingsIcon);
+  settingsIconBtn.append(settingsIcon);*/
 
 
   const result = createElement('div', 'result', 'Score');
@@ -19,7 +19,7 @@ export default function createHeader() {
   const resultTotal = createElement('div', 'result__total', '100');
   result.append(resultCurrent, '/', resultTotal);
 
-  header.append(author, heading, result, settings, settingsIconBtn);
+  header.append(author, heading, result);
 
   return header;
 }

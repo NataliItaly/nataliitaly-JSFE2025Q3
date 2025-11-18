@@ -5,13 +5,15 @@ import createHeader from './createHeader.js';
 import createToolbar from './createToolbar.js';
 import setClassicMode from './setClassicMode.js';
 import { GAME } from './variables.js';
+import createToolsPanel from './createToolsPanel.js';
 
 const header = createHeader();
 const toolbar = createToolbar();
 const main = createElement('div', 'main', '');
 const grid = createGrid();
-const addNumBtn = addNumbersBtn();
-main.append(grid, addNumBtn);
+const toolsPanel = createToolsPanel();
+
+main.append(grid, toolsPanel);
 document.body.append(header, toolbar, main);
 
 document.querySelector(`#${GAME.mode}`).classList.add('toolbar__mode--active');

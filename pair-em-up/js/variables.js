@@ -9,7 +9,9 @@ export const GAME = {
   addNumbersCount: 0,
   eraserCount: 0,
   timerId: null,
-  currentTime: 0
+  currentTime: 0,
+  wasShuffled: 0,
+  wasAdded: 0
 }
 
 export const RULES = {

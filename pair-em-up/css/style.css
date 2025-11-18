@@ -30,6 +30,16 @@ button:hover {
   background-color: #4a027a;
 }
 
+button:disabled {
+  opacity: 0.8;
+  cursor: not-allowed;
+}
+
+button:disabled {
+  color: #f28567;
+  background-color: #4a027a;
+}
+
 .container {
   max-width: 1200px;
   padding: 0 20px;
@@ -247,11 +257,6 @@ button:hover {
   background-color: #f0b4a4;
 }
 
-.grid__add-numbers:disabled {
-  opacity: 0.4;
-  pointer-events: none;
-}
-
 .popup {
   position: absolute;
   top: 0;
@@ -339,4 +344,10 @@ button:hover {
   color: #f06944;
   text-transform: uppercase;
   text-shadow: 2px 2px 0 #4a027a;
+}
+
+.tools {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
 }

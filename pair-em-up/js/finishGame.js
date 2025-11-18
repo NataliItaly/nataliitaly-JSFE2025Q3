@@ -38,8 +38,8 @@ export default function finishGame(e) {
     const cells = document.querySelectorAll('.grid__cell');
     cells.forEach(cell => cell.classList.add('grid__cell--disabled'));
 
-    const addNumBtn = document.getElementById('add-numbers');
-    addNumBtn.disabled = true;
+    const toolsPanelBtns = document.getElementById('tools-panel').querySelectorAll('button');
+    toolsPanelBtns.forEach(btn => btn.disabled = true);
 
     const modeBtns = document.querySelectorAll('.toolbar__mode-btn');
     modeBtns.forEach(btn => {

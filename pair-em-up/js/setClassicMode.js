@@ -21,5 +21,4 @@ export default function setClassicMode() {
   if (!GAME.isPlaying) {
     document.querySelectorAll('.grid__cell').forEach(cell => cell.classList.add('grid__cell--disabled'));
   }
-  GAME.digitsArr = currentArr;
 }
