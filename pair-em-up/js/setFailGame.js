@@ -24,6 +24,6 @@ export default function setFailGame() {
   resetElements();
 
   setTimeout(function() {
-    //popup.remove();
+    popup.remove();
   }, 10000)
 }
