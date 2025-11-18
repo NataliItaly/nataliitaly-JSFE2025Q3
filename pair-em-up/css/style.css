@@ -351,3 +351,42 @@ button:disabled {
   flex-direction: column;
   gap: 15px;
 }
+
+@media (max-width: 850px) {
+  .header {
+    flex-wrap: wrap;
+  }
+
+  .heading {
+    width: 100%;
+    order: -1;
+  }
+
+  .toolbar {
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+  }
+
+  .main {
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 20px;
+    padding: 50px 10px;
+  }
+
+  .tools {
+    flex-direction: row;
+  }
+}
+
+@media (max-width: 520px) {
+  .grid {
+    width: 360px;
+  }
+
+  .grid__cell {
+    width: 35px;
+    height: 35px;
+  }
+}
