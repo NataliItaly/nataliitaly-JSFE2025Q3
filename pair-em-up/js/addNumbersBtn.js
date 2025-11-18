@@ -4,6 +4,7 @@ import setClassicMode from "./setClassicMode.js";
 import setRandomMode from "./setRandomMode.js";
 import setChaoticMode from "./setChaoticMode.js";
 import setFailGame from "./setFailGame.js";
+import saveCurrentGame from "./saveCurrentGame.js";
 
 export default function addNumbersBtn() {
   const btn = createElement('button', 'tools__btn', 'Add Numbers ', [{id: 'add-numbers'}]);
@@ -36,6 +37,8 @@ export default function addNumbersBtn() {
         btn.disabled = true;
       }, 400);
     }
+
+    saveCurrentGame();
   });
 
   return btn;

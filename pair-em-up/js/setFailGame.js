@@ -4,6 +4,8 @@ import setTimerString from "./setTimerString.js";
 import playAudio from "./playAudio.js";
 import resetGameVariable from "./resetGameVariable.js";
 import resetElements from "./resetElements.js";
+import saveCurrentGame from "./saveCurrentGame.js";
+
 
 export default function setFailGame() {
   const popup = createElement('div', 'popup__fail', '');
@@ -22,6 +24,7 @@ export default function setFailGame() {
   playAudio('game-over');
   resetGameVariable();
   resetElements();
+  saveCurrentGame();
 
   setTimeout(function() {
     popup.remove();

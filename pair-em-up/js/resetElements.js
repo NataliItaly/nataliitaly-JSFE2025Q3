@@ -1,5 +1,4 @@
 import { GAME, RULES } from "./variables.js";
-import setTimerString from "./setTimerString.js";
 
 export default function resetElements() {
   const cells = document.querySelectorAll('.grid__cell');

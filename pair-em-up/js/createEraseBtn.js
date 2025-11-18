@@ -1,5 +1,6 @@
 import { GAME, RULES } from "./variables.js";
 import createElement from "./createElement.js";
+import saveCurrentGame from "./saveCurrentGame.js";
 
 export default function createEraseBtn() {
   const btn = createElement('button', 'tools__btn', 'Erase Number ', [{id: 'erase-number'}]);
@@ -18,6 +19,8 @@ export default function createEraseBtn() {
         btn.disabled = true;
       }, 400)
     }
+
+    saveCurrentGame();
   });
 
   return btn

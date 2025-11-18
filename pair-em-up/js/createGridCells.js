@@ -2,6 +2,8 @@ import { GAME, RULES } from "./variables.js";
 import createElement from "./createElement.js";
 import updateSuccessStep from "./updateSuccessStep.js";
 import updateFailStep from "./updateFailStep.js";
+import saveCurrentGame from "./saveCurrentGame.js";
+
 
 export default function createGridCells() {
   const cells = document.createDocumentFragment();
@@ -24,6 +26,8 @@ export default function createGridCells() {
         GAME.step.current.coords = [null, null];
         GAME.digitsArr[e.target.dataset.num] = '';
         document.querySelectorAll('.grid__cell').forEach(cell => cell.classList.remove('grid__cell--active'));
+
+        saveCurrentGame();
         return;
       }
 
@@ -47,7 +51,8 @@ export default function createGridCells() {
             if (isIdentical) GAME.score += RULES.identicalPair;
             if (isSumToTen) GAME.score += RULES.sumToTenPair;
 
-            updateSuccessStep(e.target, prevElement)
+            updateSuccessStep(e.target, prevElement);
+            saveCurrentGame();
           }
           // check if there are empty field between vertically
           else if (e.target.dataset.x == GAME.step.current.coords[0]) {
@@ -65,7 +70,8 @@ export default function createGridCells() {
               if (isIdentical) GAME.score += RULES.identicalPair;
               if (isSumToTen) GAME.score += RULES.sumToTenPair;
 
-              updateSuccessStep(e.target, prevElement)
+              updateSuccessStep(e.target, prevElement);
+              saveCurrentGame();
             }
             else {
               updateFailStep(e.target, prevElement);
@@ -89,6 +95,8 @@ export default function createGridCells() {
         GAME.step.current.num = e.target.dataset.num;
         GAME.step.current.coords[0] = e.target.dataset.x;
         GAME.step.current.coords[1] = e.target.dataset.y;
+
+        saveCurrentGame();
       }
 
     });

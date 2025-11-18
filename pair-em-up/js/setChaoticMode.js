@@ -1,6 +1,8 @@
 import { GAME, RULES } from "./variables.js";
 import shuffleArray from "./shuffleArray.js";
 import createGridCells from "./createGridCells.js";
+import saveCurrentGame from "./saveCurrentGame.js";
+
 
 export default function setChaoticMode() {
   const rowsNumber = GAME.stage + 2;
@@ -13,6 +15,7 @@ export default function setChaoticMode() {
 
   let currentArr = GAME.stage === 1 ? chaoticArr : [...GAME.digitsArr, ...chaoticArr.slice(GAME.digitsArr.length)];
   GAME.digitsArr = currentArr;
+  saveCurrentGame();
 
   const cells = createGridCells();
   const grid =  document.querySelector('.grid')

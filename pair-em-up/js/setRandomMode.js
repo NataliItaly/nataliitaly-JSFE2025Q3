@@ -2,6 +2,7 @@ import setSequenceNumbers from "./setSequenceNumbers.js";
 import createGridCells from "./createGridCells.js";
 import { GAME, RULES } from "./variables.js";
 import shuffleArray from "./shuffleArray.js";
+import saveCurrentGame from "./saveCurrentGame.js";
 
 export default function setRandomMode() {
   const arr = setSequenceNumbers();
@@ -19,6 +20,8 @@ export default function setRandomMode() {
 
   let currentArr = GAME.stage === 1 ? shuffledArr : [...GAME.digitsArr, ...shuffledArr.slice(GAME.digitsArr.length)];
   GAME.digitsArr = currentArr;
+  saveCurrentGame();
+
   const cells = createGridCells();
   const grid =  document.querySelector('.grid')
   grid.innerHTML = '';

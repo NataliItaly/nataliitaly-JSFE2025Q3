@@ -1,9 +1,12 @@
 import { GAME } from "./variables.js";
 import setTimer from "./setTimer.js";
+import saveCurrentGame from "./saveCurrentGame.js";
+
 
 export default function startGame(e) {
   GAME.isPlaying = true;
   GAME.timerId = setTimer();
+  saveCurrentGame();
 
   const modeBtns = document.querySelectorAll('.toolbar__mode-btn');
   modeBtns.forEach(btn => {

@@ -4,6 +4,9 @@ import setTimer from "./setTimer.js";
 import setTimerString from "./setTimerString.js";
 import { GAME, RULES } from "./variables.js";
 import resetElements from "./resetElements.js";
+import saveCurrentGame from "./saveCurrentGame.js";
+import startGame from "./startGame.js";
+
 
 export default function finishGame(e) {
   // popup with question to save game or not
@@ -21,13 +24,14 @@ export default function finishGame(e) {
 
   clearInterval(GAME.timerId);
   GAME.isPlaying = false;
+  saveCurrentGame();
 
   // 1- replay game after pause;
   popupClose.addEventListener('click', function(e) {
     e.target.closest('.popup').remove();
     GAME.timerId = setTimer();
     GAME.isPlaying = true;
-    return;
+    saveCurrentGame();
   });
 
   // 2- no save game - finish the game and reset UI
@@ -40,12 +44,15 @@ export default function finishGame(e) {
 
   // 3- save the game
   popupBtnYes.addEventListener('click', function(e) {
-    const newGame = {game: GAME, id: new Date()};
+    const savedGame = structuredClone(GAME);
 
-    localStorage.setItem('SavedGAME', JSON.stringify(newGame));
+    localStorage.setItem('SavedGAME', JSON.stringify(savedGame));
 
     const continueBtn = createElement('button', 'continue-btn', 'Continue Game', [{id: 'continue-game'}]);
     document.querySelector('.toolbar').append(continueBtn);
+    continueBtn.addEventListener('click', function() {
+      startGame(); // start with savedGame
+    });
     e.target.closest('.popup').remove();
   });
 }

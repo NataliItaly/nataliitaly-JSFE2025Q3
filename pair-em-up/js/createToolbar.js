@@ -6,6 +6,8 @@ import setChaoticMode from "./setChaoticMode.js";
 import setTimerString from "./setTimerString.js";
 import startGame from "./startGame.js";
 import finishGame from "./finishGame.js";
+import saveCurrentGame from "./saveCurrentGame.js";
+
 
 export default function createToolbar() {
   const toolbar = createElement('div', 'toolbar', '');
@@ -22,6 +24,8 @@ export default function createToolbar() {
       toolbarBtns.forEach(btn => btn.classList.remove('toolbar__mode--active'));
       e.target.classList.add('toolbar__mode--active');
       GAME.mode = e.target.id;
+
+      saveCurrentGame();
     }
 
     if (e.target.id === 'classic') {
