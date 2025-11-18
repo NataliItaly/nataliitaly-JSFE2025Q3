@@ -14,6 +14,22 @@ export default function createGridCells() {
     gridCell.addEventListener('click', function(e) {
       if (!GAME.isPlaying) return;
 
+      if (GAME.isErasing) {
+        e.target.textContent = '';
+        e.target.dataset.value = '';
+        GAME.isErasing = false;
+        GAME.step.current.value = null;
+        GAME.step.current.num = null;
+        GAME.step.current.value = null;
+        GAME.step.current.coords = [null, null];
+        console.log(GAME.digitsArr)
+        GAME.digitsArr[e.target.dataset.num] = '';
+        console.log(GAME.digitsArr)
+        document.querySelectorAll('.grid__cell').forEach(cell => cell.classList.remove('grid__cell--active'));
+        document.getElementById('erase-count').textContent = RULES.maxEraserCount - GAME.wasErased;
+        return;
+      }
+
       GAME.moves++;
 
       document.querySelectorAll('.grid__cell').forEach(cell => cell.classList.remove('grid__cell--active'));
