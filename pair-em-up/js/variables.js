@@ -22,5 +22,5 @@ export const RULES = {
   maxAddNumbers: 10,
   maxDisplayAvailableNums: 5,
   maxShuffle: 5,
-  maxScore: 3
+  maxScore: 100
 }
