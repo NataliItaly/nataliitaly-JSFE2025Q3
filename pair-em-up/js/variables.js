@@ -11,7 +11,9 @@ export const GAME = {
   timerId: null,
   currentTime: 0,
   wasShuffled: 0,
-  wasAdded: 0
+  wasAdded: 0,
+  wasErased: 0,
+  isErasing: false
 }
 
 export const RULES = {
