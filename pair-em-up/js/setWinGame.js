@@ -2,6 +2,8 @@ import { GAME } from "./variables.js";
 import createElement from "./createElement.js";
 import setTimerString from "./setTimerString.js";
 import playAudio from "./playAudio.js";
+import resetGameVariable from "./resetGameVariable.js";
+import resetElements from "./resetElements.js";
 
 export default function setWinGame() {
   const popup = createElement('div', 'popup__win', '');
@@ -18,6 +20,8 @@ export default function setWinGame() {
   document.body.append(popup);
 
   playAudio('win');
+  resetGameVariable();
+  resetElements();
 
   setTimeout(function() {
     popup.remove();

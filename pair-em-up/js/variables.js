@@ -1,17 +1,18 @@
 export const GAME = {
   isPlaying: false,
+  rowsNumber: 3,
   mode: 'classic',
   stage: 1,
   digitsArr: [],
   step: {prev: {value: null, coords: [null, null]}, current: {value: null, num: null, coords: [null, null]}},
   score: 0,
   moves: 0,
-  addNumbersCount: 0,
-  eraserCount: 0,
   timerId: null,
   currentTime: 0,
   wasShuffled: 0,
+  addNumbersCount: 0,
   wasAdded: 0,
+  eraserCount: 0,
   wasErased: 0,
   isErasing: false
 }

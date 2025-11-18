@@ -34,6 +34,7 @@ button:hover {
 button:disabled {
   color: #f28567;
   background-color: inherit;
+  opacity: 0.8;
   cursor: not-allowed;
 }
 
@@ -373,6 +374,43 @@ button:disabled {
   line-height: 9px;
   position: relative;
   top: 3px;
+}
+
+.popup__fail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #ec8a70;
+  background-color: rgba(41, 1, 67, 0.8);
+}
+
+.popup__fail-content {
+  font-size: 24px;
+  text-align: center;
+  padding: 30px;
+  background-color: #360357;
+  border-radius: 12px;
+}
+
+.popup__fail-title {
+  font-family: "Caveat Brush", cursive;
+  font-size: 60px;
+  color: #f06944;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 #f0b4a4;
+}
+
+.popup__fail-span {
+  font-family: "Caveat Brush", cursive;
+  font-size: 50px;
+  color: #ec8c72;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 #4a027a;
 }
 
 @media (max-width: 850px) {

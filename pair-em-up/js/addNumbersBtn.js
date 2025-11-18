@@ -3,6 +3,7 @@ import { GAME, RULES } from "./variables.js";
 import setClassicMode from "./setClassicMode.js";
 import setRandomMode from "./setRandomMode.js";
 import setChaoticMode from "./setChaoticMode.js";
+import setFailGame from "./setFailGame.js";
 
 export default function addNumbersBtn() {
   const btn = createElement('button', 'tools__btn', 'Add Numbers ', [{id: 'add-numbers'}]);
@@ -13,7 +14,12 @@ export default function addNumbersBtn() {
   btn.addEventListener('click', function() {
     GAME.stage++;
     GAME.wasAdded++;
+    GAME.rowsNumber *= 2;
     btnSpan.textContent = `${RULES.maxAddNumbers - GAME.wasAdded}`;
+    if (GAME.rowsNumber >= RULES.maxRowsNumber) {
+      setFailGame();
+      return;
+    }
 
     if (GAME.mode === 'classic') {
       setClassicMode();
@@ -28,7 +34,7 @@ export default function addNumbersBtn() {
     if (GAME.wasAdded >= RULES.maxAddNumbers) {
       setTimeout(function() {
         btn.disabled = true;
-      }, 400)
+      }, 400);
     }
   });
 

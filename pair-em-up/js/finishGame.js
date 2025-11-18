@@ -1,8 +1,9 @@
 import createElement from "./createElement.js";
-import resetGame from "./resetGame.js";
+import resetGameVariable from "./resetGameVariable.js";
 import setTimer from "./setTimer.js";
 import setTimerString from "./setTimerString.js";
 import { GAME, RULES } from "./variables.js";
+import resetElements from "./resetElements.js";
 
 export default function finishGame(e) {
   // popup with question to save game or not
@@ -33,28 +34,8 @@ export default function finishGame(e) {
   popupBtnNo.addEventListener('click', function(e) {
     e.target.closest('.popup').remove();
 
-    resetGame();
-
-    const cells = document.querySelectorAll('.grid__cell');
-    cells.forEach(cell => cell.classList.add('grid__cell--disabled'));
-
-    const toolsPanelBtns = document.getElementById('tools-panel').querySelectorAll('button');
-    toolsPanelBtns.forEach(btn => btn.disabled = true);
-
-    const modeBtns = document.querySelectorAll('.toolbar__mode-btn');
-    modeBtns.forEach(btn => {
-      btn.disabled = false;
-      btn.title = "You cannot change mode after starting the game";
-    });
-
-    document.getElementById('score').textContent = GAME.score;
-    document.querySelector('.timer__span').textContent = setTimerString(GAME.currentTime);
-    document.getElementById('game-btn').textContent = 'Start Game';
-    document.getElementById('added-count').textContent = RULES.maxAddNumbers;
-    document.getElementById('shuffle-count').textContent = RULES.maxShuffle;
-    document.getElementById('erase-count').textContent = RULES.maxEraserCount;
-
-
+    resetGameVariable();
+    resetElements()
   });
 
   // 3- save the game
