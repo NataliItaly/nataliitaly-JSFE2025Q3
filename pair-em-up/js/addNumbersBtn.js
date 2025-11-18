@@ -15,8 +15,10 @@ export default function addNumbersBtn() {
       btn.disabled = true;
       return;
     }
+
     GAME.stage++;
     GAME.wasAdded++;
+    btnSpan.textContent = `${RULES.maxAddNumbers - GAME.wasAdded}`;
 
     if (GAME.mode === 'classic') {
       setClassicMode();

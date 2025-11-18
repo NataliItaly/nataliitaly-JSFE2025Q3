@@ -1,6 +1,7 @@
 import { GAME, RULES } from "./variables.js";
 import createElement from "./createElement.js";
 import shuffleArray from "./shuffleArray.js";
+import createGridCells from "./createGridCells.js";
 
 export default function createShuffleBtn() {
   const btn = createElement('button', 'tools__btn', 'Shuffle Numbers ', [{id: 'shuffle-btn'}]);
@@ -24,9 +25,9 @@ export default function createShuffleBtn() {
     grid.append(cells);
     const cellsArr = [...grid.children];
 
-    for (let i = 0; i < currentArr.length; i++) {
-      cellsArr[i].textContent = currentArr[i];
-      cellsArr[i].dataset.value = currentArr[i];
+    for (let i = 0; i < GAME.digitsArr.length; i++) {
+      cellsArr[i].textContent = GAME.digitsArr[i];
+      cellsArr[i].dataset.value = GAME.digitsArr[i];
     }
     if (!GAME.isPlaying) {
       document.querySelectorAll('.grid__cell').forEach(cell => cell.classList.add('grid__cell--disabled'));

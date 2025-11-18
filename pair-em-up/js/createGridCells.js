@@ -5,8 +5,9 @@ import updateFailStep from "./updateFailStep.js";
 
 export default function createGridCells() {
   const cells = document.createDocumentFragment();
-
-  for (let i = 0; i < (GAME.stage + 2) * RULES.colsNumber; i++) {
+  // GAME.stage * 3 - add 3 new lines
+  //(GAME.stage + 2) - add 1 line
+  for (let i = 0; i < (GAME.stage * 3) * RULES.colsNumber; i++) {
     const cellX = i % RULES.colsNumber;
     const cellY = Math.floor(i / RULES.colsNumber);
     const gridCell = createElement('div', 'grid__cell', '', [{'data-x': cellX}, {'data-y': cellY}, {'data-num': i}]);

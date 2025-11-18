@@ -4,7 +4,9 @@ import createGridCells from "./createGridCells.js";
 
 export default function setClassicMode() {
   const addedArr = setSequenceNumbers().slice(GAME.digitsArr.length);
+  console.log('added arr', addedArr)
   const currentArr = [...GAME.digitsArr, ...addedArr];
+  console.log('arr from mode', currentArr)
   GAME.digitsArr = currentArr;
 
   const cells = createGridCells();
