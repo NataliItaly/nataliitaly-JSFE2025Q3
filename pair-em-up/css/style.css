@@ -273,3 +273,40 @@ button:hover {
   background-color: #ece270;
   border: 4px solid #ff2600;
 }
+
+.popup__win {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(236, 139, 112, 0.8);
+}
+
+.popup__win-content {
+  padding: 30px;
+  background-color: #f0b4a4;
+  border-radius: 12px;
+  text-align: center;
+  color: #290143;
+  font-size: 24px;
+}
+
+.popup__win-title {
+  font-family: "Caveat Brush", cursive;
+  font-size: 60px;
+  color: #f06944;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 #4a027a;
+}
+
+.popup__win-span {
+  font-family: "Caveat Brush", cursive;
+  font-size: 50px;
+  color: #f06944;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 #4a027a;
+}

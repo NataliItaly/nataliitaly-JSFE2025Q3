@@ -1,6 +1,5 @@
 import { GAME, RULES } from "./variables.js";
 import createElement from "./createElement.js";
-import playAudio from "./playAudio.js";
 import updateSuccessStep from "./updateSuccessStep.js";
 import updateFailStep from "./updateFailStep.js";
 

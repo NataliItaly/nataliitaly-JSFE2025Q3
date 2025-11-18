@@ -21,5 +21,6 @@ export const RULES = {
   maxEraserCount: 5,
   maxAddNumbers: 10,
   maxDisplayAvailableNums: 5,
-  maxShuffle: 5
+  maxShuffle: 5,
+  maxScore: 3
 }

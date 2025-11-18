@@ -1,6 +1,7 @@
 import { GAME, RULES } from "./variables.js";
 import resetGameStep from "./resetGameStep.js";
 import playAudio from "./playAudio.js";
+import setWinGame from "./setWinGame.js";
 
 export default function updateSuccessStep(el1, el2) {
   resetGameStep();
@@ -32,6 +33,10 @@ export default function updateSuccessStep(el1, el2) {
     setTimeout(function() {
       scoreElement.classList.remove('result__current--active');
       playAudio('score');
+
+      if (GAME.score >= RULES.maxScore) {
+        setWinGame();
+      }
     }, 400)
 
   }, 1000);
