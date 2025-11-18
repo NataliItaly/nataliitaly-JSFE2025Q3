@@ -153,9 +153,16 @@ button:disabled {
   padding: 0 20px;
 }
 
-.toolbar__mode-title {
-  color: #ec8a70;
-  text-transform: uppercase;
+.toolbar__mode {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.toolbar__mode-btn {
+  padding: 10px 20px;
+  margin: 0;
 }
 
 .toolbar__mode--active,
@@ -381,6 +388,17 @@ button:disabled {
 }
 
 @media (max-width: 520px) {
+  .header {
+    gap: 25px;
+    padding: 30px 10px;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+  }
+
   .grid {
     width: 360px;
   }
