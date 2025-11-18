@@ -3,7 +3,9 @@ import createElement from "./createElement.js";
 import shuffleArray from "./shuffleArray.js";
 
 export default function createShuffleBtn() {
-  const btn = createElement('button', 'tools__shuffle-btn', 'Shuffle Numbers', [{id: 'shuffle-btn'}]);
+  const btn = createElement('button', 'tools__btn', 'Shuffle Numbers ', [{id: 'shuffle-btn'}]);
+  const btnSpan = createElement('span', 'tools__btn-span', `${RULES.maxShuffle - GAME.wasShuffled}`, [{id: 'shuffle-count'}]);
+  btn.append(btnSpan);
   btn.disabled = true;
 
   btn.addEventListener('click', function() {
@@ -12,6 +14,7 @@ export default function createShuffleBtn() {
       return;
     }
     GAME.wasShuffled++;
+    btnSpan.textContent = RULES.maxShuffle - GAME.wasShuffled;
     const shuffledDigits = shuffleArray(GAME.digitsArr);
     GAME.digitsArr = shuffledDigits;
 

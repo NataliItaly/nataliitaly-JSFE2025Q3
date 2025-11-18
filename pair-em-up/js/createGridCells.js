@@ -26,7 +26,6 @@ export default function createGridCells() {
         GAME.digitsArr[e.target.dataset.num] = '';
         console.log(GAME.digitsArr)
         document.querySelectorAll('.grid__cell').forEach(cell => cell.classList.remove('grid__cell--active'));
-        document.getElementById('erase-count').textContent = RULES.maxEraserCount - GAME.wasErased;
         return;
       }
 

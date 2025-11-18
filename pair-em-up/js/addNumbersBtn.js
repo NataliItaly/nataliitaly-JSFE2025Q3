@@ -5,7 +5,9 @@ import setRandomMode from "./setRandomMode.js";
 import setChaoticMode from "./setChaoticMode.js";
 
 export default function addNumbersBtn() {
-  const btn = createElement('button', 'grid__add-numbers', 'Add Numbers', [{id: 'add-numbers'}]);
+  const btn = createElement('button', 'tools__btn', 'Add Numbers ', [{id: 'add-numbers'}]);
+  const btnSpan = createElement('span', 'tools__btn-span', `${RULES.maxAddNumbers - GAME.wasAdded}`, [{id: 'added-count'}]);
+  btn.append(btnSpan);
   btn.disabled = true;
 
   btn.addEventListener('click', function() {
@@ -14,6 +16,7 @@ export default function addNumbersBtn() {
       return;
     }
     GAME.stage++;
+    GAME.wasAdded++;
     console.log(GAME.digitsArr)
 
     if (GAME.mode === 'classic') {

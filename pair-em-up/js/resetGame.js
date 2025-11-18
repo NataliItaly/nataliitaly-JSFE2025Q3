@@ -15,6 +15,11 @@ export default function resetGame() {
   GAME.eraserCount = 0;
   GAME.timerId = null;
   GAME.currentTime = 0;
+  GAME.wasShuffled = 0;
+  GAME.wasAdded = 0;
+  GAME.wasErased = 0;
+  GAME.isErasing = false;
+
 
   if (GAME.mode === 'classic') setClassicMode();
   else if (GAME.mode === 'random') setRandomMode();
