@@ -10,10 +10,6 @@ export default function createShuffleBtn() {
   btn.disabled = true;
 
   btn.addEventListener('click', function() {
-    if (GAME.wasShuffled >= RULES.maxShuffle) {
-      btn.disabled = true;
-      return;
-    }
     GAME.wasShuffled++;
     btnSpan.textContent = RULES.maxShuffle - GAME.wasShuffled;
     const shuffledDigits = shuffleArray(GAME.digitsArr);
@@ -29,6 +25,13 @@ export default function createShuffleBtn() {
       cellsArr[i].textContent = GAME.digitsArr[i];
       cellsArr[i].dataset.value = GAME.digitsArr[i];
     }
+
+    if (GAME.wasShuffled >= RULES.maxShuffle) {
+      setTimeout(function() {
+        btn.disabled = true;
+      });
+    }
+
     if (!GAME.isPlaying) {
       document.querySelectorAll('.grid__cell').forEach(cell => cell.classList.add('grid__cell--disabled'));
     }

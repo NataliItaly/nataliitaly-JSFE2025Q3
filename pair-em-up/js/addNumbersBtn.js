@@ -11,11 +11,6 @@ export default function addNumbersBtn() {
   btn.disabled = true;
 
   btn.addEventListener('click', function() {
-    if (GAME.wasAdded >= RULES.maxAddNumbers) {
-      btn.disabled = true;
-      return;
-    }
-
     GAME.stage++;
     GAME.wasAdded++;
     btnSpan.textContent = `${RULES.maxAddNumbers - GAME.wasAdded}`;
@@ -28,6 +23,12 @@ export default function addNumbersBtn() {
     }
     if (GAME.mode === 'chaotic') {
       setChaoticMode();
+    }
+
+    if (GAME.wasAdded >= RULES.maxAddNumbers) {
+      setTimeout(function() {
+        btn.disabled = true;
+      }, 400)
     }
   });
 

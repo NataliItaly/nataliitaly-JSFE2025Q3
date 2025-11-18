@@ -8,14 +8,16 @@ export default function createEraseBtn() {
   btn.disabled = true;
 
   btn.addEventListener('click', function() {
-    if (RULES.maxEraserCount - GAME.wasErased >= 0) {
-      btn.disabled = true;
-      return;
-    }
     GAME.isErasing = true;
     GAME.wasErased++;
     btnSpan.textContent = RULES.maxEraserCount - GAME.wasErased;
     document.querySelectorAll('.grid__cell').forEach(cell => cell.classList.remove('grid__cell--active'));
+
+    if (RULES.maxEraserCount - GAME.wasErased <= 0) {
+      setTimeout(function() {
+        btn.disabled = true;
+      }, 400)
+    }
   });
 
   return btn

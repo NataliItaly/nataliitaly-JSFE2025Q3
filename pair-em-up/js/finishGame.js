@@ -2,7 +2,7 @@ import createElement from "./createElement.js";
 import resetGame from "./resetGame.js";
 import setTimer from "./setTimer.js";
 import setTimerString from "./setTimerString.js";
-import { GAME } from "./variables.js";
+import { GAME, RULES } from "./variables.js";
 
 export default function finishGame(e) {
   // popup with question to save game or not
@@ -50,6 +50,11 @@ export default function finishGame(e) {
     document.getElementById('score').textContent = GAME.score;
     document.querySelector('.timer__span').textContent = setTimerString(GAME.currentTime);
     document.getElementById('game-btn').textContent = 'Start Game';
+    document.getElementById('added-count').textContent = RULES.maxAddNumbers;
+    document.getElementById('shuffle-count').textContent = RULES.maxShuffle;
+    document.getElementById('erase-count').textContent = RULES.maxEraserCount;
+
+
   });
 
   // 3- save the game
