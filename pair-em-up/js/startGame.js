@@ -12,7 +12,6 @@ export default function startGame(e) {
   });
 
   const toolsPanelBtns = document.querySelectorAll('.tools__btn');
-  console.log(toolsPanelBtns)
   toolsPanelBtns.forEach(btn => btn.disabled = false);
 
   e.target.textContent = 'Stop Game';

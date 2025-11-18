@@ -49,7 +49,7 @@ export default function finishGame(e) {
 
     document.getElementById('score').textContent = GAME.score;
     document.querySelector('.timer__span').textContent = setTimerString(GAME.currentTime);
-    e.target.textContent = 'Start Game';
+    document.getElementById('game-btn').textContent = 'Start Game';
   });
 
   // 3- save the game

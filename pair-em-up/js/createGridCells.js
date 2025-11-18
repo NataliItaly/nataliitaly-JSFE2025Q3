@@ -22,9 +22,7 @@ export default function createGridCells() {
         GAME.step.current.num = null;
         GAME.step.current.value = null;
         GAME.step.current.coords = [null, null];
-        console.log(GAME.digitsArr)
         GAME.digitsArr[e.target.dataset.num] = '';
-        console.log(GAME.digitsArr)
         document.querySelectorAll('.grid__cell').forEach(cell => cell.classList.remove('grid__cell--active'));
         return;
       }
@@ -45,7 +43,6 @@ export default function createGridCells() {
         if (isDoubleFive || isIdentical || isSumToTen) {
           // check if no numbers between in the same row with boundaries
           if (GAME.digitsArr.slice(Math.min(e.target.dataset.num, GAME.step.current.num), Math.max(e.target.dataset.num, GAME.step.current.num) + 1).filter(el => el !== '').length === 2) {
-            console.log('click between empty')
             if (isDoubleFive) GAME.score += RULES.doubleFivePair;
             if (isIdentical) GAME.score += RULES.identicalPair;
             if (isSumToTen) GAME.score += RULES.sumToTenPair;
@@ -62,7 +59,7 @@ export default function createGridCells() {
               arr.push(GAME.digitsArr[k]);
               k += RULES.colsNumber;
             }
-            console.log(arr);
+
             if (arr.filter(el => el !== '').length === 2) {
               if (isDoubleFive) GAME.score += RULES.doubleFivePair;
               if (isIdentical) GAME.score += RULES.identicalPair;

@@ -17,7 +17,6 @@ export default function addNumbersBtn() {
     }
     GAME.stage++;
     GAME.wasAdded++;
-    console.log(GAME.digitsArr)
 
     if (GAME.mode === 'classic') {
       setClassicMode();
@@ -28,7 +27,6 @@ export default function addNumbersBtn() {
     if (GAME.mode === 'chaotic') {
       setChaoticMode();
     }
-    console.log(GAME.digitsArr)
   });
 
   return btn;

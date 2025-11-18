@@ -29,7 +29,6 @@ export default function createToolbar() {
     }
     if (e.target.id === 'random') {
       setRandomMode();
-      console.log('random arr', GAME.digitsArr)
     }
     if (e.target.id === 'chaotic') {
       setChaoticMode();
@@ -39,7 +38,7 @@ export default function createToolbar() {
   const timerEl = createElement('div', 'timer', '');
   const timerStr = setTimerString(GAME.currentTime);
   const timerSpan = createElement('span', 'timer__span', timerStr);
-  const timerBtn = createElement('button', 'timer__btn', 'Start Game');
+  const timerBtn = createElement('button', 'timer__btn', 'Start Game', [{id: 'game-btn'}]);
   timerBtn.addEventListener('click', function(e) {
     if (GAME.isPlaying === false) {
       startGame(e);

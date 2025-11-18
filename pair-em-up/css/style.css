@@ -187,6 +187,11 @@ button:disabled {
   background-color: inherit;
 }
 
+.toolbar__mode--active:disabled {
+  color: #360357;
+  background-color: #ec8a70;
+}
+
 .toolbar__mode--active:disabled:hover {
   color: #f74312;
   background-color: #f7a38b;
