@@ -16,11 +16,9 @@ export default function setRandomMode() {
     const shuffledRow = shuffleArray(row);
     shuffledArr.push(...shuffledRow);
   }
-console.log('shuffled', shuffledArr)
-console.log('stage', GAME.stage)
-let currentArr = GAME.stage === 1 ? shuffledArr : [...GAME.digitsArr, ...shuffledArr.slice(GAME.digitsArr.length)];
+
+  let currentArr = GAME.stage === 1 ? shuffledArr : [...GAME.digitsArr, ...shuffledArr.slice(GAME.digitsArr.length)];
   GAME.digitsArr = currentArr;
-console.log('cuurent', currentArr)
   const cells = createGridCells();
   const grid =  document.querySelector('.grid')
   grid.innerHTML = '';

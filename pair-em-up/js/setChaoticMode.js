@@ -11,7 +11,7 @@ export default function setChaoticMode() {
     chaoticArr.push(...shuffledArr);
   }
 
-  const currentArr = [...GAME.digitsArr, ...chaoticArr.slice(GAME.digitsArr.length)];
+  let currentArr = GAME.stage === 1 ? chaoticArr : [...GAME.digitsArr, ...chaoticArr.slice(GAME.digitsArr.length)];
   GAME.digitsArr = currentArr;
 
   const cells = createGridCells();
