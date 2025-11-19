@@ -27,6 +27,10 @@ export default function createUndoBtn() {
       GAME.rowsNumber /= 2;
       document.getElementById('added-count').textContent = RULES.maxAddNumbers - GAME.wasAdded;
     }
+    if (prevState[0] === 'shuffled') {
+      GAME.wasShuffled--;
+      document.getElementById('shuffle-count').textContent = RULES.maxShuffle - GAME.wasShuffled;
+    }
 
     renderGame();
     GAME.isUndoing = false;
