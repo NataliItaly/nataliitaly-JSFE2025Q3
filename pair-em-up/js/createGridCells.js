@@ -55,12 +55,17 @@ export default function createGridCells() {
         const isSumToTen = !isDoubleFive && Number(e.target.dataset.value) + Number(GAME.step.current.value) === 10;
 
         if (isDoubleFive || isIdentical || isSumToTen) {
+          let newPoints = isDoubleFive ? RULES.doubleFivePair
+            : isIdentical ? RULES.identicalPair
+            : isSumToTen ? RULES.sumToTenPair : 0;
+
           // check if no numbers between in the same row with boundaries
           if (GAME.digitsArr.slice(Math.min(e.target.dataset.num, GAME.step.current.num), Math.max(e.target.dataset.num, GAME.step.current.num) + 1).filter(el => el !== '').length === 2) {
-            if (isDoubleFive) GAME.score += RULES.doubleFivePair;
+            /*if (isDoubleFive) GAME.score += RULES.doubleFivePair;
             if (isIdentical) GAME.score += RULES.identicalPair;
-            if (isSumToTen) GAME.score += RULES.sumToTenPair;
-
+            if (isSumToTen) GAME.score += RULES.sumToTenPair;*/
+            GAME.score += newPoints;
+            GAME.pointsList.push(newPoints);
             updateSuccessStep(e.target, prevElement);
             saveCurrentGame();
           }
@@ -76,9 +81,11 @@ export default function createGridCells() {
             }
 
             if (arr.filter(el => el !== '').length === 2) {
-              if (isDoubleFive) GAME.score += RULES.doubleFivePair;
+              /*if (isDoubleFive) GAME.score += RULES.doubleFivePair;
               if (isIdentical) GAME.score += RULES.identicalPair;
-              if (isSumToTen) GAME.score += RULES.sumToTenPair;
+              if (isSumToTen) GAME.score += RULES.sumToTenPair;*/
+              GAME.score += newPoints;
+              GAME.pointsList.push(newPoints);
 
               updateSuccessStep(e.target, prevElement);
               saveCurrentGame();

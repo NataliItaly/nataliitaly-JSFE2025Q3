@@ -36,6 +36,11 @@ export default function createUndoBtn() {
       GAME.wasErased--;
       document.getElementById('erase-count').textContent = RULES.maxEraserCount - GAME.wasErased;
     }
+    if (prevState[0] === 'deleted') {
+      GAME.score = GAME.score - GAME.pointsList.at(-1);
+      GAME.pointsList = GAME.pointsList.slice(-1);
+      document.getElementById('score').textContent = GAME.score;
+    }
 
     GAME.moves--;
     document.getElementById('steps').textContent = GAME.moves;

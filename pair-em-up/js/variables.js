@@ -16,7 +16,8 @@ export const GAME = {
   wasErased: 0,
   isErasing: false,
   isUndoing: false,
-  state: {shuffled: null, added: null, deleted: null, erased: null}
+  state: {shuffled: null, added: null, deleted: null, erased: null},
+  pointsList: []
 }
 
 export const RULES = {
