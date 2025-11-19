@@ -1,8 +1,6 @@
 import { GAME } from "./variables.js";
-import setClassicMode from "./setClassicMode.js";
-import setRandomMode from "./setRandomMode.js";
-import setChaoticMode from "./setChaoticMode.js";
 import saveCurrentGame from "./saveCurrentGame.js";
+import renderGame from "./renderGame.js";
 
 
 export default function resetGameVariable() {
@@ -25,10 +23,7 @@ export default function resetGameVariable() {
   GAME.wasErased = 0;
   GAME.isErasing = false;
 
-
-  if (GAME.mode === 'classic') setClassicMode();
-  else if (GAME.mode === 'random') setRandomMode();
-  else if (GAME.mode === 'chaotic') setChaoticMode();
+renderGame();
 
   saveCurrentGame();
 }

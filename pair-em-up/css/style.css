@@ -89,21 +89,34 @@ button:disabled {
 
 .result {
   display: flex;
+  flex-direction: column;
   justify-content: center;
-  align-items: center;
-  gap: 10px;
   color: #f06944;
   color: #ec8c72;
   text-transform: uppercase;
 }
 
-.result__current {
+.result__score,
+.result__steps {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.result__score-text,
+.result__steps-text {
+  width: 62px;
+}
+
+.result__current,
+.result__steps-span {
   text-align: right;
   transition: all 0.5s;
 }
 
 .result__current,
-.result__total {
+.result__total,
+.result__steps-span {
   width: 50px;
   height: 50px;
   font-family: "Caveat Brush", cursive;
@@ -199,17 +212,29 @@ button:disabled {
 }
 
 .timer {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto;
   align-items: center;
 }
 
 .timer__span {
+  grid-column: 1;
+  grid-row: 1;
   color: #ec8a70;
   font-size: 24px;
 }
 
+.steps__span {
+  grid-column: 1;
+  grid-row: 2;
+  text-transform: uppercase;
+}
+
 .timer__btn {
   width: 160px;
+  grid-column: 2;
+  grid-row: 1;
 }
 
 .main {

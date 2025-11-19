@@ -32,6 +32,7 @@ export default function createGridCells() {
       }
 
       GAME.moves++;
+      document.getElementById('steps').textContent = GAME.moves;
 
       document.querySelectorAll('.grid__cell').forEach(cell => cell.classList.remove('grid__cell--active'));
       e.target.classList.add('grid__cell--active');

@@ -17,6 +17,8 @@ export default function setChaoticMode() {
   GAME.digitsArr = currentArr;
   saveCurrentGame();
 
+  return currentArr;
+
   const cells = createGridCells();
   const grid =  document.querySelector('.grid')
   grid.innerHTML = '';

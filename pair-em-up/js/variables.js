@@ -14,7 +14,9 @@ export const GAME = {
   wasAdded: 0,
   eraserCount: 0,
   wasErased: 0,
-  isErasing: false
+  isErasing: false,
+  isUndoing: false,
+  state: {shuffled: null, added: null, deleted: null, erased: null}
 }
 
 export const RULES = {

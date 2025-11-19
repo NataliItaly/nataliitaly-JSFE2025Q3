@@ -12,6 +12,16 @@ export default function createShuffleBtn() {
 
   btn.addEventListener('click', function() {
     GAME.wasShuffled++;
+
+     // reset prev state
+    for (let key in GAME.state) {
+      GAME.state[key] = null;
+    }
+    // save prev state
+    const prevState = structuredClone(GAME.digitsArr);
+    GAME.state.shuffled = {prevStep: prevState};
+    console.log('state', GAME.state);
+
     btnSpan.textContent = RULES.maxShuffle - GAME.wasShuffled;
     const shuffledDigits = shuffleArray(GAME.digitsArr);
     GAME.digitsArr = shuffledDigits;

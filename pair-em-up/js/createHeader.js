@@ -1,4 +1,5 @@
 import createElement from "./createElement.js";
+import { GAME } from "./variables.js";
 
 export default function createHeader() {
   const header = createElement('header', 'header', '');
@@ -8,16 +9,17 @@ export default function createHeader() {
   const authorName = createElement('span', 'author__name', 'NataliItaly');
   author.append(authorIcon, authorName);
 
-  /*const settings = createElement('div', 'settings', '');
-  const settingsIconBtn = createElement('button', 'settings__icon-btn', '');
-  const settingsIcon = createElement('img', 'settings__icon', '', [{src: './assets/images/settings.svg'}, {alt: 'Open settings'}]);
-  settingsIconBtn.append(settingsIcon);*/
-
-
-  const result = createElement('div', 'result', 'Score');
-  const resultCurrent = createElement('div', 'result__current', '0', [{id: 'score'}]);
-  const resultTotal = createElement('div', 'result__total', '100');
-  result.append(resultCurrent, '/', resultTotal);
+  const result = createElement('div', 'result', '');
+  const resultScore = createElement('div', 'result__score', '');
+  const resultScoreText = createElement('span', 'result__score-text', 'Score');
+  const resultCurrent = createElement('span', 'result__current', '0', [{id: 'score'}]);
+  const resultTotal = createElement('span', 'result__total', '100');
+  resultScore.append(resultScoreText, resultCurrent, '/', resultTotal);
+  const resultSteps = createElement('div', 'result__steps', '');
+  const resultStepsText = createElement('span', 'result__steps-text', 'Step');
+  const resultStepsSpan = createElement('span', 'result__steps-span', GAME.moves, [{id: 'steps'}]);
+  resultSteps.append(resultStepsText, resultStepsSpan);
+  result.append(resultScore, resultSteps);
 
   header.append(author, heading, result);
 

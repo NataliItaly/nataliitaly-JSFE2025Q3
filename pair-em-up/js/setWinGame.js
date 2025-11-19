@@ -15,7 +15,10 @@ export default function setWinGame() {
   const popupTime = createElement('p', 'popup__win-time', `Time: `);
   const popupTimeSpan = createElement('span', 'popup__win-span', setTimerString(GAME.currentTime));
   popupTime.append(popupTimeSpan);
-  popupContent.append(popupTitle, popupText, popupTime);
+  const popupSteps = createElement('p', 'popup__steps', `Steps: `);
+  const popupStepsSpan = createElement('span', 'popup__steps-span', GAME.step);
+  popupTime.append(popupStepsSpan);
+  popupContent.append(popupTitle, popupText, popupTime, popupSteps);
   popup.append(popupContent);
   document.body.append(popup);
 

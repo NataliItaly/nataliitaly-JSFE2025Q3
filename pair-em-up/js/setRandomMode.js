@@ -18,9 +18,11 @@ export default function setRandomMode() {
     shuffledArr.push(...shuffledRow);
   }
 
-  let currentArr = GAME.stage === 1 ? shuffledArr : [...GAME.digitsArr, ...shuffledArr.slice(GAME.digitsArr.length)];
+  const currentArr = GAME.stage === 1 ? shuffledArr : [...GAME.digitsArr, ...shuffledArr.slice(GAME.digitsArr.length)];
   GAME.digitsArr = currentArr;
   saveCurrentGame();
+
+  return currentArr;
 
   const cells = createGridCells();
   const grid =  document.querySelector('.grid')

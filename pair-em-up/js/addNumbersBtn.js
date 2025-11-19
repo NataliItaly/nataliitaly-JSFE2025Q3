@@ -1,8 +1,7 @@
 import createElement from "./createElement.js";
 import { GAME, RULES } from "./variables.js";
-import setClassicMode from "./setClassicMode.js";
-import setRandomMode from "./setRandomMode.js";
-import setChaoticMode from "./setChaoticMode.js";
+import resetToNullPrevState from "./resetToNullPrevState.js";
+import renderGame from "./renderGame.js";
 import setFailGame from "./setFailGame.js";
 import saveCurrentGame from "./saveCurrentGame.js";
 
@@ -16,21 +15,19 @@ export default function addNumbersBtn() {
     GAME.stage++;
     GAME.wasAdded++;
     GAME.rowsNumber *= 2;
+
+    resetToNullPrevState();
+    // save now state
+    const prevState = structuredClone(GAME.digitsArr);
+    GAME.state.added = {prevStep: prevState};
+
     btnSpan.textContent = `${RULES.maxAddNumbers - GAME.wasAdded}`;
     if (GAME.rowsNumber >= RULES.maxRowsNumber) {
       setFailGame();
       return;
     }
 
-    if (GAME.mode === 'classic') {
-      setClassicMode();
-    }
-    if (GAME.mode === 'random') {
-      setRandomMode();
-    }
-    if (GAME.mode === 'chaotic') {
-      setChaoticMode();
-    }
+    renderGame();
 
     if (GAME.wasAdded >= RULES.maxAddNumbers) {
       setTimeout(function() {

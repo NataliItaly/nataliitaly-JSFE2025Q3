@@ -15,6 +15,7 @@ export default function resetElements() {
 
   document.getElementById('score').textContent = GAME.score;
   document.querySelector('.timer__span').textContent = '00:00';
+  document.getElementById('steps').textContent = GAME.moves;
   document.getElementById('game-btn').textContent = 'Start Game';
   document.getElementById('added-count').textContent = RULES.maxAddNumbers;
   document.getElementById('shuffle-count').textContent = RULES.maxShuffle;
