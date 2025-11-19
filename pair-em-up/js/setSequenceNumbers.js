@@ -8,10 +8,14 @@ export default function setSequenceNumbers() {
   while (arr.length < currentNumbers) {
     let str = String(n);
     for (let char of str) {
-      if (char !== '0') arr.push(char);
+      if (!str.includes('0')) arr.push(char);
       if (arr.length === currentNumbers) break;
     }
     n++;
   }
   return arr;
 }
+/* for (let char of str) {
+      if (char !== '0') arr.push(char);
+      if (arr.length === currentNumbers) break;
+    } */
