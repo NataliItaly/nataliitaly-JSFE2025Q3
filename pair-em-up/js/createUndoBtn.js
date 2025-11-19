@@ -3,6 +3,7 @@ import { GAME, RULES } from "./variables.js";
 import saveCurrentGame from "./saveCurrentGame.js";
 import resetToNullPrevState from "./resetToNullPrevState.js";
 import renderGame from "./renderGame.js";
+import playAudio from "./playAudio.js";
 
 export default function createUndoBtn() {
   const btn = createElement('button', 'tools__btn', 'Undo Step ', [{id: 'undo-btn'}]);
@@ -16,7 +17,7 @@ export default function createUndoBtn() {
 
     const prevState = Object.entries(GAME.state).find(el => el[1] !== null);
     if (!prevState) return;
-    console.log('prev digits', GAME.state[prevState[0]].prevStep)
+
     const prevDigitsArr = GAME.state[prevState[0]].prevStep;
     GAME.digitsArr = prevDigitsArr;
 
@@ -36,6 +37,9 @@ export default function createUndoBtn() {
       document.getElementById('erase-count').textContent = RULES.maxEraserCount - GAME.wasErased;
     }
 
+    GAME.moves--;
+    document.getElementById('steps').textContent = GAME.moves;
+    playAudio('undo');
     renderGame();
     GAME.isUndoing = false;
     resetToNullPrevState();

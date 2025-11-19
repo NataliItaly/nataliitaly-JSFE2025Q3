@@ -22,6 +22,8 @@ export default function resetGameVariable() {
   GAME.eraserCount = 0;
   GAME.wasErased = 0;
   GAME.isErasing = false;
+  GAME.isUndoing = false;
+  GAME.state = {shuffled: null, added: null, deleted: null, erased: null}
 
 renderGame();
 

@@ -2,8 +2,14 @@ import { GAME, RULES } from "./variables.js";
 import resetGameStep from "./resetGameStep.js";
 import playAudio from "./playAudio.js";
 import setWinGame from "./setWinGame.js";
+import resetToNullPrevState from "./resetToNullPrevState.js";
 
 export default function updateSuccessStep(el1, el2) {
+  // delete all previous states
+  resetToNullPrevState();
+  const prevState = structuredClone(GAME.digitsArr);
+  GAME.state.deleted = {prevStep: prevState};
+
   resetGameStep();
 
   GAME.digitsArr[el1.dataset.num] = ''

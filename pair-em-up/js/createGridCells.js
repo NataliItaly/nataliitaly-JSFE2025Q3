@@ -3,6 +3,7 @@ import createElement from "./createElement.js";
 import updateSuccessStep from "./updateSuccessStep.js";
 import updateFailStep from "./updateFailStep.js";
 import saveCurrentGame from "./saveCurrentGame.js";
+import resetToNullPrevState from "./resetToNullPrevState.js";
 
 
 export default function createGridCells() {
@@ -17,13 +18,15 @@ export default function createGridCells() {
       if (!GAME.isPlaying) return;
 
       if (GAME.isErasing) {
-        e.target.textContent = '';
-        e.target.dataset.value = '';
-
+        // delete all previous states
+        resetToNullPrevState();
         // save current state
         const prevState = structuredClone(GAME.digitsArr);
         console.log('prev', prevState)
         GAME.state.erased = {prevStep: prevState};
+
+        e.target.textContent = '';
+        e.target.dataset.value = '';
 
         GAME.isErasing = false;
         GAME.step.current.value = null;

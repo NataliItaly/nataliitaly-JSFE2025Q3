@@ -16,6 +16,7 @@ export default function addNumbersBtn() {
     GAME.wasAdded++;
     GAME.rowsNumber *= 2;
 
+    // delete all previous states
     resetToNullPrevState();
     // save now state
     const prevState = structuredClone(GAME.digitsArr);

@@ -3,6 +3,7 @@ import createElement from "./createElement.js";
 import shuffleArray from "./shuffleArray.js";
 import createGridCells from "./createGridCells.js";
 import saveCurrentGame from "./saveCurrentGame.js";
+import resetToNullPrevState from "./resetToNullPrevState.js";
 
 export default function createShuffleBtn() {
   const btn = createElement('button', 'tools__btn', 'Shuffle Numbers ', [{id: 'shuffle-btn'}]);
@@ -13,10 +14,8 @@ export default function createShuffleBtn() {
   btn.addEventListener('click', function() {
     GAME.wasShuffled++;
 
-     // reset prev state
-    for (let key in GAME.state) {
-      GAME.state[key] = null;
-    }
+    // delete all previous states
+    resetToNullPrevState();
     // save prev state
     const prevState = structuredClone(GAME.digitsArr);
     GAME.state.shuffled = {prevStep: prevState};
