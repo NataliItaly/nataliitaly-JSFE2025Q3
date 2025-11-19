@@ -31,6 +31,10 @@ export default function createUndoBtn() {
       GAME.wasShuffled--;
       document.getElementById('shuffle-count').textContent = RULES.maxShuffle - GAME.wasShuffled;
     }
+    if (prevState[0] === 'erased') {
+      GAME.wasErased--;
+      document.getElementById('erase-count').textContent = RULES.maxEraserCount - GAME.wasErased;
+    }
 
     renderGame();
     GAME.isUndoing = false;

@@ -19,6 +19,12 @@ export default function createGridCells() {
       if (GAME.isErasing) {
         e.target.textContent = '';
         e.target.dataset.value = '';
+
+        // save current state
+        const prevState = structuredClone(GAME.digitsArr);
+        console.log('prev', prevState)
+        GAME.state.erased = {prevStep: prevState};
+
         GAME.isErasing = false;
         GAME.step.current.value = null;
         GAME.step.current.num = null;

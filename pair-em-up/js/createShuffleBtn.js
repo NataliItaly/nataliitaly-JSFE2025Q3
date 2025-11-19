@@ -20,7 +20,6 @@ export default function createShuffleBtn() {
     // save prev state
     const prevState = structuredClone(GAME.digitsArr);
     GAME.state.shuffled = {prevStep: prevState};
-    console.log('state', GAME.state);
 
     btnSpan.textContent = RULES.maxShuffle - GAME.wasShuffled;
     const shuffledDigits = shuffleArray(GAME.digitsArr);
