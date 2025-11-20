@@ -5,9 +5,15 @@ import playAudio from "./playAudio.js";
 import resetGameVariable from "./resetGameVariable.js";
 import resetElements from "./resetElements.js";
 import saveCurrentGame from "./saveCurrentGame.js";
+import renderAll from "./script.js";
 
 
 export default function setFailGame() {
+  const games = JSON.parse(localStorage.getItem('gameHistory')) || [];
+  const currentGame = {time: GAME.currentTime, win: false};
+  games.push(currentGame);
+  localStorage.setItem('gameHistory', JSON.stringify(games));
+
   const popup = createElement('div', 'popup__fail', '');
   const popupContent = createElement('div', 'popup__fail-content', '');
   const popupTitle = createElement('h2', 'popup__win-title', 'Game Over!!!');
@@ -28,5 +34,6 @@ export default function setFailGame() {
 
   setTimeout(function() {
     popup.remove();
+    renderAll()
   }, 10000)
 }

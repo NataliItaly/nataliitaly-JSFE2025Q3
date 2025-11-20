@@ -4,8 +4,14 @@ import setTimerString from "./setTimerString.js";
 import playAudio from "./playAudio.js";
 import resetGameVariable from "./resetGameVariable.js";
 import resetElements from "./resetElements.js";
+import renderAll from "./script.js";
 
 export default function setWinGame() {
+  const games = JSON.parse(localStorage.getItem('gameHistory')) || [];
+  const currentGame = {time: GAME.currentTime, win: true};
+  games.push(currentGame);
+  localStorage.setItem('gameHistory', JSON.stringify(games));
+
   const popup = createElement('div', 'popup__win', '');
   const popupContent = createElement('div', 'popup__win-content', '');
   const popupTitle = createElement('h2', 'popup__win-title', 'You are win!!!');
@@ -28,5 +34,6 @@ export default function setWinGame() {
 
   setTimeout(function() {
     popup.remove();
+    renderAll()
   }, 10000)
 }
