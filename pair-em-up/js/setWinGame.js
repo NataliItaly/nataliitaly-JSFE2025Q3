@@ -32,8 +32,8 @@ export default function setWinGame() {
   resetGameVariable();
   resetElements();
 
-  /* setTimeout(function() {
+  setTimeout(function() {
     popup.remove();
     renderAll()
-  }, 10000) */
+  }, 10000)
 }
