@@ -40,7 +40,7 @@ export default function createSettings() {
   }
   else {
     const gamesList = createElement('ul', 'games__list', '');
-    const sortedList = wonGames.sort((a, b) => b.time - a.time);
+    const sortedList = wonGames.sort((a, b) => a.time - b.time);
     sortedList.forEach(game => {
       console.log()
       const gamesItem = createElement('li', 'games__item', setTimerString(game.time));

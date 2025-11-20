@@ -166,10 +166,8 @@ button:disabled {
   width: 100vw;
   height: 0;
   display: grid;
-  justify-content: center;
   grid-template-columns: auto;
-  grid-template-rows: auto auto;
-  align-items: center;
+  grid-template-rows: 100px 1fr;
   color: #1b002d;
   background-color: rgba(247, 247, 150, 0.9);
   padding: 0 90px 0 20px;
@@ -213,7 +211,6 @@ button:disabled {
   grid-row: 2;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
   gap: 10px;
   color:  #f06944;
