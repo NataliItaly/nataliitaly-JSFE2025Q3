@@ -3,6 +3,7 @@ import createElement from "./createElement.js";
 import createEraseBtn from "./createEraseBtn.js";
 import createShuffleBtn from "./createShuffleBtn.js";
 import createUndoBtn from "./createUndoBtn.js";
+import createHintBtn from './createHintsBtn.js';
 
 export default function createToolsPanel() {
   const tools = createElement('div', 'tools', '', [{id: 'tools-panel'}]);
@@ -10,8 +11,9 @@ export default function createToolsPanel() {
   const shuffleBtn = createShuffleBtn();
   const eraseBtn = createEraseBtn();
   const undoBtn = createUndoBtn();
+  const hintBtn = createHintBtn();
 
-  tools.append(addNumBtn, shuffleBtn, eraseBtn, undoBtn);
+  tools.append(addNumBtn, shuffleBtn, eraseBtn, undoBtn, hintBtn);
 
   return tools;
 }

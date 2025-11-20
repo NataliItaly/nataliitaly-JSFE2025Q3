@@ -42,7 +42,6 @@ export default function createSettings() {
     const gamesList = createElement('ul', 'games__list', '');
     const sortedList = wonGames.sort((a, b) => a.time - b.time);
     sortedList.forEach(game => {
-      console.log()
       const gamesItem = createElement('li', 'games__item', setTimerString(game.time));
       const gameIcon = createElement('img', "games__icon", '', [{src: './assets/images/cup.svg'}, {width: '15px'}]);
       gamesItem.append(gameIcon);

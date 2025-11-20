@@ -48,7 +48,6 @@ export default function createUndoBtn() {
     renderGame();
     GAME.isUndoing = false;
     resetToNullPrevState();
-    console.log('now', GAME.digitsArr)
     saveCurrentGame();
 
   });

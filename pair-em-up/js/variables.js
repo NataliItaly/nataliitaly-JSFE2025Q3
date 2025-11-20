@@ -16,6 +16,7 @@ export const GAME = {
   wasErased: 0,
   isErasing: false,
   isUndoing: false,
+  wasHint: 0,
   state: {shuffled: null, added: null, deleted: null, erased: null},
   pointsList: []
 }
@@ -30,5 +31,6 @@ export const RULES = {
   maxAddNumbers: 10,
   maxDisplayAvailableNums: 5,
   maxShuffle: 5,
-  maxScore: 5
+  maxScore: 100,
+  maxHints: 5
 }
