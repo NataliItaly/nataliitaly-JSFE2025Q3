@@ -682,6 +682,45 @@ button:disabled {
   border-color: #490774;
 }
 
+.hint {
+  opacity: 0;
+  visibility: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  padding: 0;
+  border: 0;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  text-transform: uppercase;
+  color: #ec8a70;
+  background: #350357;
+  transition: 0.4s;
+}
+
+.hint--open {
+  opacity: 1;
+  visibility: visible;
+  clip: auto;
+  width: 300px;
+  height: auto;
+  padding: 40px;
+  border-radius: 20px;
+  border: 1px solid #ec7351;
+}
+
+.hint__span {
+  font-family: "Caveat Brush", cursive;
+  font-size: 36px;
+}
+
 @media (max-width: 850px) {
   .header {
     flex-wrap: wrap;

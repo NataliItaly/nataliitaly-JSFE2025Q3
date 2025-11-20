@@ -9,6 +9,7 @@ import createSettings from './createSettings.js';
 import createSettingsBtn from './createSettingsBtn.js';
 import createGamesList from "./createGamesList.js";
 import createGamesListBtn from './createGamesListBtn.js';
+import createHintElement from './createHintElement.js';
 import { isLightMode } from './createSettings.js';
 
 export default function renderAll() {
@@ -22,9 +23,10 @@ export default function renderAll() {
   const settingsBtn = createSettingsBtn();
   const gamesList = createGamesList();
   const gamesListBtn = createGamesListBtn();
+  const hintElement = createHintElement();
 
   main.append(grid, toolsPanel);
-  document.body.append(header, toolbar, main, settings, settingsBtn, gamesList, gamesListBtn);
+  document.body.append(header, toolbar, main, settings, settingsBtn, gamesList, gamesListBtn, hintElement);
 
   document.querySelector(`#${GAME.mode}`).classList.add('toolbar__mode--active');
 

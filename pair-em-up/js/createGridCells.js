@@ -9,7 +9,7 @@ import resetToNullPrevState from "./resetToNullPrevState.js";
 export default function createGridCells() {
   const cells = document.createDocumentFragment();
 
-  for (let i = 0; i < GAME.rowsNumber * RULES.colsNumber; i++) {
+  for (let i = 0; i < GAME.rowsNumber * RULES.colsNumber; i++) {  // colsNumber- 9, rowsNumber - new rows are added with add rows button
     const cellX = i % RULES.colsNumber;
     const cellY = Math.floor(i / RULES.colsNumber);
     const gridCell = createElement('div', 'grid__cell', '', [{'data-x': cellX}, {'data-y': cellY}, {'data-num': i}]);
@@ -60,9 +60,6 @@ export default function createGridCells() {
 
           // check if no numbers between in the same row with boundaries
           if (GAME.digitsArr.slice(Math.min(e.target.dataset.num, GAME.step.current.num), Math.max(e.target.dataset.num, GAME.step.current.num) + 1).filter(el => el !== '').length === 2) {
-            /*if (isDoubleFive) GAME.score += RULES.doubleFivePair;
-            if (isIdentical) GAME.score += RULES.identicalPair;
-            if (isSumToTen) GAME.score += RULES.sumToTenPair;*/
             GAME.score += newPoints;
             GAME.pointsList.push(newPoints);
             updateSuccessStep(e.target, prevElement);
@@ -80,9 +77,6 @@ export default function createGridCells() {
             }
 
             if (arr.filter(el => el !== '').length === 2) {
-              /*if (isDoubleFive) GAME.score += RULES.doubleFivePair;
-              if (isIdentical) GAME.score += RULES.identicalPair;
-              if (isSumToTen) GAME.score += RULES.sumToTenPair;*/
               GAME.score += newPoints;
               GAME.pointsList.push(newPoints);
 
