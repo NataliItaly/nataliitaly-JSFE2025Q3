@@ -22,8 +22,8 @@ export default function setWinGame() {
   const popupTimeSpan = createElement('span', 'popup__win-span', setTimerString(GAME.currentTime));
   popupTime.append(popupTimeSpan);
   const popupSteps = createElement('p', 'popup__steps', `Steps: `);
-  const popupStepsSpan = createElement('span', 'popup__steps-span', GAME.step);
-  popupTime.append(popupStepsSpan);
+  const popupStepsSpan = createElement('span', 'popup__win-span', GAME.moves);
+  popupSteps.append(popupStepsSpan);
   popupContent.append(popupTitle, popupText, popupTime, popupSteps);
   popup.append(popupContent);
   document.body.append(popup);
@@ -32,8 +32,8 @@ export default function setWinGame() {
   resetGameVariable();
   resetElements();
 
-  setTimeout(function() {
+  /* setTimeout(function() {
     popup.remove();
     renderAll()
-  }, 10000)
+  }, 10000) */
 }

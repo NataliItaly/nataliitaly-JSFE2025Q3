@@ -1,50 +1,69 @@
 import { GAME, RULES } from "./variables.js";
 
 export default function countAvailableMoves(arr=GAME.digitsArr, cols=RULES.colsNumber) {
-    let count = 0;
+  const rows = Math.ceil(arr.length / cols);
+  let count = 0;
 
-    for (let i = 0; i < arr.length; i++) {
-        const val1 = arr[i];
-        if (val1 === '' || val1 === null || val1 === undefined) continue;
+   for (let row = 0; row < rows; row++) {
+        const lineStart = row * cols;
+        const lineEnd = (row + 1) * cols;
 
-        for (let j = i + 1; j < arr.length; j++) {
-            const val2 = arr[j];
-            if (val2 === '' || val2 === null || val2 === undefined) continue;
+        // собираем индексы с числами
+        const indices = [];
+        for (let i = lineStart; i < lineEnd; i++) {
+            if (arr[i] !== '' && arr[i] !== null && arr[i] !== undefined) indices.push(i);
+        }
 
-            const isDoubleFive = val1 == 5 && val2 == 5;
-            const isIdentical = !isDoubleFive && val1 == val2;
-            const isSum10 = !isDoubleFive && Number(val1) + Number(val2) === 10;
+        // проверяем все комбинации
+        for (let i = 0; i < indices.length - 1; i++) {
+            for (let j = i + 1; j < indices.length; j++) {
+                const start = indices[i];
+                const end = indices[j];
+                const a = Number(arr[start]);
+                const b = Number(arr[end]);
+                const segment = arr.slice(start, end + 1);
 
-            if (!(isDoubleFive || isIdentical || isSum10)) continue;
-
-            // --- Horisontal check ---
-            const inSameRow = Math.floor(i / cols) === Math.floor(j / cols);
-
-            if (inSameRow) {
-                const between = arr.slice(i, j + 1).filter(n => n !== '').length;
-                if (between === 2) {
-                    count++;
-                    continue;
-                }
-            }
-
-            // --- Vertical check ---
-            const x1 = i % cols;
-            const x2 = j % cols;
-
-            if (x1 === x2) {
-                const vertical = [];
-                for (let k = i; k <= j; k += cols) {
-                    vertical.push(arr[k]);
-                }
-
-                if (vertical.filter(n => n !== '').length === 2) {
-                    count++;
-                    continue;
+                if (segment.filter(x => x !== '' && x !== null && x !== undefined).length === 2) {
+                    if ((a === 5 && b === 5) ||          // двойка пятёрок
+                        (a === b && !(a === 5 && b === 5)) || // идентичные числа
+                        (a + b === 10 && !(a === 5 && b === 5)) // сумма = 10
+                    ) {
+                        count++;
+                    }
                 }
             }
         }
     }
 
-    return count;
+    // --- Вертикальные пары ---
+    for (let col = 0; col < cols; col++) {
+        // собираем индексы с числами в колонке
+        const indices = [];
+        for (let row = 0; row < rows; row++) {
+            const idx = row * cols + col;
+            if (arr[idx] !== '' && arr[idx] !== null && arr[idx] !== undefined) indices.push(idx);
+        }
+
+        // проверяем все комбинации
+        for (let i = 0; i < indices.length - 1; i++) {
+            for (let j = i + 1; j < indices.length; j++) {
+                const start = indices[i];
+                const end = indices[j];
+                const a = Number(arr[start]);
+                const b = Number(arr[end]);
+                const colPath = [];
+                for (let k = start; k <= end; k += cols) colPath.push(arr[k]);
+
+                if (colPath.filter(x => x !== '' && x !== null && x !== undefined).length === 2) {
+                    if ((a === 5 && b === 5) ||
+                        (a === b && !(a === 5 && b === 5)) ||
+                        (a + b === 10 && !(a === 5 && b === 5))
+                    ) {
+                        count++;
+                    }
+                }
+            }
+        }
+    }
+  return count;
 }
