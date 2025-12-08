@@ -17,7 +17,9 @@ class Sources {
             const nameElement = sourceClone.querySelector('.source__item-name') as HTMLElement | null;
             if (nameElement) nameElement.textContent = item.name;
             const itemElement = sourceClone.querySelector('.source__item') as HTMLElement | null;
-            if (itemElement) itemElement.setAttribute('data-source-id', item.id);
+            if (itemElement && item.id) {
+                itemElement.dataset.sourceId = item.id;
+            }
 
             fragment.append(sourceClone);
         });
