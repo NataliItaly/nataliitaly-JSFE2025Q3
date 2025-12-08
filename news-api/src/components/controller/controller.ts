@@ -16,13 +16,13 @@ class AppController extends AppLoader {
 
     public getNews(e: Event, callback: NewsCallback): void {
         let target = e.target as HTMLElement | null;
-        const newsContainer = e.currentTarget;
+        const newsContainer = e.currentTarget as HTMLElement;
 
-        while (target !== newsContainer) {
-            if (target?.classList.contains('source__item')) {
+        while (target && target !== newsContainer) {
+            if (target.classList.contains('source__item')) {
                 const sourceId = target.getAttribute('data-source-id');
-                if (newsContainer?.getAttribute('data-source') !== sourceId) {
-                    newsContainer?.setAttribute('data-source', sourceId);
+                if (sourceId && newsContainer.dataset.source !== sourceId) {
+                    newsContainer.dataset.source = sourceId;
                     super.getResp(
                         {
                             endpoint: 'everything',
@@ -35,7 +35,7 @@ class AppController extends AppLoader {
                 }
                 return;
             }
-            target = target.parentNode;
+            target = target.parentNode as HTMLElement | null;
         }
     }
 }
