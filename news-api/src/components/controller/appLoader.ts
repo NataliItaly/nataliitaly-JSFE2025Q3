@@ -1,14 +1,18 @@
 import Loader from './loader';
-import { LoaderOptions } from '../interfaces/news';
+import { LoaderInitOptions } from '../interfaces/news';
 
 class AppLoader extends Loader {
-    private baseLink: string;
-    private options: LoaderOptions;
-
     constructor() {
-        super(process.env.API_URL, {
-            apiKey: process.env.API_KEY,
-        });
+        const apiUrl = process.env.API_URL;
+        const apiKey = process.env.API_KEY;
+
+        if (!apiUrl || !apiKey) {
+            throw new Error('API_URL or API_KEY is not defined in environment variables');
+        }
+
+        const options: LoaderInitOptions = { apiKey };
+
+        super(apiUrl, options);
     }
 }
 
