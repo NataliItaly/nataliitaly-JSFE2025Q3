@@ -12,15 +12,11 @@ class AppView {
     }
 
     public drawNews(data: NewsData | null | undefined): void {
-       /*  const values = data?.articles ? data?.articles : [];
-        this.news.draw(values); */
         const values = data?.articles ?? [];
         this.news.draw(values);
     }
 
     public drawSources(data: SourcesData | null | undefined): void {
-        /* const values = data?.sources ? data?.sources : [];
-        this.sources.draw(values); */
         const values = data?.sources ?? [];
         this.sources.draw(values);
     }
