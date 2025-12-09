@@ -35,6 +35,7 @@ const baseConfig = {
     output: {
         filename: 'index.js',
         path: path.resolve(__dirname, './dist'),
+        publicPath: '/nataliitaly-JSFE2025Q3/news-api/',
     },
 
     plugins: [
