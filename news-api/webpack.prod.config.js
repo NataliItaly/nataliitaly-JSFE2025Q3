@@ -6,7 +6,8 @@ module.exports = {
     plugins: [
         new Dotenv({
             path: './.env.production',
-            systemvars: true,
-        })
-    ]
+            safe: false,
+            systemvars: false,
+        }),
+    ],
 };
