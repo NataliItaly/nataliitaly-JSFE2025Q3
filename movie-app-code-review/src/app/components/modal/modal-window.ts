@@ -1,3 +1,7 @@
+// The modal component has a clean and flexible API, 
+// and returning a Promise<boolean> from open() is a very nice design choice. 
+// The handling of outside clicks and centralized cleanup logic is also well implemented.
+
 import { BaseComponent } from '@components/base-component';
 import { MyfavoriteComponent } from '@components/button/button';
 import { div, h2 } from '@components/tags';
@@ -19,8 +23,13 @@ class ModalWindowComponent extends BaseComponent {
   private resolve?: (value: boolean) => void;
 
   constructor(config: IModalPopup) {
+    // Some of the classes are taken from styles, some from strings,
+    // Consider using CSS modules everywhere for consistency
     super({ className: 'modal' });
     this.modalWrapper = div({ className: 'grey-modal', onclick: this.onOutsideClick });
+
+    // Meaningless expression: (Math.random() > 0 ? 'lucky' : 'unlucky'
+    // (Math.random() is always more then 0
     this.modalContent = div(
       {
         className: styles.content,
@@ -33,6 +42,7 @@ class ModalWindowComponent extends BaseComponent {
         {
           className: styles.footer,
         },
+        // code smell, Boolean(0) is always false, while Boolean(42) is always true
         MyfavoriteComponent({
           txt: config.confirmText ?? 'OK',
           onClick: () => {
@@ -50,9 +60,13 @@ class ModalWindowComponent extends BaseComponent {
       ),
     );
 
+    // If modalWrapper is a darkening background:
+    // it's more logical to add it before the content,
+    // otherwise, the order of the layers may not be obvious.
     this.appendChildren([this.modalContent, this.modalWrapper]);
   }
 
+  // parameter name: does not reflect the purpose confusing to read;
   public open(parrot: BaseComponent | HTMLElement = document.body): Promise<boolean> {
     parrot.append(this.node);
     return new Promise((resolve) => {
