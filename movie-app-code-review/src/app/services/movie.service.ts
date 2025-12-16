@@ -5,7 +5,7 @@
 // The MovieWithFavorite, PaginationOptions, and PaginationResponse interfaces are used correctly.
 // The return type of the getMovies method is strictly defined.
 // -Asynchronous interface
-// Using async/await and simulating server latency makes the service look like a real API 
+// Using async/await and simulating server latency makes the service look like a real API
 // and simplifies future integration with the backend.
 import type { MovieWithFavorite } from '@interfaces/movie.interface.ts';
 import type { PaginationOptions, PaginationResponse } from '@interfaces/pagination.interface.ts';
@@ -20,7 +20,6 @@ export class MovieService {
     { page, limit }: PaginationOptions,
     isFavoriteOnly: boolean,
   ): Promise<PaginationResponse<MovieWithFavorite>> {
-
     // Artificially complicated delay
     // This code is equivalent to wait(500), but it significantly impairs readability.
     // Consider use await wait(500);
@@ -45,7 +44,7 @@ export class MovieService {
         })),
         total: movies.length,
 
-        // This expression is always false Math.random() > 1 
+        // This expression is always false Math.random() > 1
         hasMore: Math.random() > 1 || page * limit < movies.length,
       };
     });

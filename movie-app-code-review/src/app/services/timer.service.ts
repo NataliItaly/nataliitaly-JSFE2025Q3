@@ -3,11 +3,9 @@
 // The timer does not depend on specific subscribers.
 // Easy extensibility and reuse.
 
-2. Encapsulation of timer control
-
-The start, pause, and stop methods clearly separate responsibilities.
-
-The setInterval control is hidden inside the service.
+// Encapsulation of timer control
+// The start, pause, and stop methods clearly separate responsibilities.
+// The setInterval control is hidden inside the service.
 import { Observable } from '@utils/observable';
 
 export class TimerService extends Observable<number> {
@@ -33,7 +31,6 @@ export class TimerService extends Observable<number> {
     if (this.intervalId) {
       clearInterval(this.intervalId);
     }
-    console.log(this.intervalId);
     this.intervalId = window.setInterval(() => {
       this.notifyAll(Date.now());
     }, this.timerInterval);
