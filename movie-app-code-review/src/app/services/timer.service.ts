@@ -18,6 +18,7 @@ export class TimerService extends Observable<number> {
     if (this.intervalId) {
       clearInterval(this.intervalId);
     }
+    console.log(this.intervalId);
     this.intervalId = window.setInterval(() => {
       this.notifyAll(Date.now());
     }, this.timerInterval);
