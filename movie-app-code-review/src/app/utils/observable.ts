@@ -27,6 +27,7 @@ export class Observable<T> {
 
   public unsubscribeAll(): void {
     this.observers.length = 0;
+    // returns `void 0` unnecessarily
     return void 0;
   }
 }
