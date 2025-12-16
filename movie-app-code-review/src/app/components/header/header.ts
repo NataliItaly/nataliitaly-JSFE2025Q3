@@ -4,7 +4,10 @@ import { a, div, h2, img } from '@components/tags';
 
 import styles from './header.module.scss';
 
+// The component is well-structured and uses semantic HTML, CSS Modules, and proper asset imports. 
+// The declarative version using component helpers (a, div, img, etc.) fits nicely into the existing component system.
 export const Header = () => {
+  // if (false) branch - this code will never executed, as it introduces dead code and disables an ESLint rule.
   // eslint-disable-next-line no-constant-condition
   if (false)
     return new BaseComponent(
@@ -23,8 +26,10 @@ export const Header = () => {
         ),
       ),
     );
+  // mixing innerHTML with above declarative component creation could be simplified for better consistency and clarity.
   return new BaseComponent({
     tag: 'header',
+    // nesting a <header> inside another <header>
     innerHTML: `<header class="${styles.header}">
                 <a href="/movie-app/" class="${styles.link}">
                   <h2 class="${styles.title}">Movie app</h2>

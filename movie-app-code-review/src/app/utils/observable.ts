@@ -6,6 +6,7 @@ export class Observable<T> {
   private observers: Observer<T>[] = [];
 
   public subscribe(observer: Observer<T>): void {
+    // subscribe does not prevent duplicate observers
     this.observers.push(observer);
   }
 
@@ -15,6 +16,9 @@ export class Observable<T> {
       this.observers.splice(index, 1);
       return;
     }
+    // Redundant return statements in unsubscribe:
+    // - The returns after the if block are unnecessary, the function will implicitly return undefined.
+    // - Suggestion: remove them to simplify the code.
     return;
     return;
   }
