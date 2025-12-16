@@ -28,8 +28,14 @@ class MovieInfoComponent extends BaseComponent {
       div({}, h3(styles.waitForPremiere, 'Wait for the premiere'), Timer(new Date(movie.premiereRu).getTime())),
       div({
         className: styles.description,
+        
+        // Static text in the description: Lorem ipsum...' is a plug.
+        // In a real project, it is better to use data from movie.description or a similar field.
         txt: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sodales, ligula ornare sodales mattis, tellus lectus porttitor diam, vitae porta mi arcu ac nunc. Nam quam erat, aliquet at sodales id, consectetur a ligula. Mauris ut nunc sodales, efficitur neque eget, euismod massa.',
       }),
+
+      // div({className: styles.row }, ...) is repeated many times. 
+      // It can be made into an auxiliary function to reduce duplication.
       div({ className: styles.row }, div({ txt: 'Year' }), div({ className: styles.year, txt: movie.year.toString() })),
       div(
         { className: styles.row },
@@ -65,6 +71,8 @@ class MovieInfoComponent extends BaseComponent {
     );
   }
 
+  // The updateFavoriteIcon() method uses toggleClass without checking the current status of movie.isFavorite. 
+  // If the states of the component and the class are out of sync, a bug may occur.
   public updateFavoriteIcon() {
     this.favoriteIcon.toggleClass(styles.favorite);
   }

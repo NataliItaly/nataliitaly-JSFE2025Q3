@@ -1,3 +1,6 @@
+// PROS:
+// The TS data file provides type checking, auto-completion, and a guarantee of object structure, 
+// which makes it safer and more convenient than JSON in TypeScript projects.
 import type { Movie } from '@interfaces/movie.interface';
 
 export const movies: Movie[] = [

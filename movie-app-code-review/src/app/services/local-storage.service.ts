@@ -1,3 +1,9 @@
+// PROS:
+// Clean architecture
+// Using generics
+// Good readability
+// Compliance with basic best practices
+
 export class StorageService<T> {
   private storageKeyPrefix: string;
 
@@ -14,10 +20,20 @@ export class StorageService<T> {
     localStorage.setItem(storageKey, JSON.stringify(data));
   }
 
+  // Loss of typing in getData
+  // Using any reduces the benefits of generics and TypeScript in general.
+  // Consider use public getData<K extends keyof T>(key: K): T[K] | null
+  // This will ensure:
+  // Full type safety
+  // Auto-completion and checks at the compilation stage
+  // No need to disable the ESLint rule
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   public getData<K extends keyof T>(key: K): any | null {
     const storageKey = this.getStorageKey(key.toString());
     const data = localStorage.getItem(storageKey);
+
+    // Lack of error handling
+    // Consider use try / catch
     return data ? JSON.parse(data) : null;
   }
 }
