@@ -21,7 +21,6 @@ export class BaseComponent<T extends HTMLElement = HTMLElement> {
   // Naming issue:
   // Constructor parameter `p` is not descriptive and makes the code harder to read.
   // It is used as a configuration object rather than an element.
-  //
   // Suggestion:
   // Consider renaming it to `props` or `options` to better reflect its purpose.
   constructor(p: Props<T>, ...children: (BaseComponent | HTMLElement | null)[]) {
