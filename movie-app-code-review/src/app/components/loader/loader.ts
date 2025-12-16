@@ -1,4 +1,4 @@
-// The idea of encapsulating loader logic in a dedicated component is solid, 
+// The idea of encapsulating loader logic in a dedicated component is solid,
 // and using CSS modules for the spinner animation is a good approach.
 
 import { BaseComponent } from '@components/base-component';

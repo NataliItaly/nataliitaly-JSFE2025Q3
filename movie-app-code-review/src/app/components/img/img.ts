@@ -1,16 +1,15 @@
-// The idea of wrapping the image into a placeholder container is a solid UI decision. 
-// However, returning a div wrapper from a file named img.ts can be slightly misleading, 
+// The idea of wrapping the image into a placeholder container is a solid UI decision.
+// However, returning a div wrapper from a file named img.ts can be slightly misleading,
 // as it behaves more like a composed UI component than a simple image element.
-
-Renaming or moving this logic to a dedicated component (e.g. ImageWithPlaceholder) could make the API more explicit and easier to reason about.
+// Consider renaming or moving this logic to a dedicated component (e.g. ImageWithPlaceholder) could make the API more explicit and easier to reason about.
 
 import { div } from '@components/tags';
 
 import styles from './img.module.scss';
 
 // architecture smell
-// I noticed that several different interfaces are named Props across the codebase (image, button, page components, and BaseComponent). 
-// While this is technically valid, it can be slightly confusing, as these interfaces represent different abstraction levels. 
+// I noticed that several different interfaces are named Props across the codebase (image, button, page components, and BaseComponent).
+// While this is technically valid, it can be slightly confusing, as these interfaces represent different abstraction levels.
 // Using more specific names (e.g. ImageProps, ButtonProps) or extending the base Props type could improve readability and consistency.
 interface Props {
   src?: string;
@@ -19,11 +18,11 @@ interface Props {
 }
 
 export const ImageWithPlaceholder = ({ src = '', alt = '', className = '' }: Props) => {
-  // Using new Image() here is technically valid and works well with the placeholder logic, 
-  // especially for handling the onload event. 
+  // Using new Image() here is technically valid and works well with the placeholder logic,
+  // especially for handling the onload event.
   // The idea of wrapping the image into a placeholder container is a good UI solution.
-
-However, this approach is a bit inconsistent with the rest of the codebase, where DOM elements are usually created via BaseComponent or tag helpers
+  // However, this approach is a bit inconsistent with the rest of the codebase,
+  // where DOM elements are usually created via BaseComponent or tag helpers
   const image = new Image();
   const wrapper = div(
     {

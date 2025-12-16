@@ -1,5 +1,5 @@
-// The modal component has a clean and flexible API, 
-// and returning a Promise<boolean> from open() is a very nice design choice. 
+// The modal component has a clean and flexible API,
+// and returning a Promise<boolean> from open() is a very nice design choice.
 // The handling of outside clicks and centralized cleanup logic is also well implemented.
 
 import { BaseComponent } from '@components/base-component';

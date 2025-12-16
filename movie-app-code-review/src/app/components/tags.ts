@@ -9,7 +9,6 @@
 // BaseComponent allows you to extend functionality without rewriting components.
 // This approach is convenient for large projects and custom UI frameworks.
 
-
 // CONS:
 // Inconsistency of API functions
 // The file uses different signatures:
