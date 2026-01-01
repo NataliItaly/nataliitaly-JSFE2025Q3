@@ -1,0 +1,29 @@
+{
+  "name": "rss-puzzle",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "eslint": "^9.39.2",
+    "eslint-config-airbnb-base": "^15.0.0",
+    "eslint-plugin-import": "^2.32.0",
+    "globals": "^16.5.0",
+    "husky": "^8.0.0",
+    "jiti": "^2.6.1",
+    "prettier": "^3.7.4",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.51.0"
+  },
+  "scripts": {
+    "prepare": "husky install ../.husky",
+    "format": "prettier --write .",
+    "ci:format": "prettier --check .",
+    "lint": "eslint . --ext .ts",
+    "build": "tsc"
+  }
+}
