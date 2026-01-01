@@ -9,6 +9,7 @@
   "type": "commonjs",
   "devDependencies": {
     "@eslint/js": "^9.39.2",
+    "@types/lodash": "^4.17.21",
     "eslint": "^9.39.2",
     "eslint-config-airbnb-base": "^15.0.0",
     "eslint-plugin-import": "^2.32.0",
@@ -25,5 +26,8 @@
     "ci:format": "prettier --check .",
     "lint": "eslint . --ext .ts",
     "build": "tsc"
+  },
+  "dependencies": {
+    "lodash": "^4.17.21"
   }
 }
