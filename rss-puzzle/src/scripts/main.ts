@@ -31,13 +31,36 @@ function createLoginForm (loginContainer: HTMLDivElement) {
   form.id = 'login-form';
   form.classList.add('login__form');
 
-  const firstNameGroup = createInputGroup({labelName: 'first-name', placeholder: 'Enter your first name'});
-  const surnameGroup = createInputGroup({labelName: 'surname', placeholder: 'Enter your surname'});
+  const firstNameGroup = createInputGroup({labelName: 'first-name', placeholder: 'Enter your first name', pattern: '[A-Z][A-Za-z\\-]{2,}', minlength: 3});
+  const surnameGroup = createInputGroup({labelName: 'surname', placeholder: 'Enter your surname', pattern: '[A-Z][A-Za-z\\-]{3,}', minlength: 4});
   const logButton = createButtonElement({className: 'button', id: 'login-button', type: 'submit', text: 'Login', isDisabled: false})
 
   form.append(firstNameGroup, surnameGroup, logButton);
 
   loginContainer.append(form);
+
+  const firstNameInput = document.getElementById('first-name') as HTMLInputElement | null;
+  const surnameInput = document.getElementById('surname') as HTMLInputElement | null;
+
+  if (firstNameInput) {
+    firstNameInput.addEventListener('input', checkFormValidity);
+  }
+  if (surnameInput) {
+    surnameInput.addEventListener('input', checkFormValidity);
+  }
+  //loginButton.disabled = !form.checkValidity();
+  function checkFormValidity() {
+    const loginButton = document.getElementById('login-button') as HTMLButtonElement | null;
+    if (!loginButton) return;
+
+  loginButton.disabled = !form.checkValidity();
+    /* if ((firstNameInput && firstNameInput.value.trim() !== "") && (surnameInput && surnameInput.value.trim() !== "")) {
+      if (loginButton) loginButton.disabled = false;
+    } else {
+      if (loginButton) loginButton.disabled = true;
+      console.log('disabled')
+    } */
+  }
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();

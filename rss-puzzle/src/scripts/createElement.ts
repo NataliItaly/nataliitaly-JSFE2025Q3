@@ -1,6 +1,8 @@
 interface InputGroup {
   labelName: string;
   placeholder: string;
+  pattern?: string;
+  minlength?: number;
 }
 
 interface ButtonProps {
@@ -11,18 +13,35 @@ interface ButtonProps {
   isDisabled: boolean;
 }
 
-export function createInputGroup({labelName, placeholder}: InputGroup) {
+export function createInputGroup({labelName, placeholder, pattern, minlength}: InputGroup) {
   const inputGroup = document.createElement('div');
-  inputGroup.className = 'input-group';
+  inputGroup.className = 'form__group';
+
+  const inputName = labelName.split('-').map((el, i) => i === 0 ? el[0]?.toUpperCase() + el.slice(1) : el).join(' ');
+
   const label = document.createElement('label');
   label.setAttribute('for', labelName);
-  label.textContent = labelName.split('-').map((el: string) => el.toUpperCase()).join(' ');
+  label.textContent = inputName;
+  label.classList.add('form__label');
+
   const input = document.createElement('input');
   input.id = labelName;
   input.name = labelName;
   input.setAttribute('required', 'true');
+  input.classList.add('form__input');
   input.placeholder = placeholder;
-  inputGroup.append(label, input);
+  if (pattern) input.pattern = pattern;
+  if (minlength) input.minLength = minlength;
+
+  const errorBlock = document.createElement('p');
+  errorBlock.classList.add('form__error');
+  const errorMessage = document.createElement('span');
+  errorMessage.classList.add('form__error-message');
+  const message = `${inputName} must be ${minlength} characters long, start with an uppercase letter and contain only English letters or "-".`;
+  errorMessage.textContent = message;
+  errorBlock.append(errorMessage);
+
+  inputGroup.append(label, input, errorBlock);
 
   return inputGroup;
 }

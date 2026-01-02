@@ -52,15 +52,59 @@ h1 {
 }
 
 .login__form {
+  width: 90%;
+  max-width: 500px;
   padding: 30px;
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 20px;
   background: #fff;
   border-radius: 5px;
 }
 
-.input-group {
+.form__group {
   display: flex;
-  gap: 10px;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form__label {
+
+}
+
+.form__input {
+  border: 1px solid gray;
+  padding: 10px 20px;
+}
+
+.form__input:invalid:not(:placeholder-shown) {
+  border-color: red;
+}
+
+.form__input:valid:not(:placeholder-shown) {
+  border-color: green;
+}
+
+.form__error {
+  min-height: 15px;
+  margin-top: -8px;
+  position: relative;
+}
+
+.form__error-message {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  color: red;
+  font-size: 14px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: 0.6s;
+}
+
+.form__input:invalid:not(:placeholder-shown) + .form__error > .form__error-message {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: all;
 }
