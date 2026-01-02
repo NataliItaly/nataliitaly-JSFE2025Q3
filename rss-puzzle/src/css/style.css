@@ -5,10 +5,62 @@
   border: none;
   list-style: none;
   color: inherit;
+  text-decoration: none;
+}
+
+h1 {
+  text-align: center;
+}
+
+.header {
+  padding: 20px 0;
+}
+
+.header__nav {
+  padding: 10px 20px;
+  margin: 0 auto;
 }
 
 .header__menu {
   display: flex;
   justify-content:  space-between;
   gap: 30px;
+}
+
+.header__link, .button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.login {
+  display: none;
+}
+
+.login_active {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login__form {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background: #fff;
+  border-radius: 5px;
+}
+
+.input-group {
+  display: flex;
+  gap: 10px;
 }
