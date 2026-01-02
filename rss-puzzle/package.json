@@ -21,6 +21,7 @@
     "typescript-eslint": "^8.51.0"
   },
   "scripts": {
+    "dev": "tsc --watch",
     "prepare": "husky install ../.husky",
     "format": "prettier --write .",
     "ci:format": "prettier --check .",
