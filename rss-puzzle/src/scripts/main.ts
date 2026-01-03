@@ -1,5 +1,10 @@
 import { createInputGroup, createButtonElement } from "./createElement";
 
+interface storageData {
+  firstName: string;
+  surname: string;
+}
+
 async function loadComponent(id: string, path: string) {
   const el = document.getElementById(id);
   if (!el) return;
@@ -61,10 +66,13 @@ function createLoginForm (loginContainer: HTMLDivElement) {
     const firstNameInput = form.querySelector('#first-name') as HTMLInputElement | null;
     const surnameInput = form.querySelector('#surname') as HTMLInputElement | null;
 
-    if (firstNameInput && surnameInput) {
-      alert(`Welcome, ${firstNameInput.value} ${surnameInput.value}!`);
-    } else {
+    if (!firstNameInput || !surnameInput) {
       console.error('Input elements not found');
+    } else {
+      const formData: storageData = {firstName: firstNameInput.value, surname: surnameInput.value}
+      localStorage.setItem('formData', JSON.stringify(formData));
+
+      alert(`Welcome, ${firstNameInput.value} ${surnameInput.value}!`);
     }
   });
 };
