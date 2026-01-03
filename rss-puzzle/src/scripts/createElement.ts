@@ -13,6 +13,14 @@ interface ButtonProps {
   isDisabled: boolean;
 }
 
+interface ElementProps {
+  tag: string;
+  className: string;
+  id: string;
+  text: string;
+  attributes?: {name: string, value: string}[]
+}
+
 export function createInputGroup({labelName, placeholder, pattern, minlength}: InputGroup) {
   const inputGroup = document.createElement('div');
   inputGroup.className = 'form__group';
@@ -46,13 +54,25 @@ export function createInputGroup({labelName, placeholder, pattern, minlength}: I
   return inputGroup;
 }
 
-export function createButtonElement({className, id, type, text, isDisabled}: ButtonProps) {
+export function createButtonElement({className, id, text, type, isDisabled}: ButtonProps) {
   const button = document.createElement('button');
-  button.type = type;
   button.id = id;
+  button.type = type;
   button.textContent = text;
-  button.classList.add(className)
+  button.classList.add(className);
   button.disabled = isDisabled;
 
   return button;
+}
+
+export function createElement({tag, className, id, text, attributes}: ElementProps) {
+  const element = document.createElement(tag);
+  element.id = id;
+  element.textContent = text;
+  element.classList.add(className);
+  if (attributes) {
+    for (let attr of attributes) {
+      element.setAttribute(attr.name, attr.value);
+    }
+  }
 }
