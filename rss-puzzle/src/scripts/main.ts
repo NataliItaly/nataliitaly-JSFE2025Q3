@@ -48,18 +48,12 @@ function createLoginForm (loginContainer: HTMLDivElement) {
   if (surnameInput) {
     surnameInput.addEventListener('input', checkFormValidity);
   }
-  //loginButton.disabled = !form.checkValidity();
+
   function checkFormValidity() {
     const loginButton = document.getElementById('login-button') as HTMLButtonElement | null;
     if (!loginButton) return;
 
-  loginButton.disabled = !form.checkValidity();
-    /* if ((firstNameInput && firstNameInput.value.trim() !== "") && (surnameInput && surnameInput.value.trim() !== "")) {
-      if (loginButton) loginButton.disabled = false;
-    } else {
-      if (loginButton) loginButton.disabled = true;
-      console.log('disabled')
-    } */
+    loginButton.disabled = !form.checkValidity();
   }
 
   form.addEventListener('submit', (event) => {
