@@ -17,10 +17,16 @@ body {
 }
 
 h1 {
+  font-family: "Racing Sans One", sans-serif;
+  font-size: 36px;
+  color: #fff;
   text-align: center;
+  text-transform: uppercase;
+  text-shadow: 5px 5px 20px #000, -1px -1px 20px #000;
 }
 
 button {
+  display: block;
   background-color: #7209b7;
   border: 3px solid #4cc9f0;
   border-radius: 10px;
@@ -35,11 +41,15 @@ button {
 
 button:hover {
   border-color: #f72585;
-  color: #f72585;
+  color: #f285b7;
 }
 
 .header {
   padding: 20px 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
 }
 
 .header__nav {
@@ -177,4 +187,44 @@ button:hover {
 .form__close:hover {
   border-color: #f72585;
   color: #f72585;
+}
+
+.main {
+  width: 100vw;
+  height: 100vh;
+  background: url(../assets/images/init-bg.jpg) center / cover no-repeat;
+}
+
+.start {
+  width: 100vw;
+  height: 100vh;
+  padding: 110px 0;
+  background: url(../assets/images/start-bg.jpg) center / cover no-repeat;
+}
+
+.start__btn {
+  background: #f74896;
+  border: 3px solid #a30c97;
+  padding: 15px 25px;
+  margin: 30px auto;
+}
+
+.start__btn:hover {
+  color: #3a0ca3;
+  border-color: #f285b7;
+}
+
+.start_description {
+  max-width: 500px;
+  text-align: center;
+  font-size: 18px;
+  color: #fff;
+  margin: 10px auto;
+}
+
+.footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
 }

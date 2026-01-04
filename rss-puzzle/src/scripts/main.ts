@@ -1,4 +1,4 @@
-import { createInputGroup, createButtonElement, createElement } from "./createElement";
+import { createInputGroup, createButtonElement, createElement } from "./createElement.js";
 
 interface storageData {
   firstName: string;
@@ -35,7 +35,7 @@ function setupAccessButton() {
   if (isLogedIn()) {
     localStorage.removeItem('formData');
     accessButton.textContent = 'Log In';
-
+    loginContainer.classList.remove('login_active')
     // This behavior still satisfies the requirement of redirecting
     // the user to the login interface as an application state.
     const startContainer = document.getElementById('start-placeholder') as HTMLDivElement | null;
