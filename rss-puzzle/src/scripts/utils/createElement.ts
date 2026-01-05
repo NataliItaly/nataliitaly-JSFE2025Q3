@@ -10,7 +10,7 @@ interface ButtonProps {
   id: string;
   type: 'button' | 'submit' | 'reset';
   text: string;
-  isDisabled: boolean;
+  isDisabled?: boolean;
 }
 
 interface ElementProps<K extends keyof HTMLElementTagNameMap> {
@@ -60,7 +60,10 @@ export function createButtonElement({className, id, text, type, isDisabled}: But
   button.type = type;
   button.textContent = text;
   button.classList.add(className);
-  button.disabled = isDisabled;
+
+  if (isDisabled) {
+    button.disabled = isDisabled;
+  }
 
   return button;
 }

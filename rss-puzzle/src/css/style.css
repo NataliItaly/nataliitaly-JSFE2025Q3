@@ -41,6 +41,12 @@ button {
   transition: 0.4s;
 }
 
+button:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
 button:hover {
   border-color: #f72585;
   color: #f285b7;
@@ -197,7 +203,7 @@ button:hover {
 main {
   width: 100%;
   min-height: 100vh;
-  background: url(../assets/images/init-bg.jpg) center / cover no-repeat;
+  background: #2596be, url(../assets/images/init-bg.jpg) center / cover no-repeat;
 }
 
 .start {
@@ -205,7 +211,7 @@ main {
   width: 100vw;
   min-height: 100vh;
   padding: 110px 0;
-  background: url(../assets/images/start-bg.jpg) center / cover no-repeat;
+  background: #be73a7, url(../assets/images/start-bg.jpg) center / cover no-repeat;
 }
 
 .start_active {
@@ -251,6 +257,7 @@ main {
 }
 
 .game__source {
+  min-height: 60px;
   padding: 10px;
 }
 
@@ -263,6 +270,19 @@ main {
   padding: 10px;
   border-radius: 10px;
   background-color: #7fc1ff;
+}
+
+.game__continue-btn {
+  background-color: #7209b7;
+  border: 3px solid #a6e2f5;
+  color: #a6e2f5;
+  margin: 30px auto;
+}
+
+.game__continue-btn:disabled {
+  background-color: #4cc9f0;
+  border: 3px solid #7209b7;
+  color: #7209b7;
 }
 
 .sentence {
