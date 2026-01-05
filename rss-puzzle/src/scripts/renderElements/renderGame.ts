@@ -16,16 +16,20 @@ export async function renderGame() {
   const sourceBlock = createElement({tag: 'div', className: 'game__source'});
   sourceBlock.append(renderSentence(currentData));
   const resultBlock = createElement({tag: 'div', className: 'game__result'});
+  const buttonsBlock = createElement({tag: 'div', className: 'game__buttons'});
   const continueBtn = createButtonElement({className: 'game__continue-btn', id: 'continue-btn', type: 'button', text: 'Continue →;', isDisabled: true});
-
+  const checkBtn = createButtonElement({className: 'game__check-btn', id: 'check-btn', type: 'button', text: 'Check'});
+  buttonsBlock.append(checkBtn, continueBtn);
   const gameContent = document.getElementById('game-content') as HTMLElement | null;
   if (gameContent) {
-    gameContent.append(sourceBlock, resultBlock, continueBtn);
+    gameContent.append(sourceBlock, resultBlock, buttonsBlock);
   }
 
   const correctSentence = currentData.textExample;
   const resultWords: string[] = [];
   const returnedWords: HTMLElement[] = [];
+  const totalWords = currentData.textExample.split(' ').length;
+
 
   sourceBlock.addEventListener('click', (event) => {
     const target = event.target as HTMLElement;
@@ -37,19 +41,7 @@ export async function renderGame() {
 
     resultWords.push(target.textContent);
 
-    console.log(resultWords)
-    console.log('res', resultWords.join(' '));
-    console.log('correct', correctSentence)
-    // check for correct sentence
-    if (resultWords.join(' ') === correctSentence) {
-      isGuess = true;
-
-      const continueBtn = document.getElementById('continue-btn') as HTMLButtonElement | null;
-      if (continueBtn) {
-        continueBtn.disabled = false;
-      }
-      console.log('Correct');
-    }
+    updateCheckButton();
   });
 
   resultBlock.addEventListener('click', (event) => {
@@ -63,6 +55,8 @@ export async function renderGame() {
     if (resultWords.includes(target.textContent)) {
       const indexOfTarget = resultWords.indexOf(target.textContent);
       resultWords.splice(indexOfTarget, 1);
+
+      updateCheckButton();
     }
 
     const sentence = sourceBlock.querySelector('.sentence') as HTMLElement | null;
@@ -74,8 +68,36 @@ export async function renderGame() {
     returnedWords.length = 0;
   });
 
+  checkBtn.addEventListener('click', function() {
+    const correctedArr: string[] = correctSentence.split(' ');
+    const resultElementsArr: HTMLElement[] = Array.from(document.querySelectorAll('.sentence__word_selected'));
+    for (let i = 0; i < resultWords.length; i++) {
+      if (resultWords[i] === correctedArr[i]) {
+        resultElementsArr[i]?.classList.add('sentence__word_correct');
+      } else {
+        resultElementsArr[i]?.classList.add('sentence__word_noncorrect');
+      }
+    }
+      isGuess = true;
+
+      const continueBtn = document.getElementById('continue-btn') as HTMLButtonElement | null;
+      if (continueBtn) {
+        continueBtn.disabled = false;
+      }
+      console.log('Correct');
+  });
+
   continueBtn.addEventListener('click', function() {
     console.log('continue')
   });
 
+  function updateCheckButton() {
+    if (resultWords.length === totalWords) {
+      checkBtn.classList.add('game__check-btn_visible');
+    } else {
+      checkBtn.classList.remove('game__check-btn_visible');
+    }
+  }
+
 }
+

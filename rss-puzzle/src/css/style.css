@@ -203,7 +203,7 @@ button:hover {
 main {
   width: 100%;
   min-height: 100vh;
-  background: #2596be, url(../assets/images/init-bg.jpg) center / cover no-repeat;
+  background: url(../assets/images/init-bg.jpg) center / cover no-repeat, #2596be;
 }
 
 .start {
@@ -211,7 +211,7 @@ main {
   width: 100vw;
   min-height: 100vh;
   padding: 110px 0;
-  background: #be73a7, url(../assets/images/start-bg.jpg) center / cover no-repeat;
+  background: url(../assets/images/start-bg.jpg) center / cover no-repeat, #be73a7;
 }
 
 .start_active {
@@ -272,17 +272,44 @@ main {
   background-color: #7fc1ff;
 }
 
+.game__buttons {
+  max-width: 500px;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20px;
+  margin: 30px auto;
+}
+
 .game__continue-btn {
   background-color: #7209b7;
   border: 3px solid #a6e2f5;
   color: #a6e2f5;
-  margin: 30px auto;
+  margin-left: auto;
+}
+
+.game__continue-btn:hover {
+  background-color: #9824e6;
 }
 
 .game__continue-btn:disabled {
   background-color: #4cc9f0;
   border: 3px solid #7209b7;
   color: #7209b7;
+}
+
+.game__check-btn {
+  display: none;
+  background-color: #7209b7;
+  border: 3px solid #a6e2f5;
+  color: #a6e2f5;
+}
+
+.game__check-btn_visible {
+  display: flex;
+}
+
+.game__check-btn:hover {
+  background-color: #9824e6;
 }
 
 .sentence {
@@ -312,10 +339,24 @@ main {
 }
 
 .sentence__word_selected {
-  background-color: #f285b7;
-  border-color: #f72585;
-  color: #f72585;
+  background-color: #f2f085;
+  border-color: #f79525;
+  color: #f73d25;
 }
+
+.sentence__word_correct {
+  background-color: #adfd88;
+  border-color: #0efa49;
+  color: #01c231;
+}
+
+.sentence__word_noncorrect {
+  background-color: #f285b7;
+  border-color: #f74896;
+  color: #dd0164;
+}
+
+
 
 .footer {
   position: absolute;
