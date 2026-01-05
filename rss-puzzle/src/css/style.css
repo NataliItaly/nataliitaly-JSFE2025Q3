@@ -280,6 +280,10 @@ main {
   margin: 30px auto;
 }
 
+.game__buttons button {
+  width: 180px;
+}
+
 .game__continue-btn {
   background-color: #7209b7;
   border: 3px solid #a6e2f5;
@@ -298,7 +302,6 @@ main {
 }
 
 .game__check-btn {
-  width: 180px;
   display: none;
   background-color: #7209b7;
   border: 3px solid #a6e2f5;
@@ -317,6 +320,17 @@ main {
 
 .game__check-btn:hover {
   background-color: #9824e6;
+  color: #edf8fc;
+}
+
+.game__autocomplete-btn {
+  background-color: #e4e402;
+  color: #fff;
+  border-color: #fff;
+}
+
+.game__autocomplete-btn_hidden {
+  display: none;
 }
 
 .sentence {
@@ -362,8 +376,6 @@ main {
   border-color: #f74896;
   color: #dd0164;
 }
-
-
 
 .footer {
   position: absolute;

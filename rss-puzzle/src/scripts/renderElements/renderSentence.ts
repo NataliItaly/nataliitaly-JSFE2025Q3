@@ -10,11 +10,9 @@ export interface Sentence {
   wordTranslate: string;
 };
 
-export function renderSentence(obj: Sentence) {
-  const randomWordsArr = shuffleArray(obj.textExample.split(' '));
-
+export function renderSentence(arr: string[]): HTMLElement {
   const sentenceElement = createElement({tag: 'div', className: 'sentence'});
-  for (const word of randomWordsArr) {
+  for (const word of arr) {
     const wordElement = createElement({tag: 'span', className: 'sentence__word', text: word});
     sentenceElement.append(wordElement);
   }

@@ -1,6 +1,7 @@
 import { renderSentence } from "./renderSentence.js";
 import { createButtonElement, createElement } from "../utils/createElement.js";
 import { Sentence } from "./renderSentence.js";
+import { shuffleArray } from "../utils/shuffleArray.js";
 
 export async function renderGame() {
   const response = await fetch('./assets/data/wordCollectionLevel1.json');
@@ -13,12 +14,17 @@ export async function renderGame() {
   const currentData: Sentence = round.words[0];
   if (!currentData) return;
 
+  const randomWordsArr = shuffleArray(currentData.textExample.split(' '));
+
   const sourceBlock = createElement({tag: 'div', className: 'game__source'});
-  sourceBlock.append(renderSentence(currentData));
+  sourceBlock.append(renderSentence(randomWordsArr));
+
   const resultBlock = createElement({tag: 'div', className: 'game__result'});
   const buttonsBlock = createElement({tag: 'div', className: 'game__buttons'});
   const checkBtn = createButtonElement({className: 'game__check-btn', id: 'check-btn', type: 'button', text: 'Check'});
-  buttonsBlock.append(checkBtn);
+  const autoCompleteBtn = createButtonElement({className: 'game__autocomplete-btn', id: 'autocomplete-btn', type: 'button', text: 'Autocomplete'});
+  buttonsBlock.append(checkBtn, autoCompleteBtn);
+
   const gameContent = document.getElementById('game-content') as HTMLElement | null;
   if (gameContent) {
     gameContent.append(sourceBlock, resultBlock, buttonsBlock);
@@ -95,8 +101,26 @@ export async function renderGame() {
       checkBtn.textContent = 'Continue';
       checkBtn.classList.add('game__check-btn_guess');
       isGuess = true;
+      resultWords.length = 0;
     }
 
+  });
+
+  autoCompleteBtn.addEventListener('click', function() {
+    resultBlock.innerHTML = '';
+    sourceBlock.innerHTML = '';
+    resultWords.length = 0;
+
+    const autocompletedSentence = renderSentence(correctSentence.split(' '));
+    resultBlock.append(autocompletedSentence);
+    const autocompletedWords = autocompletedSentence.querySelectorAll('.sentence__word');
+    autocompletedWords.forEach(word => word.classList.add('sentence__word_correct'));
+
+    isGuess = true;
+    checkBtn.textContent = 'Continue';
+    checkBtn.classList.add('game__check-btn_guess');
+    autoCompleteBtn.classList.add('game__autocomplete-btn_hidden');
+    checkBtn.classList.add('game__check-btn_visible', 'game__check-btn_guess')
   });
 
   function updateCheckButton() {
