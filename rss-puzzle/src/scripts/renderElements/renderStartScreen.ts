@@ -1,4 +1,4 @@
-import { createElement, createButtonElement } from "./createElement.js";
+import { createElement, createButtonElement } from "../utils/createElement.js";
 import { renderGame } from "./renderGame.js";
 
 export function renderStartScreen() {

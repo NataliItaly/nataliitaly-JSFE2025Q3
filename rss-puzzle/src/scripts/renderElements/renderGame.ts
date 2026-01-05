@@ -1,5 +1,5 @@
 import { renderSentence } from "./renderSentence.js";
-import { createElement } from "./createElement.js";
+import { createElement } from "../utils/createElement.js";
 import { Sentence } from "./renderSentence.js";
 
 export async function renderGame() {

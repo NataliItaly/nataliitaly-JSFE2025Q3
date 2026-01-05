@@ -1,5 +1,5 @@
-import {shuffleArray} from "./shuffleArray.js";
-import { createElement } from "./createElement.js";
+import {shuffleArray} from "../utils/shuffleArray.js";
+import { createElement } from "../utils/createElement.js";
 
 export interface Sentence {
   audioExample: string;

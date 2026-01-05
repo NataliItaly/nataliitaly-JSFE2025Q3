@@ -1,10 +1,10 @@
-import { createInputGroup, createButtonElement, createElement } from "./createElement.js";
+import { createInputGroup, createButtonElement, createElement } from "./utils/createElement.js";
 import { StorageData, isLoggedIn, getUserData, renderUserGreeting, greetingMessage } from "./storage.js";
-import { renderHeader } from "./renderHeader.js";
-import { renderStartScreen } from "./renderStartScreen.js";
-import { renderMainElement } from "./renderMainElement.js";
-import { renderLoginForm } from "./renderLoginForm.js";
-import { renderGameScreen } from "./renderGameScreen.js";
+import { renderHeader } from "./renderElements/renderHeader.js";
+import { renderStartScreen } from "./renderElements/renderStartScreen.js";
+import { renderMainElement } from "./renderElements/renderMainElement.js";
+import { renderLoginForm } from "./renderElements/renderLoginForm.js";
+import { renderGameScreen } from "./renderElements/renderGameScreen.js";
 
 
 document.addEventListener("DOMContentLoaded", () => {

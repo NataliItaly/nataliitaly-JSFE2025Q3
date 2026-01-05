@@ -1,5 +1,5 @@
-import { createElement, createButtonElement } from "./createElement.js";
-import { isLoggedIn, renderUserGreeting, greetingMessage } from "./storage.js";
+import { createElement, createButtonElement } from "../utils/createElement.js";
+import { isLoggedIn, renderUserGreeting, greetingMessage } from "../storage.js";
 import {renderLoginForm} from "./renderLoginForm.js";
 import { renderStartScreen } from "./renderStartScreen.js";
 
