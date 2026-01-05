@@ -1,4 +1,5 @@
 import { createElement, createButtonElement } from "./createElement.js";
+import { renderGame } from "./renderGame.js";
 
 export function renderStartScreen() {
   const startScreen = createElement({tag: 'section', className: 'start', id: 'start-screen'});
@@ -17,6 +18,8 @@ export function renderStartScreen() {
   });
   startContent.append(startTitle, startDescription, startButton);
   startScreen.append(startContent);
+
+  renderGame();
 
   return startScreen;
 }

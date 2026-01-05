@@ -250,6 +250,34 @@ main {
   left: 0;
 }
 
+.game__source {
+  padding: 10px;
+}
+
+.game__result {
+  min-height: 60px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  background-color: #7fc1ff;
+}
+
+.sentence {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.sentence__word {
+  padding: 5px;
+  background: #6983f7;
+  border: 2px solid #4361ee;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
 .footer {
   position: absolute;
   bottom: 0;
