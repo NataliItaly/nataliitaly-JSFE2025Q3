@@ -13,11 +13,11 @@ interface ButtonProps {
   isDisabled: boolean;
 }
 
-interface ElementProps {
-  tag: string;
-  className: string;
-  id: string;
-  text: string;
+interface ElementProps<K extends keyof HTMLElementTagNameMap> {
+  tag: K;
+  className: string | string[];
+  id?: string;
+  text?: string;
   attributes?: {name: string, value: string}[]
 }
 
@@ -65,14 +65,25 @@ export function createButtonElement({className, id, text, type, isDisabled}: But
   return button;
 }
 
-export function createElement({tag, className, id, text, attributes}: ElementProps) {
+export function createElement<K extends keyof HTMLElementTagNameMap>({tag, className, id, text, attributes}: ElementProps<K>): HTMLElementTagNameMap[K] {
   const element = document.createElement(tag);
-  element.id = id;
-  element.textContent = text;
-  element.classList.add(className);
+  if (id) {
+    element.id = id;
+  }
+  if (text) {
+    element.textContent = text;
+  }
+  if (Array.isArray(className)) {
+    element.classList.add(...className);
+  } else {
+    element.classList.add(...className.split(' '));
+  }
+
   if (attributes) {
     for (let attr of attributes) {
       element.setAttribute(attr.name, attr.value);
     }
   }
+
+  return element;
 }
