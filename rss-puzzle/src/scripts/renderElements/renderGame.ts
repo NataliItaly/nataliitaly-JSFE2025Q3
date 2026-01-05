@@ -14,15 +14,34 @@ export async function renderGame() {
 
   const sourceBlock = createElement({tag: 'div', className: 'game__source'});
   sourceBlock.append(renderSentence(currentData));
+  const resultBlock = createElement({tag: 'div', className: 'game__result'});
+
+  const returnedWords: HTMLElement[] = [];
+
   sourceBlock.addEventListener('click', (event) => {
     const target = event.target as HTMLElement;
 
     if (!target.classList.contains('sentence__word')) return;
 
     resultBlock.append(target);
+    target.classList.add('sentence__word_selected');
   });
 
-  const resultBlock = createElement({tag: 'div', className: 'game__result'});
+  resultBlock.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement;
+
+    if (!target.classList.contains('sentence__word')) return;
+
+    target.classList.remove('sentence__word_selected');
+    returnedWords.push(target);
+
+    const sentence = sourceBlock.querySelector('.sentence') as HTMLElement | null;
+    if (sentence) {
+      sentence.append(...returnedWords);
+    }
+
+    returnedWords.length = 0;
+  });
 
   const gameContent = document.getElementById('game-content') as HTMLElement | null;
   if (gameContent) {
