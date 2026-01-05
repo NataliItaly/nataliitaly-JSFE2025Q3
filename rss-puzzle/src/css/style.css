@@ -271,10 +271,16 @@ main {
 }
 
 .sentence__word {
-  padding: 5px;
+  min-width: 50px;
+  max-width: 280px;
+  padding: 5px 10px;
+  text-align: center;
   background: #6983f7;
   border: 2px solid #4361ee;
   border-radius: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   cursor: pointer;
 }
 
