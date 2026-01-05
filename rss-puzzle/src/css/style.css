@@ -275,7 +275,7 @@ main {
 .game__buttons {
   max-width: 500px;
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   padding: 0 20px;
   margin: 30px auto;
 }
@@ -298,6 +298,7 @@ main {
 }
 
 .game__check-btn {
+  width: 180px;
   display: none;
   background-color: #7209b7;
   border: 3px solid #a6e2f5;
@@ -306,6 +307,12 @@ main {
 
 .game__check-btn_visible {
   display: flex;
+}
+
+.game__check-btn_guess {
+  background-color: #0ca311;
+  color: #fff;
+  border-color: #fff;
 }
 
 .game__check-btn:hover {
@@ -347,7 +354,7 @@ main {
 .sentence__word_correct {
   background-color: #adfd88;
   border-color: #0efa49;
-  color: #01c231;
+  color: #025717;
 }
 
 .sentence__word_noncorrect {

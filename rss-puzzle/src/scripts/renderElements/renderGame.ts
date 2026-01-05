@@ -17,9 +17,8 @@ export async function renderGame() {
   sourceBlock.append(renderSentence(currentData));
   const resultBlock = createElement({tag: 'div', className: 'game__result'});
   const buttonsBlock = createElement({tag: 'div', className: 'game__buttons'});
-  const continueBtn = createButtonElement({className: 'game__continue-btn', id: 'continue-btn', type: 'button', text: 'Continue →;', isDisabled: true});
   const checkBtn = createButtonElement({className: 'game__check-btn', id: 'check-btn', type: 'button', text: 'Check'});
-  buttonsBlock.append(checkBtn, continueBtn);
+  buttonsBlock.append(checkBtn);
   const gameContent = document.getElementById('game-content') as HTMLElement | null;
   if (gameContent) {
     gameContent.append(sourceBlock, resultBlock, buttonsBlock);
@@ -49,7 +48,9 @@ export async function renderGame() {
 
     if (!target.classList.contains('sentence__word')) return;
 
-    target.classList.remove('sentence__word_selected');
+    target.classList.remove('sentence__word_selected', 'sentence__word_correct',
+        'sentence__word_noncorrect');
+
     returnedWords.push(target);
 
     if (resultWords.includes(target.textContent)) {
@@ -69,8 +70,19 @@ export async function renderGame() {
   });
 
   checkBtn.addEventListener('click', function() {
+    if (isGuess) {
+      console.log('Go to next round');
+        return;
+      }
     const correctedArr: string[] = correctSentence.split(' ');
-    const resultElementsArr: HTMLElement[] = Array.from(document.querySelectorAll('.sentence__word_selected'));
+    const resultElementsArr: HTMLElement[] = Array.from(resultBlock.querySelectorAll('.sentence__word_selected'));
+    resultElementsArr.forEach(el => {
+      el.classList.remove(
+        'sentence__word_correct',
+        'sentence__word_noncorrect'
+      );
+    });
+
     for (let i = 0; i < resultWords.length; i++) {
       if (resultWords[i] === correctedArr[i]) {
         resultElementsArr[i]?.classList.add('sentence__word_correct');
@@ -78,17 +90,13 @@ export async function renderGame() {
         resultElementsArr[i]?.classList.add('sentence__word_noncorrect');
       }
     }
+
+    if (resultElementsArr.every((el: HTMLElement) => el.classList.contains('sentence__word_correct'))) {
+      checkBtn.textContent = 'Continue';
+      checkBtn.classList.add('game__check-btn_guess');
       isGuess = true;
+    }
 
-      const continueBtn = document.getElementById('continue-btn') as HTMLButtonElement | null;
-      if (continueBtn) {
-        continueBtn.disabled = false;
-      }
-      console.log('Correct');
-  });
-
-  continueBtn.addEventListener('click', function() {
-    console.log('continue')
   });
 
   function updateCheckButton() {
