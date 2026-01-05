@@ -19,9 +19,14 @@ export function renderHeader() {
     if (loggedIn) {
       accessButton.textContent = 'Log In';
 
-      const startScreen = document.getElementById('start') as HTMLElement | null;
+      const startScreen = document.getElementById('start-screen') as HTMLElement | null;
       if (startScreen) {
         startScreen.classList.remove('start_active');
+      }
+
+      const gameScreen = document.getElementById('game-screen') as HTMLElement | null;
+      if (gameScreen) {
+        gameScreen.classList.remove('game_active');
       }
 
       localStorage.removeItem('formData');

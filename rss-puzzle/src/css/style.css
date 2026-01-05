@@ -235,6 +235,21 @@ main {
   margin: 10px auto;
 }
 
+.game {
+  display: none;
+  width: 100vw;
+  min-height: 100vh;
+  padding: 110px 0;
+  background: #4cc9f0;
+}
+
+.game_active {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
 .footer {
   position: absolute;
   bottom: 0;

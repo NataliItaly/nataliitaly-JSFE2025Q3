@@ -51,7 +51,7 @@ export function renderLoginForm () {
 
       loginContainer.classList.remove('login_active');
 
-      const startScreen = document.getElementById('start') as HTMLElement | null;
+      const startScreen = document.getElementById('start-screen') as HTMLElement | null;
       if (startScreen) {
         startScreen.classList.add('start_active');
       }

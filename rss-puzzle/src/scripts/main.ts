@@ -4,6 +4,7 @@ import { renderHeader } from "./renderHeader.js";
 import { renderStartScreen } from "./renderStartScreen.js";
 import { renderMainElement } from "./renderMainElement.js";
 import { renderLoginForm } from "./renderLoginForm.js";
+import { renderGameScreen } from "./renderGameScreen.js";
 
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -11,7 +12,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const main = renderMainElement();
   const loginForm = renderLoginForm();
   const startScreen = renderStartScreen();
-  document.body.append(header, main, loginForm, startScreen);
+  const gameScreen = renderGameScreen();
+  document.body.append(header, main, loginForm, startScreen, gameScreen);
 
   if (isLoggedIn()) {
     startScreen.classList.add('start_active');
@@ -20,10 +22,5 @@ document.addEventListener("DOMContentLoaded", () => {
     if (headerMessage) {
       headerMessage.textContent = greetingMessage();
     }
-    /* const startScreen = renderStartScreen();
-    const mainEl = document.querySelector('.main') as HTMLElement | null;
-    if (mainEl) {
-      mainEl.append(startScreen);
-    } */
   }
 });
