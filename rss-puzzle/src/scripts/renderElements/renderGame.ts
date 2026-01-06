@@ -33,10 +33,24 @@ export async function renderGame() {
   const hintText = createElement({tag: 'p', className: 'game__hint-text', text: currentData.textExampleTranslate});
   hintsBlock.append(hintText, hintBtn, hintToggle);
 
+  const audioBlock = createElement({tag: 'div', className: 'game__audio-block'});
+  const audioBtn = createButtonElement({className: 'game__audio-btn', id: 'audio-btn', type: 'button', text: '🔈'});
+  audioBlock.append(audioBtn);
+
   const gameContent = document.getElementById('game-content') as HTMLElement | null;
   if (gameContent) {
-    gameContent.append(hintsBlock, sourceBlock, resultBlock, buttonsBlock);
+    gameContent.append(audioBlock, hintsBlock, sourceBlock, resultBlock, buttonsBlock);
   }
+// 🔈
+// 🔇
+  // audio
+  const audio = new Audio(`assets/${currentData.audioExample}`);
+  audio.preload = 'auto';
+
+  audioBtn.addEventListener('click', function() {
+    audio.currentTime = 0;
+    audio.play();
+  });
 
   let isHintAllowed = false;
   hintToggle.addEventListener('click', function() {

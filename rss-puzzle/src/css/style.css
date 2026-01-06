@@ -209,7 +209,7 @@ main {
 
 .start {
   display: none;
-  width: 100vw;
+  width: 100%;
   min-height: 100vh;
   padding: 110px 0;
   background: url(../assets/images/start-bg.jpg) center / cover no-repeat, #be73a7;
