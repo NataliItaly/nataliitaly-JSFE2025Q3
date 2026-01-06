@@ -1,5 +1,5 @@
 import { createInputGroup, createButtonElement, createElement } from "./utils/createElement.js";
-import { StorageData, isLoggedIn, getUserData, renderUserGreeting, greetingMessage } from "./storage.js";
+import { StorageData, isLoggedIn, getUserData, renderUserGreeting, greetingMessage } from "./helpers/storage.js";
 import { renderHeader } from "./renderElements/renderHeader.js";
 import { renderStartScreen } from "./renderElements/renderStartScreen.js";
 import { renderMainElement } from "./renderElements/renderMainElement.js";

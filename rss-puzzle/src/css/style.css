@@ -350,6 +350,27 @@ main {
   display: none;
 }
 
+.game__hint {
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 30px auto;
+}
+
+.game__hint-text {
+  display: none;
+}
+
+.game__hint-btn {
+  margin-left: auto;
+}
+
+.game__hint-text_visible {
+  display: block;
+}
+
 .sentence {
   display: flex;
   gap: 10px;

@@ -26,10 +26,22 @@ export async function renderGame() {
   const autoCompleteBtn = createButtonElement({className: 'game__autocomplete-btn', id: 'autocomplete-btn', type: 'button', text: 'Autocomplete'});
   buttonsBlock.append(checkBtn, autoCompleteBtn);
 
+  const hintsBlock = createElement({tag: 'div', className: 'game__hint'});
+  const hintBtn = createButtonElement({className: 'game__hint-btn', id: 'hint-btn', type: 'button', text: 'Get a Hint'});
+  const hintText = createElement({tag: 'p', className: 'game__hint-text', text: currentData.textExampleTranslate});
+  hintsBlock.append(hintText, hintBtn);
+
   const gameContent = document.getElementById('game-content') as HTMLElement | null;
   if (gameContent) {
-    gameContent.append(sourceBlock, resultBlock, buttonsBlock);
+    gameContent.append(hintsBlock, sourceBlock, resultBlock, buttonsBlock);
   }
+
+  let isHint = false;
+  hintBtn.addEventListener('click', function() {
+    hintText.classList.toggle('game__hint-text_visible');
+    hintBtn.textContent = isHint ? 'Get a Hint' : 'Hide';
+    isHint = !isHint;
+  });
 
   const correctSentence = currentData.textExample;
   const resultWords: string[] = [];

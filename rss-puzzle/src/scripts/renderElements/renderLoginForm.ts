@@ -1,4 +1,4 @@
-import { StorageData, isLoggedIn, greetingMessage} from "../storage.js";
+import { StorageData, isLoggedIn, greetingMessage} from "../helpers/storage.js";
 import { createInputGroup, createButtonElement, createElement } from "../utils/createElement.js";
 import { renderStartScreen } from "./renderStartScreen.js";
 
