@@ -27,20 +27,34 @@ export async function renderGame() {
   buttonsBlock.append(checkBtn, autoCompleteBtn);
 
   const hintsBlock = createElement({tag: 'div', className: 'game__hint'});
-  const hintBtn = createButtonElement({className: 'game__hint-btn', id: 'hint-btn', type: 'button', text: 'Get a Hint'});
+  const hintToggle = createButtonElement({className: 'game__hint-toggle', id: 'hint-toggle', type: 'button', text: '✔'});
+  hintToggle.title = 'Toggle Hint';
+  const hintBtn = createButtonElement({className: 'game__hint-btn', id: 'hint-btn', type: 'button', text: 'Get a Hint', isDisabled: true});
   const hintText = createElement({tag: 'p', className: 'game__hint-text', text: currentData.textExampleTranslate});
-  hintsBlock.append(hintText, hintBtn);
+  hintsBlock.append(hintText, hintBtn, hintToggle);
 
   const gameContent = document.getElementById('game-content') as HTMLElement | null;
   if (gameContent) {
     gameContent.append(hintsBlock, sourceBlock, resultBlock, buttonsBlock);
   }
 
+  let isHintAllowed = false;
+  hintToggle.addEventListener('click', function() {
+    isHintAllowed = !isHintAllowed;
+    isHint = false;
+    hintText.classList.remove('game__hint-text_visible');
+    hintBtn.disabled = !isHintAllowed;
+    hintBtn.textContent = isHintAllowed ? 'Get a Hint' : 'Hide';
+    hintToggle.textContent = isHintAllowed ? '⊘' : '✔';
+  });
+
   let isHint = false;
   hintBtn.addEventListener('click', function() {
-    hintText.classList.toggle('game__hint-text_visible');
-    hintBtn.textContent = isHint ? 'Get a Hint' : 'Hide';
-    isHint = !isHint;
+    if (isHintAllowed) {
+      hintText.classList.toggle('game__hint-text_visible');
+      hintBtn.textContent = isHint ? 'Get a Hint' : 'Hide';
+      isHint = !isHint;
+    }
   });
 
   const correctSentence = currentData.textExample;
@@ -127,7 +141,6 @@ export async function renderGame() {
     if (target.classList.contains('sentence__word') && target !== draggedEl) {
       resultBlock.insertBefore(draggedEl, target);
 
-      // snapWord(draggedEl, target);
       // Upodate resultWords order
       resultWords.length = 0;
       Array.from(resultBlock.children).forEach(child => {
@@ -169,6 +182,10 @@ export async function renderGame() {
       isGuess = true;
       resultWords.length = 0;
 
+      isHintAllowed = true;
+      isHint = true;
+      hintText.classList.add('game__hint-text_visible');
+
       resultElementsArr.forEach(el => {
         el.removeEventListener('dragstart', onDragStart);
         el.removeEventListener('dragend', onDragEnd);
@@ -182,6 +199,10 @@ export async function renderGame() {
     resultBlock.innerHTML = '';
     sourceBlock.innerHTML = '';
     resultWords.length = 0;
+
+    isHintAllowed = true;
+    isHint = true;
+    hintText.classList.add('game__hint-text_visible');
 
     const autocompletedSentence = renderSentence(correctSentence.split(' '));
     resultBlock.append(autocompletedSentence);
