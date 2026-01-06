@@ -33,21 +33,33 @@ export async function renderGame() {
   const hintText = createElement({tag: 'p', className: 'game__hint-text', text: currentData.textExampleTranslate});
   hintsBlock.append(hintText, hintBtn, hintToggle);
 
-  const audioBlock = createElement({tag: 'div', className: 'game__audio-block'});
-  const audioBtn = createButtonElement({className: 'game__audio-btn', id: 'audio-btn', type: 'button', text: '🔈'});
-  audioBlock.append(audioBtn);
-
-  const gameContent = document.getElementById('game-content') as HTMLElement | null;
-  if (gameContent) {
-    gameContent.append(audioBlock, hintsBlock, sourceBlock, resultBlock, buttonsBlock);
-  }
-// 🔈
-// 🔇
   // audio
   const audio = new Audio(`assets/${currentData.audioExample}`);
   audio.preload = 'auto';
 
+  let isAudioAllowed = false;
+  const audioBlock = createElement({tag: 'div', className: 'game__audio-block'});
+  const audioToggle = createButtonElement({className: 'game__audio-toggle', id: 'audio-toggle', type: 'button', text: '♪'});
+  audioToggle.title = 'Toggle Audio';
+  const audioBtn = createButtonElement({className: 'game__audio-btn', id: 'audio-btn', type: 'button', text: '🔈'});
+  const audioBtnClass = isAudioAllowed ? '' : 'game__audio-btn_hidden';
+  audioBtn.classList.add(audioBtnClass);
+  audioBlock.append(audioToggle, audioBtn);
+
+  audioToggle.addEventListener('click', function() {
+    if (isAudioAllowed) {
+      audioBtn.classList.remove('game__audio-btn_hidden');
+      audioToggle.textContent = '⊘';
+    } else {
+      audioBtn.classList.add('game__audio-btn_hidden');
+      audioToggle.textContent = '♪';
+    }
+    isAudioAllowed = !isAudioAllowed;
+  });
+
   audioBtn.addEventListener('click', function() {
+    if (!isAudioAllowed) return;
+
     if (audio.paused) {
       audio.currentTime = 0;
       audio.play();
@@ -64,6 +76,13 @@ export async function renderGame() {
     audioBtn.textContent = '🔈';
     audioBtn.classList.remove('game__audio-btn_active');
   });
+
+  const gameContent = document.getElementById('game-content') as HTMLElement | null;
+  if (gameContent) {
+    gameContent.append(audioBlock, hintsBlock, sourceBlock, resultBlock, buttonsBlock);
+  }
+
+  // ♪ / ⊘
 
   let isHintAllowed = false;
   hintToggle.addEventListener('click', function() {
@@ -201,6 +220,7 @@ export async function renderGame() {
       }
     }
 
+    // check if the sentence is correct
     if (resultElementsArr.every((el: HTMLElement) => el.classList.contains('sentence__word_correct'))) {
       isGuess = true;
       setIsGuess(true);
@@ -208,6 +228,10 @@ export async function renderGame() {
       checkBtn.classList.add('game__check-btn_guess');
       isGuess = true;
       resultWords.length = 0;
+
+      isAudioAllowed = true;
+      audioBtn.classList.remove('game__audio-btn_hidden');
+      audioToggle.textContent = '⊘';
 
       isHintAllowed = true;
       isHint = true;
@@ -226,6 +250,10 @@ export async function renderGame() {
     resultBlock.innerHTML = '';
     sourceBlock.innerHTML = '';
     resultWords.length = 0;
+
+    isAudioAllowed = true;
+    audioBtn.classList.remove('game__audio-btn_hidden');
+    audioToggle.textContent = '⊘';
 
     isHintAllowed = true;
     isHint = true;
