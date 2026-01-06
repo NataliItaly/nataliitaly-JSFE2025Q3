@@ -280,6 +280,7 @@ main {
   border-radius: 10px;
   background-color: #7fc1ff;
   transition: 0.4s;
+  position: relative;
 }
 
 .game__source.drag-over,

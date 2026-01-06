@@ -13,6 +13,7 @@
     "eslint": "^9.39.2",
     "eslint-config-airbnb-base": "^15.0.0",
     "eslint-plugin-import": "^2.32.0",
+    "gh-pages": "^6.3.0",
     "globals": "^16.5.0",
     "husky": "^8.0.0",
     "jiti": "^2.6.1",
@@ -26,8 +27,15 @@
     "format": "prettier --write .",
     "ci:format": "prettier --check .",
     "lint": "eslint . --ext .ts",
-    "build": "tsc && cpx \"src/components/**/*\" dist/components && cpx \"src/css/**/*\" dist/css && cpx \"src/assets/**/*\" dist/assets"
+    "clean": "rm -rf dist",
+    "build": "tsc && cpx \"src/components/**/*\" dist/components && cpx \"src/css/**/*\" dist/css && cpx \"src/assets/**/*\" dist/assets",
+    "deploy": "gh-pages -d dist -e rss-puzzle"
   },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rolling-scopes-school/nataliitaly-JSFE2025Q3.git"
+  },
+  "homepage": "https://rolling-scopes-school.github.io/nataliitaly-JSFE2025Q3/rss-puzzle",
   "dependencies": {
     "lodash": "^4.17.21"
   }

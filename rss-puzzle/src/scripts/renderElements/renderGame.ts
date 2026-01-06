@@ -115,7 +115,7 @@ export async function renderGame() {
     if (target.classList.contains('sentence__word') && target !== draggedEl) {
       resultBlock.insertBefore(draggedEl, target);
 
-      snapWord(resultBlock, target)
+      // snapWord(draggedEl, target);
       // Upodate resultWords order
       resultWords.length = 0;
       Array.from(resultBlock.children).forEach(child => {
@@ -192,6 +192,7 @@ export async function renderGame() {
   function updateCheckButton() {
     if (resultWords.length === totalWords) {
       checkBtn.classList.add('game__check-btn_visible');
+      autoCompleteBtn.classList.add('game__autocomplete-btn_hidden');
     } else {
       checkBtn.classList.remove('game__check-btn_visible');
     }
