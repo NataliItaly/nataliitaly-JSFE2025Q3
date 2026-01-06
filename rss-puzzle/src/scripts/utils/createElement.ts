@@ -6,7 +6,7 @@ interface InputGroup {
 }
 
 interface ButtonProps {
-  className: string;
+  className: string  | string[];
   id: string;
   type: 'button' | 'submit' | 'reset';
   text: string;
@@ -59,7 +59,12 @@ export function createButtonElement({className, id, text, type, isDisabled}: But
   button.id = id;
   button.type = type;
   button.textContent = text;
-  button.classList.add(className);
+
+  if (Array.isArray(className)) {
+    button.classList.add(...className);
+  } else {
+    button.classList.add(...className.split(' '));
+  }
 
   if (isDisabled) {
     button.disabled = isDisabled;

@@ -27,7 +27,7 @@ export async function renderGame() {
   buttonsBlock.append(checkBtn, autoCompleteBtn);
 
   const hintsBlock = createElement({tag: 'div', className: 'game__hint'});
-  const hintToggle = createButtonElement({className: 'game__hint-toggle', id: 'hint-toggle', type: 'button', text: '✔'});
+  const hintToggle = createButtonElement({className: 'button_tool game__hint-toggle', id: 'hint-toggle', type: 'button', text: '✔'});
   hintToggle.title = 'Toggle Hint';
   const hintBtn = createButtonElement({className: 'game__hint-btn', id: 'hint-btn', type: 'button', text: 'Get a Hint', isDisabled: true});
   const hintText = createElement({tag: 'p', className: 'game__hint-text', text: currentData.textExampleTranslate});
@@ -39,15 +39,15 @@ export async function renderGame() {
 
   let isAudioAllowed = false;
   const audioBlock = createElement({tag: 'div', className: 'game__audio-block'});
-  const audioToggle = createButtonElement({className: 'game__audio-toggle', id: 'audio-toggle', type: 'button', text: '♪'});
+  const audioToggle = createButtonElement({className: 'button_tool game__audio-toggle', id: 'audio-toggle', type: 'button', text: '♪'});
   audioToggle.title = 'Toggle Audio';
-  const audioBtn = createButtonElement({className: 'game__audio-btn', id: 'audio-btn', type: 'button', text: '🔈'});
+  const audioBtn = createButtonElement({className: 'button_tool game__audio-btn', id: 'audio-btn', type: 'button', text: '🔈'});
   const audioBtnClass = isAudioAllowed ? '' : 'game__audio-btn_hidden';
   audioBtn.classList.add(audioBtnClass);
   audioBlock.append(audioToggle, audioBtn);
 
   audioToggle.addEventListener('click', function() {
-    if (isAudioAllowed) {
+    if (!isAudioAllowed) {
       audioBtn.classList.remove('game__audio-btn_hidden');
       audioToggle.textContent = '⊘';
     } else {
