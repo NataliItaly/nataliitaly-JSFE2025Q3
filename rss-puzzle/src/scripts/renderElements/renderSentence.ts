@@ -21,6 +21,8 @@ export function renderSentence(arr: string[]): HTMLElement {
 
     wordElement.addEventListener('dragend', onDragEnd);
   }
+  const wordElements: HTMLElement[] = Array.from(sentenceElement.querySelectorAll('.sentence__word'));
+  wordElements.forEach((el, i, arr) => el.style.zIndex = String(arr.length - 1 - i));
 
   return sentenceElement;
 }

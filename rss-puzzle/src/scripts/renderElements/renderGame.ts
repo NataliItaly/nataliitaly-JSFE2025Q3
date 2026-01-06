@@ -115,6 +115,7 @@ export async function renderGame() {
     if (target.classList.contains('sentence__word') && target !== draggedEl) {
       resultBlock.insertBefore(draggedEl, target);
 
+      snapWord(resultBlock, target)
       // Upodate resultWords order
       resultWords.length = 0;
       Array.from(resultBlock.children).forEach(child => {
@@ -204,5 +205,12 @@ export async function renderGame() {
     });
   }
 
+  function snapWord(wordEl: HTMLElement, targetEl: HTMLElement) {
+    const targetRect = targetEl.getBoundingClientRect();
+    wordEl.style.position = 'absolute';
+    wordEl.style.left = `${targetRect.left}px`;
+    wordEl.style.top = `${targetRect.top}px`;
+    wordEl.classList.add('snap');
+  }
 }
 

@@ -358,16 +358,53 @@ main {
 .sentence__word {
   min-width: 50px;
   max-width: 280px;
-  padding: 5px 10px;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 5px 30px;
+  margin-right: -7px;
   text-align: center;
   background: #6983f7;
-  border: 2px solid #4361ee;
   border-radius: 5px;
   white-space: nowrap;
-  overflow: hidden;
   text-overflow: ellipsis;
-  cursor: pointer;
+  cursor: grab;
+  user-select: none;
   transition: 0.6s;
+  position: relative;
+}
+
+.sentence__word::before,
+.sentence__word::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: #ffcc80;
+  border-radius: 50%;
+  transition: 0.6s;
+}
+
+.sentence__word::before {
+  width: 30px;
+  height: 30px;
+  left: -10px;
+  background: #4cc9f0;
+  box-shadow: 1px 1px 1px rgba(0, 0, 0, 0.3);
+}
+
+.sentence__word::after {
+  width: 26px;
+  height: 26px;
+  right: -20px;
+  background: #6983f7;
+  border: 1px solid transparent;
+  box-shadow: 1px 1px 1px rgba(0, 0, 0, 0.3);
+}
+
+.sentence__word.snap {
+  transform: translate(0, 0);
 }
 
 .sentence__word:hover {
@@ -375,15 +412,27 @@ main {
   border: 2px solid #5572f5;
 }
 
+.sentence__word:hover::after {
+  background: #7d93f5;
+}
+
 .sentence__word.dragging {
   opacity: 0.5;
   transform: scale(1.05);
+  cursor: grabbing;
 }
 
 .sentence__word_selected {
   background-color: #f2f085;
-  border-color: #f79525;
   color: #f73d25;
+}
+
+.sentence__word_selected::before {
+  background: #7fc1ff;
+}
+
+.sentence__word_selected::after {
+  background: #f2f085;
 }
 
 .sentence__word_correct {
@@ -392,10 +441,25 @@ main {
   color: #025717;
 }
 
+.sentence__word_correct::after {
+  background: #adfd88;
+}
+
+.sentence__word_correct::before {
+  background: #7fc1ff;
+}
+
 .sentence__word_noncorrect {
   background-color: #fa97c5;
-  border-color: #f74896;
   color: #ca005b;
+}
+
+.sentence__word_noncorrect::before {
+  background: #7fc1ff;
+}
+
+.sentence__word_noncorrect::after {
+  background: #fa97c5;
 }
 
 .sentence__word_guess {
@@ -403,6 +467,14 @@ main {
   border-color: #0efa49;
   color: #025717;
   pointer-events: none;
+}
+
+.sentence__word_guess::before {
+  background: #7fc1ff;
+}
+
+.sentence__word_guess::after {
+  background: #adfd88;
 }
 
 .footer {
