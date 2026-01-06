@@ -2,6 +2,7 @@ import { renderSentence } from "./renderSentence.js";
 import { createButtonElement, createElement } from "../utils/createElement.js";
 import { Sentence } from "./renderSentence.js";
 import { shuffleArray } from "../utils/shuffleArray.js";
+import { setIsGuess, onDragStart, onDragEnd } from "../helpers/dragHandlers.js";
 
 export async function renderGame() {
   const response = await fetch('./assets/data/wordCollectionLevel1.json');
@@ -52,7 +53,7 @@ export async function renderGame() {
   resultBlock.addEventListener('click', (event) => {
     const target = event.target as HTMLElement;
 
-    if (!target.classList.contains('sentence__word')) return;
+    if (!target.classList.contains('sentence__word') || isGuess) return;
 
     target.classList.remove('sentence__word_selected', 'sentence__word_correct',
         'sentence__word_noncorrect');
@@ -70,16 +71,66 @@ export async function renderGame() {
     if (sentence) {
       sentence.append(...returnedWords);
     }
-
-
     returnedWords.length = 0;
   });
+
+  [sourceBlock, resultBlock].forEach(block => {
+    block.addEventListener('dragover', (event) => {
+      event.preventDefault(); // to be abble to drop
+      if (isGuess) return;
+      block.classList.add('drag-over');
+    });
+
+    block.addEventListener('dragleave', () => {
+      block.classList.remove('drag-over');
+    });
+
+    block.addEventListener('drop', (event) => {
+      event.preventDefault();
+      block.classList.remove('drag-over');
+
+      const wordText = event.dataTransfer?.getData('text/plain');
+      if (!wordText) return;
+
+      // find element by text
+      const draggedEl = document.querySelector(`.sentence__word.dragging`) as HTMLElement;
+      if (!draggedEl) return;
+
+      block.appendChild(draggedEl);
+
+      // update state
+      syncResultWords();
+      updateCheckButton();
+    });
+  });
+
+  resultBlock.addEventListener('dragover', (event) => event.preventDefault());
+
+  resultBlock.addEventListener('drop', (event) => {
+    event.preventDefault();
+    const draggedEl = document.querySelector('.dragging') as HTMLElement;
+    if (!draggedEl || isGuess) return;
+
+    const target = event.target as HTMLElement;
+    if (target.classList.contains('sentence__word') && target !== draggedEl) {
+      resultBlock.insertBefore(draggedEl, target);
+
+      // Upodate resultWords order
+      resultWords.length = 0;
+      Array.from(resultBlock.children).forEach(child => {
+        resultWords.push((child as HTMLElement).textContent || '');
+      });
+
+      updateCheckButton();
+    }
+  });
+
 
   checkBtn.addEventListener('click', function() {
     if (isGuess) {
       console.log('Go to next round');
-        return;
-      }
+      return;
+    }
     const correctedArr: string[] = correctSentence.split(' ');
     const resultElementsArr: HTMLElement[] = Array.from(resultBlock.querySelectorAll('.sentence__word_selected'));
     resultElementsArr.forEach(el => {
@@ -98,12 +149,20 @@ export async function renderGame() {
     }
 
     if (resultElementsArr.every((el: HTMLElement) => el.classList.contains('sentence__word_correct'))) {
+      isGuess = true;
+      setIsGuess(true);
       checkBtn.textContent = 'Continue';
       checkBtn.classList.add('game__check-btn_guess');
       isGuess = true;
       resultWords.length = 0;
-    }
 
+      resultElementsArr.forEach(el => {
+        el.removeEventListener('dragstart', onDragStart);
+        el.removeEventListener('dragend', onDragEnd);
+        el.draggable = false;
+        el.classList.add('sentence__word_guess');
+      });
+    }
   });
 
   autoCompleteBtn.addEventListener('click', function() {
@@ -113,14 +172,20 @@ export async function renderGame() {
 
     const autocompletedSentence = renderSentence(correctSentence.split(' '));
     resultBlock.append(autocompletedSentence);
-    const autocompletedWords = autocompletedSentence.querySelectorAll('.sentence__word');
-    autocompletedWords.forEach(word => word.classList.add('sentence__word_correct'));
+
+    const autocompletedWords: HTMLElement[] = Array.from(autocompletedSentence.querySelectorAll('.sentence__word'));
+    autocompletedWords.forEach((word: HTMLElement) => {
+      word.removeEventListener('dragstart', onDragStart);
+      word.removeEventListener('dragend', onDragEnd);
+      word.draggable = false;
+      word.classList.add('sentence__word_guess')
+    });
 
     isGuess = true;
+    setIsGuess(true);
     checkBtn.textContent = 'Continue';
-    checkBtn.classList.add('game__check-btn_guess');
-    autoCompleteBtn.classList.add('game__autocomplete-btn_hidden');
     checkBtn.classList.add('game__check-btn_visible', 'game__check-btn_guess')
+    autoCompleteBtn.classList.add('game__autocomplete-btn_hidden');
   });
 
   function updateCheckButton() {
@@ -129,6 +194,14 @@ export async function renderGame() {
     } else {
       checkBtn.classList.remove('game__check-btn_visible');
     }
+  }
+
+  function syncResultWords() {
+    resultWords.length = 0;
+    Array.from(resultBlock.querySelectorAll('.sentence__word'))
+      .forEach(word => {
+        resultWords.push(word.textContent || '');
+    });
   }
 
 }

@@ -19,6 +19,7 @@ body {
 h1 {
   font-family: "Racing Sans One", sans-serif;
   font-size: 36px;
+  word-spacing: 10px;
   color: #fff;
   text-align: center;
   text-transform: uppercase;
@@ -64,6 +65,7 @@ button:hover {
 .header__nav {
   display: flex;
   flex-direction: row-reverse;
+  justify-content: space-between;
   align-items: center;
   gap: 20px;
   padding: 10px 20px;
@@ -71,9 +73,8 @@ button:hover {
 }
 
 .header__greeting {
-  color: #fff;
+  color: #000;
   font-size: 20px;
-  margin: 0 auto;
 }
 
 .header__menu {
@@ -256,20 +257,34 @@ main {
   left: 0;
 }
 
+.game__content {
+  padding: 40px;
+}
+
 .game__source {
-  min-height: 60px;
+  min-height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   padding: 10px;
+  transition: 0.4s;
 }
 
 .game__result {
-  min-height: 60px;
+  min-height: 100px;
   display: flex;
   justify-content: center;
-  align-items: start;
+  align-items: center;
   gap: 10px;
   padding: 10px;
   border-radius: 10px;
   background-color: #7fc1ff;
+  transition: 0.4s;
+}
+
+.game__source.drag-over,
+.game__result.drag-over {
+  background-color: #63d5f8;
 }
 
 .game__buttons {
@@ -319,7 +334,8 @@ main {
 }
 
 .game__check-btn:hover {
-  background-color: #9824e6;
+  background-color: #28f82f;
+  border-color: #0ca311;
   color: #edf8fc;
 }
 
@@ -359,6 +375,11 @@ main {
   border: 2px solid #5572f5;
 }
 
+.sentence__word.dragging {
+  opacity: 0.5;
+  transform: scale(1.05);
+}
+
 .sentence__word_selected {
   background-color: #f2f085;
   border-color: #f79525;
@@ -372,9 +393,16 @@ main {
 }
 
 .sentence__word_noncorrect {
-  background-color: #f285b7;
+  background-color: #fa97c5;
   border-color: #f74896;
-  color: #dd0164;
+  color: #ca005b;
+}
+
+.sentence__word_guess {
+  background-color: #adfd88;
+  border-color: #0efa49;
+  color: #025717;
+  pointer-events: none;
 }
 
 .footer {
