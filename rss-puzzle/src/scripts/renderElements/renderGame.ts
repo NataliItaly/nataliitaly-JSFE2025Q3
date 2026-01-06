@@ -48,8 +48,21 @@ export async function renderGame() {
   audio.preload = 'auto';
 
   audioBtn.addEventListener('click', function() {
-    audio.currentTime = 0;
-    audio.play();
+    if (audio.paused) {
+      audio.currentTime = 0;
+      audio.play();
+      audioBtn.textContent = '🔇';
+      audioBtn.classList.add('game__audio-btn_active')
+    } else {
+      audio.pause();
+      audioBtn.textContent = '🔈';
+      audioBtn.classList.remove('game__audio-btn_active')
+    }
+  });
+
+  audio.addEventListener('ended', () => {
+    audioBtn.textContent = '🔈';
+    audioBtn.classList.remove('game__audio-btn_active');
   });
 
   let isHintAllowed = false;

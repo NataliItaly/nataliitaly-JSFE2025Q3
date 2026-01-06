@@ -385,6 +385,20 @@ main {
   transform: scale(1.05);
 }
 
+.game__audio-btn {
+  min-width: 50px;
+  max-width: 50px;
+  height: 50px;
+  font-size: 23px;
+  padding-bottom: 12px;
+}
+
+.game__audio-btn_active {
+  background-color: #f85a45;
+  color: #f73d25;
+  border-color: #f2f085;
+}
+
 .sentence {
   display: flex;
   gap: 10px;
