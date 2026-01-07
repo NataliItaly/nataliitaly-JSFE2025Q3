@@ -10,10 +10,11 @@ import { renderGameScreen } from "./renderElements/renderGameScreen.js";
 document.addEventListener("DOMContentLoaded", () => {
   const header = renderHeader();
   const main = renderMainElement();
+  const loginForm = renderLoginForm();
   const initScreen = renderInitScreen();
   const startScreen = renderStartScreen();
   const gameScreen = renderGameScreen();
-  main.append(initScreen, startScreen, gameScreen);
+  main.append(loginForm, initScreen, startScreen, gameScreen);
   document.body.append(header, main);
 
   if (isLoggedIn()) {
