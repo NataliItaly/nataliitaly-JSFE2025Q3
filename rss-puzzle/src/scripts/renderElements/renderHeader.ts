@@ -1,7 +1,5 @@
 import { createElement, createButtonElement } from "../utils/createElement.js";
-import { isLoggedIn, renderUserGreeting, greetingMessage } from "../helpers/storage.js";
-import {renderLoginForm} from "./renderLoginForm.js";
-import { renderStartScreen } from "./renderStartScreen.js";
+import { isLoggedIn, greetingMessage } from "../helpers/storage.js";
 
 export function renderHeader() {
   const header = createElement({tag: 'header', className: 'header', id: 'header', text: ''});
@@ -16,7 +14,7 @@ export function renderHeader() {
   accessButton.addEventListener("click", () => {
     const loggedIn = isLoggedIn();
 
-    if (loggedIn) {
+    if (loggedIn) { // exit
       accessButton.textContent = 'Log In';
 
       const startScreen = document.getElementById('start-screen') as HTMLElement | null;
@@ -29,6 +27,11 @@ export function renderHeader() {
         gameScreen.classList.remove('game_active');
       }
 
+      const initScreen = document.getElementById('init-screen') as HTMLElement | null;
+      if (initScreen) {
+        initScreen.classList.add('init_active');
+      }
+
       localStorage.removeItem('formData');
 
       const headerMessage = document.querySelector('#header-greeting') as HTMLElement | null;
@@ -38,7 +41,11 @@ export function renderHeader() {
 
       return;
     }
-    console.log('not')
+
+    const initScreen = document.getElementById('init-screen') as HTMLElement | null;
+      if (initScreen) {
+      initScreen.classList.add('init_active');
+    }
     const loginContainer = document.querySelector('#login-container') as HTMLElement | null;
     if (loginContainer) {
       loginContainer.classList.add('login_active');

@@ -1,8 +1,8 @@
-import { createInputGroup, createButtonElement, createElement } from "./utils/createElement.js";
-import { StorageData, isLoggedIn, getUserData, renderUserGreeting, greetingMessage } from "./helpers/storage.js";
+import { isLoggedIn, greetingMessage } from "./helpers/storage.js";
 import { renderHeader } from "./renderElements/renderHeader.js";
 import { renderStartScreen } from "./renderElements/renderStartScreen.js";
 import { renderMainElement } from "./renderElements/renderMainElement.js";
+import { renderInitScreen } from "./renderElements/renderInitScreen.js";
 import { renderLoginForm } from "./renderElements/renderLoginForm.js";
 import { renderGameScreen } from "./renderElements/renderGameScreen.js";
 
@@ -10,10 +10,11 @@ import { renderGameScreen } from "./renderElements/renderGameScreen.js";
 document.addEventListener("DOMContentLoaded", () => {
   const header = renderHeader();
   const main = renderMainElement();
-  const loginForm = renderLoginForm();
+  const initScreen = renderInitScreen();
   const startScreen = renderStartScreen();
   const gameScreen = renderGameScreen();
-  document.body.append(header, main, loginForm, startScreen, gameScreen);
+  main.append(initScreen, startScreen, gameScreen);
+  document.body.append(header, main);
 
   if (isLoggedIn()) {
     startScreen.classList.add('start_active');
@@ -22,5 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (headerMessage) {
       headerMessage.textContent = greetingMessage();
     }
+  } else {
+    initScreen.classList.add('init_active');
   }
 });

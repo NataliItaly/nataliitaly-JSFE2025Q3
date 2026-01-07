@@ -99,7 +99,8 @@ button:hover {
 }
 
 .header__access:hover {
-  border-color: #f72585;
+  color: #f6fb94;
+  border-color: #f6fb94;
 }
 
 .login {
@@ -208,24 +209,29 @@ button:hover {
 main {
   width: 100%;
   min-height: 100vh;
+}
+
+.init {
+  display: none;
+  min-height: 100vh;
   background: url(../assets/images/init-bg.jpg) center / cover no-repeat, #2596be;
+  position: relative;
+}
+
+.init_active {
+  display: block;
 }
 
 .start {
   display: none;
   width: 100%;
   min-height: 100vh;
-  height: fit-content;
-  overflow: scroll;
   padding: 110px 0;
   background: url(../assets/images/start-bg.jpg) center / cover no-repeat, #be73a7;
 }
 
 .start_active {
   display: block;
-  position: fixed;
-  top: 0;
-  left: 0;
 }
 
 .start__btn {
@@ -236,7 +242,7 @@ main {
 }
 
 .start__btn:hover {
-  color: #3a0ca3;
+  color: #f6fb94;
   border-color: #f285b7;
 }
 
@@ -260,9 +266,6 @@ main {
 
 .game_active {
   display: block;
-  position: fixed;
-  top: 0;
-  left: 0;
 }
 
 .game__content {
@@ -374,6 +377,8 @@ main {
 }
 
 .game__hint-btn {
+  border-color: #fff;
+  color: #fff;
   margin-left: auto;
 }
 
@@ -445,9 +450,9 @@ main {
 }
 
 .button_tool:hover {
-  color: #f5f383;
-  border-color: #f5f383;
-  background: #bd04ad;
+  color: #e4e9e7;
+  border-color: #e4e9e7;
+  background: #fd489b;
 }
 
 .sentence {
