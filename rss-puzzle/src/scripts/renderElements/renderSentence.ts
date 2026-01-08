@@ -1,5 +1,5 @@
 import { createElement } from "../utils/createElement.js";
-import { onDragStart, onDragEnd } from "../helpers/dragHandlers.js";
+import { renderWordElement } from "./renderWordElement.js";
 
 export interface Sentence {
   audioExample: string;
@@ -10,19 +10,16 @@ export interface Sentence {
   wordTranslate: string;
 };
 
-export function renderSentence(arr: string[]): HTMLElement {
+export function renderSentence(arr: (string | Node)[]): HTMLElement {
   const sentenceElement = createElement({tag: 'div', className: 'sentence'});
   for (const word of arr) {
-    const wordElement = createElement({tag: 'span', className: 'sentence__word', text: word});
-    wordElement.draggable = true;
-    sentenceElement.append(wordElement);
+    if (typeof word === 'string') {
+      const wordElement = renderWordElement(word);
+      sentenceElement.append(wordElement);
+    }
+    sentenceElement.append(word);
 
-    wordElement.addEventListener('dragstart', onDragStart);
-
-    wordElement.addEventListener('dragend', onDragEnd);
   }
-  const wordElements: HTMLElement[] = Array.from(sentenceElement.querySelectorAll('.sentence__word'));
-  wordElements.forEach((el, i, arr) => el.style.zIndex = String(arr.length - 1 - i));
 
   return sentenceElement;
 }
