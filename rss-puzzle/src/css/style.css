@@ -610,7 +610,7 @@ main {
 .sentence__word_guess {
   background-color: #adfd88;
   border-color: #0efa49;
-  color: #025717;
+  color: #000;
   pointer-events: none;
 }
 

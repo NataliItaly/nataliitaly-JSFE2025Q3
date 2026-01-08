@@ -10,15 +10,10 @@ export interface Sentence {
   wordTranslate: string;
 };
 
-export function renderSentence(arr: (string | Node)[]): HTMLElement {
+export function renderSentence(arr: HTMLElement[]): HTMLElement {
   const sentenceElement = createElement({tag: 'div', className: 'sentence'});
   for (const word of arr) {
-    if (typeof word === 'string') {
-      const wordElement = renderWordElement(word);
-      sentenceElement.append(wordElement);
-    }
     sentenceElement.append(word);
-
   }
 
   return sentenceElement;

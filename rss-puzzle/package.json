@@ -25,7 +25,6 @@
   },
   "scripts": {
     "dev": "tsc --watch",
-    "prepare": "husky install ../.husky",
     "format": "prettier --write .",
     "ci:format": "prettier --check .",
     "lint": "eslint . --ext .ts",

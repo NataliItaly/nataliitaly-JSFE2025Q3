@@ -8,6 +8,7 @@ import { renderAudioBlock } from "./renderAudioBlock.js";
 import { setAudioAllowed } from "../helpers/audioState.js";
 import { renderHintsBlock } from "./renderHintsBlock.js";
 import { setHint, setHintAllowed } from "../helpers/hintsState.js";
+import { renderWordElement } from "./renderWordElement.js";
 
 export async function renderGame() {
   const response = await fetch('./assets/data/wordCollectionLevel1.json');
@@ -20,27 +21,20 @@ export async function renderGame() {
   const currentData: Sentence = round.words[0];
   if (!currentData) return;
 
-  const randomWordsArr = shuffleArray(currentData.textExample.split(' '));
-
-
   let img = 'hint-bg.jpg';
   let bg = `./assets/images/puzzle-images/${img}`;
 
-  // correct words array with puzzle bg
   const orderedArr = currentData.textExample.split(' ');
-  const orderedWordsSentence = renderSentence(orderedArr);
+  // correct words array with puzzle bg, conserve and not put in DOM
+  const originalWordElements: HTMLElement[] = orderedArr.map(word => renderWordElement(word));
 
-  const orderedElements = Array.from(orderedWordsSentence.querySelectorAll('.sentence__word'));
-  const randomWordsElements = shuffleArray(orderedElements);
-  const randomWordsSentence = renderSentence(randomWordsElements);
+  // shuffled sentence for show to user
+  const shuffledWordElements = shuffleArray(originalWordElements.map(el => el.cloneNode(true) as HTMLElement));
+  const randomWordsSentence = renderSentence(shuffledWordElements);
+  console.log('randomWordsSentence', randomWordsSentence)
 
   const sourceBlock = createElement({tag: 'div', className: 'game__source'});
   sourceBlock.append(randomWordsSentence);
-
-
-
-
-  //sourceBlock.append(renderSentence(randomWordsArr, bg));
 
   const resultBlock = createElement({tag: 'div', className: 'game__result'});
   const buttonsBlock = createElement({tag: 'div', className: 'game__buttons'});
@@ -55,7 +49,7 @@ export async function renderGame() {
   if (gameContent) {
     gameContent.append(audioBlock, hintsBlock, sourceBlock, resultBlock, buttonsBlock);
   }
-console.log(document.getElementById('sentence'));
+
   // apply background for word elements after they appeared in DOM
   applyWordsBackground(randomWordsSentence, bg);
 
@@ -246,16 +240,18 @@ console.log(document.getElementById('sentence'));
       hintBtn.disabled = false;
     }
 
-    const autocompletedSentence = orderedWordsSentence; //renderSentence(correctSentence.split(' '));
-    resultBlock.append(autocompletedSentence);
+    const autocompleteWordElements = originalWordElements.map(el => el.cloneNode(true) as HTMLElement);
+    const autocompleteSentence = renderSentence(autocompleteWordElements);
+    resultBlock.append(autocompleteSentence);
 
-    const autocompletedWords: HTMLElement[] = Array.from(autocompletedSentence.querySelectorAll('.sentence__word'));
-    autocompletedWords.forEach((word: HTMLElement) => {
+    autocompleteWordElements.forEach((word: HTMLElement) => {
       word.removeEventListener('dragstart', onDragStart);
       word.removeEventListener('dragend', onDragEnd);
       word.draggable = false;
       word.classList.add('sentence__word_guess')
     });
+    applyWordsBackground(autocompleteSentence, bg);
+
 
     isGuess = true;
     setIsGuess(true);
