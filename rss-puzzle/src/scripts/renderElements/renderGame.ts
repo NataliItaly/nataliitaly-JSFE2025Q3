@@ -74,8 +74,7 @@ console.log(document.getElementById('sentence'));
     resultBlock.append(wordElement);
     wordElement.classList.add('sentence__word_selected');
 
-    const length = wordElement.textContent.length / 2;
-    resultWords.push(wordElement.textContent.slice(0, length));
+    resultWords.push(wordElement.textContent);
 
     updateCheckButton();
   });
