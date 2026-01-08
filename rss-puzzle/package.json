@@ -30,7 +30,7 @@
     "lint": "eslint . --ext .ts",
     "clean": "rimraf dist",
     "build": "tsc && cpx \"src/index.html\" dist && cpx \"src/components/**/*\" dist/components && cpx \"src/css/**/*\" dist/css && cpx \"src/assets/**/*\" dist/assets",
-    "deploy": "gh-pages -d dist -e rss-puzzle"
+    "deploy": "gh-pages -d dist -e rss-puzzle --no-history"
 
   },
   "repository": {
