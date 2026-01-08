@@ -22,3 +22,9 @@ export function onDragEnd(event: DragEvent) {
   target.classList.remove('dragging');
   target.classList.add('sentence__word_selected');
 }
+
+export function enableDrag(word: HTMLElement) {
+  word.draggable = true;
+  word.addEventListener('dragstart', onDragStart);
+  word.addEventListener('dragend', onDragEnd);
+}

@@ -3,7 +3,7 @@ import { createButtonElement, createElement } from "../utils/createElement.js";
 import { Sentence } from "./renderSentence.js";
 import { applyWordsBackground } from "../utils/applyWordsBackground.js";
 import { shuffleArray } from "../utils/shuffleArray.js";
-import { setIsGuess, onDragStart, onDragEnd } from "../helpers/dragHandlers.js";
+import { setIsGuess, onDragStart, onDragEnd, enableDrag } from "../helpers/dragHandlers.js";
 import { renderAudioBlock } from "./renderAudioBlock.js";
 import { setAudioAllowed } from "../helpers/audioState.js";
 import { renderHintsBlock } from "./renderHintsBlock.js";
@@ -30,6 +30,7 @@ export async function renderGame() {
 
   // shuffled sentence for show to user
   const shuffledWordElements = shuffleArray(originalWordElements.map(el => el.cloneNode(true) as HTMLElement));
+  shuffledWordElements.forEach(enableDrag);
   const randomWordsSentence = renderSentence(shuffledWordElements);
   console.log('randomWordsSentence', randomWordsSentence)
 
