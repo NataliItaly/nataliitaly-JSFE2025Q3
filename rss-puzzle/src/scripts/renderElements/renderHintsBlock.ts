@@ -15,7 +15,9 @@ export function renderHintsBlock(text: string): HTMLElement {
     setHint(false);
     hintText.classList.remove('game__hint-text_visible');
     hintBtn.disabled = !isHintAllowed();
-    hintBtn.textContent = isHintAllowed() ? 'Hide a Hint' : 'Get a Hint';
+    if (!isHintAllowed()) {
+      hintBtn.textContent = 'Get a Hint';
+    }
     hintToggle.textContent = isHintAllowed() ? '⊘' : '✔';
   });
 
