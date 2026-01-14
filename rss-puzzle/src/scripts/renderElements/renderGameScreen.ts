@@ -1,4 +1,4 @@
-import { createElement } from "../utils/createElement.js";
+import { createElement } from "../utils/createElement";
 
 export function renderGameScreen() {
   const gameScreen = createElement({tag: 'section', className: 'game', id: 'game-screen'});

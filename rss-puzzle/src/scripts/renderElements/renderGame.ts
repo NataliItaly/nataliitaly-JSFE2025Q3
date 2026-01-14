@@ -1,14 +1,14 @@
-import { renderSentence } from "./renderSentence.js";
-import { createButtonElement, createElement } from "../utils/createElement.js";
-import { Sentence } from "./renderSentence.js";
-import { applyWordsBackground } from "../utils/applyWordsBackground.js";
-import { shuffleArray } from "../utils/shuffleArray.js";
-import { setIsGuess, onDragStart, onDragEnd, enableDrag } from "../helpers/dragHandlers.js";
-import { renderAudioBlock } from "./renderAudioBlock.js";
-import { setAudioAllowed } from "../helpers/audioState.js";
-import { renderHintsBlock } from "./renderHintsBlock.js";
-import { setHint, setHintAllowed } from "../helpers/hintsState.js";
-import { renderWordElement } from "./renderWordElement.js";
+import { renderSentence } from "./renderSentence";
+import { createButtonElement, createElement } from "../utils/createElement";
+import { Sentence } from "./renderSentence";
+import { applyWordsBackground } from "../utils/applyWordsBackground";
+import { shuffleArray } from "../utils/shuffleArray";
+import { setIsGuess, onDragStart, onDragEnd, enableDrag } from "../helpers/dragHandlers";
+import { renderAudioBlock } from "./renderAudioBlock";
+import { setAudioAllowed } from "../helpers/audioState";
+import { renderHintsBlock } from "./renderHintsBlock";
+import { setHint, setHintAllowed } from "../helpers/hintsState";
+import { renderWordElement } from "./renderWordElement";
 
 export async function renderGame() {
   const response = await fetch('./assets/data/wordCollectionLevel1.json');

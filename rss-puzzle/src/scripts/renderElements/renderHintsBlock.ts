@@ -1,5 +1,5 @@
-import { createElement, createButtonElement } from "../utils/createElement.js";
-import { isHintAllowed, toggleHintAllowed, isHint, setHint, toggleHint } from "../helpers/hintsState.js";
+import { createElement, createButtonElement } from "../utils/createElement";
+import { isHintAllowed, toggleHintAllowed, isHint, setHint, toggleHint } from "../helpers/hintsState";
 
 export function renderHintsBlock(text: string): HTMLElement {
   const hintsBlock = createElement({tag: 'div', className: 'game__hint'});

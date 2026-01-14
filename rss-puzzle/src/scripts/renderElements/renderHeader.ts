@@ -1,5 +1,5 @@
-import { createElement, createButtonElement } from "../utils/createElement.js";
-import { isLoggedIn, greetingMessage } from "../helpers/storage.js";
+import { createElement, createButtonElement } from "../utils/createElement";
+import { isLoggedIn, greetingMessage } from "../helpers/storage";
 
 export function renderHeader() {
   const header = createElement({tag: 'header', className: 'header', id: 'header', text: ''});

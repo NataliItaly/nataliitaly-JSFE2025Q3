@@ -1,10 +1,10 @@
-import { isLoggedIn, greetingMessage } from "./helpers/storage.js";
-import { renderHeader } from "./renderElements/renderHeader.js";
-import { renderStartScreen } from "./renderElements/renderStartScreen.js";
-import { renderMainElement } from "./renderElements/renderMainElement.js";
-import { renderInitScreen } from "./renderElements/renderInitScreen.js";
-import { renderLoginForm } from "./renderElements/renderLoginForm.js";
-import { renderGameScreen } from "./renderElements/renderGameScreen.js";
+import { isLoggedIn, greetingMessage } from "./helpers/storage";
+import { renderHeader } from "./renderElements/renderHeader";
+import { renderStartScreen } from "./renderElements/renderStartScreen";
+import { renderMainElement } from "./renderElements/renderMainElement";
+import { renderInitScreen } from "./renderElements/renderInitScreen";
+import { renderLoginForm } from "./renderElements/renderLoginForm";
+import { renderGameScreen } from "./renderElements/renderGameScreen";
 
 
 document.addEventListener("DOMContentLoaded", () => {

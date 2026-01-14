@@ -1,5 +1,5 @@
-import { createElement, createButtonElement } from "../utils/createElement.js";
-import { renderGame } from "./renderGame.js";
+import { createElement, createButtonElement } from "../utils/createElement";
+import { renderGame } from "./renderGame";
 
 export function renderStartScreen() {
   const startScreen = createElement({tag: 'section', className: 'start', id: 'start-screen'});

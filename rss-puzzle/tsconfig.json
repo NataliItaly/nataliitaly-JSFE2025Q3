@@ -1,16 +1,13 @@
 {
   "compilerOptions": {
-     /* Paths */
-    "rootDir": "./src",
-    "outDir": "./dist",
-
     /* Language & Environment */
     "target": "es2020",
     "module": "esnext",
     "lib": ["DOM", "es2020"],
 
      /* Module resolution */
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
+    "isolatedModules": true,
 
     /* Output */
     "sourceMap": true,

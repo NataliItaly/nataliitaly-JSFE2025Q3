@@ -1,4 +1,4 @@
-import { createElement } from "../utils/createElement.js";
+import { createElement } from "../utils/createElement";
 
 export function renderMainElement() {
   const main = createElement({tag: 'main', className: 'main', id: 'main'});

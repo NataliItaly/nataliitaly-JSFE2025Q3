@@ -1,4 +1,4 @@
-import { createElement } from "../utils/createElement.js";
+import { createElement } from "../utils/createElement";
 
 export interface StorageData {
   firstName: string;

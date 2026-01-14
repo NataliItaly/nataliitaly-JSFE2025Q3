@@ -1,5 +1,5 @@
-import { createElement } from "../utils/createElement.js";
-import { renderWordElement } from "./renderWordElement.js";
+import { createElement } from "../utils/createElement";
+import { renderWordElement } from "./renderWordElement";
 
 export interface Sentence {
   audioExample: string;

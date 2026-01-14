@@ -1,6 +1,6 @@
-import { StorageData, isLoggedIn, greetingMessage} from "../helpers/storage.js";
-import { createInputGroup, createButtonElement, createElement } from "../utils/createElement.js";
-import { renderStartScreen } from "./renderStartScreen.js";
+import { StorageData, isLoggedIn, greetingMessage} from "../helpers/storage";
+import { createInputGroup, createButtonElement, createElement } from "../utils/createElement";
+import { renderStartScreen } from "./renderStartScreen";
 
 export function renderLoginForm () {
   const loggedIn = isLoggedIn();

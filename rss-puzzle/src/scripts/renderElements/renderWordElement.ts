@@ -1,5 +1,5 @@
-import { createElement } from "../utils/createElement.js";
-import { onDragStart, onDragEnd } from "../helpers/dragHandlers.js";
+import { createElement } from "../utils/createElement";
+import { onDragStart, onDragEnd } from "../helpers/dragHandlers";
 
 export function renderWordElement(word: string): HTMLElement {
   const wordElement = createElement({tag: 'div', className: 'sentence__word', text: word});

@@ -1,5 +1,5 @@
-import { createElement, createButtonElement } from "../utils/createElement.js";
-import { isAudioAllowed, setAudioAllowed, toggleAudioAllowed } from "../helpers/audioState.js";
+import { createElement, createButtonElement } from "../utils/createElement";
+import { isAudioAllowed, setAudioAllowed, toggleAudioAllowed } from "../helpers/audioState";
 
 export function renderAudioBlock(path: string): HTMLElement {
   const audio = new Audio(`assets/${path}`);
