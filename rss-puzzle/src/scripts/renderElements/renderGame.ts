@@ -9,13 +9,22 @@ import { setAudioAllowed } from "../helpers/audioState";
 import { renderHintsBlock } from "./renderHintsBlock";
 import { setHint, setHintAllowed } from "../helpers/hintsState";
 import { renderWordElement } from "./renderWordElement";
+import { renderResultBlock } from "./renderResultBlock";
+import { words } from "lodash";
+
+interface RoundResultWords {
+  round: number;
+  words: string[];
+}
 
 export async function renderGame() {
   const response = await fetch('./assets/data/wordCollectionLevel1.json');
   const data = await response.json();
 
   let isGuess = false;
-  const round = data.rounds[0];
+  const game = data.rounds;
+  let currentRound = 0;
+  const round = game[currentRound];
   if (!round) return;
 
   const currentData: Sentence = round.words[0];
@@ -46,7 +55,7 @@ export async function renderGame() {
   const sourceBlock = createElement({tag: 'div', className: 'game__source'});
   sourceBlock.append(randomWordsSentence);
 
-  const resultBlock = createElement({tag: 'div', className: 'game__result'});
+  const resultBlock = renderResultBlock();
   const buttonsBlock = createElement({tag: 'div', className: 'game__buttons'});
   const checkBtn = createButtonElement({className: 'game__check-btn', id: 'check-btn', type: 'button', text: 'Check'});
   const autoCompleteBtn = createButtonElement({className: 'game__autocomplete-btn', id: 'autocomplete-btn', type: 'button', text: 'Autocomplete'});
@@ -64,7 +73,7 @@ export async function renderGame() {
   applyWordsBackground(randomWordsSentence);
 
   const correctSentence = currentData.textExample;
-  const resultWords: string[] = [];
+  const resultWords: RoundResultWords[] = [];
   const returnedWords: HTMLElement[] = [];
   const totalWords = currentData.textExample.split(' ').length;
 
@@ -75,10 +84,23 @@ export async function renderGame() {
 
     if (!wordElement) return;
 
-    resultBlock.append(wordElement);
+    const resultRows = document.querySelectorAll('.game__result-row');
+    resultRows.forEach(row => {
+      const element = row as HTMLElement;
+      if (Number(element.id) === currentRound) {
+        element.append(wordElement);
+      }
+    });
+
     wordElement.classList.add('sentence__word_selected');
 
-    resultWords.push(wordElement.textContent);
+    if (resultWords[currentRound]) {
+      resultWords[currentRound].words.push(wordElement.textContent);
+    } else {
+      const current: RoundResultWords = {round: currentRound, words: []}
+      current.words.push(wordElement.textContent);
+      resultWords.push(current);
+    }
 
     updateCheckButton();
   });

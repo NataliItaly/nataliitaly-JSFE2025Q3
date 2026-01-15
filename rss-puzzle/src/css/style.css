@@ -279,17 +279,24 @@ main {
 }
 
 .game__result {
-  min-height: 100px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+  height: 600px;
   padding: 10px;
   border-radius: 10px;
   background-color: #7fc1ff;
   transition: 0.4s;
   position: relative;
+}
+.game__result-row {
+  height: 60px;
+   display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.game__result-row:not(:last-of-type) {
+  border-bottom: 1px solid #b7b7b8;
 }
 
 .game__source.drag-over,
