@@ -4,6 +4,10 @@ export function setIsGuess(value: boolean) {
   isGuess = value;
 }
 
+export function getIsGuess(): boolean {
+  return isGuess;
+}
+
 export function onDragStart(event: DragEvent) {
   if (isGuess) {
     event.preventDefault();

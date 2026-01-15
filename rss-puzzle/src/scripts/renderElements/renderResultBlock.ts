@@ -1,11 +1,50 @@
 import { createElement } from "../utils/createElement";
+import { setIsGuess, getIsGuess } from "../helpers/dragHandlers";
+import { syncResultWords } from "../utils/syncResultWord";
 
 export function renderResultBlock() {
   const resultBlock = createElement({tag: 'div', className: 'game__result'});
   for (let i = 0; i < 10; i++) {
     const resultRow = createElement({tag: 'div', id: String(i), className: 'game__result-row'});
-    //resultRow.dataset.count = String(i + 1);
     resultBlock.append(resultRow)
   }
+
+  resultBlock.addEventListener('dragover', (event) => {
+    const block = event.target as HTMLElement;
+    if (block.classList.contains('game__result-row')) {
+      event.preventDefault(); // to be abble to drop
+      if (getIsGuess()) return;
+        block.classList.add('drag-over');
+    }
+  });
+
+  resultBlock.addEventListener('dragleave', (event) => {
+    const block = event.target as HTMLElement;
+    if (block.classList.contains('game__result-row')) {
+      block.classList.remove('drag-over');
+    }
+  });
+
+  resultBlock.addEventListener('drop', (event) => {
+    const block = event.target as HTMLElement;
+    if (block.classList.contains('game__result-row')) {
+      event.preventDefault();
+      block.classList.remove('drag-over');
+
+      const wordText = event.dataTransfer?.getData('text/plain');
+      if (!wordText) return;
+
+      // find element by text
+      const draggedEl = document.querySelector(`.sentence__word.dragging`) as HTMLElement;
+      if (!draggedEl) return;
+
+      block.appendChild(draggedEl);
+
+      // update state
+      syncResultWords();
+      updateCheckButton();
+    }
+  });
+
   return resultBlock;
 }

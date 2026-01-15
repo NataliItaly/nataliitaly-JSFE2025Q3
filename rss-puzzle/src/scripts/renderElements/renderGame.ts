@@ -10,12 +10,7 @@ import { renderHintsBlock } from "./renderHintsBlock";
 import { setHint, setHintAllowed } from "../helpers/hintsState";
 import { renderWordElement } from "./renderWordElement";
 import { renderResultBlock } from "./renderResultBlock";
-import { words } from "lodash";
-
-interface RoundResultWords {
-  round: number;
-  words: string[];
-}
+import { RoundResultWords, gameResult, setGameRound, getGameRound } from "../helpers/gameResultState";
 
 export async function renderGame() {
   const response = await fetch('./assets/data/wordCollectionLevel1.json');
@@ -129,8 +124,7 @@ export async function renderGame() {
     returnedWords.length = 0;
   });
 
-  [sourceBlock, resultBlock].forEach(block => {
-    block.addEventListener('dragover', (event) => {
+  sourceBlock.addEventListener('dragover', (event) => {
       event.preventDefault(); // to be abble to drop
       if (isGuess) return;
       block.classList.add('drag-over');
@@ -157,7 +151,7 @@ export async function renderGame() {
       syncResultWords();
       updateCheckButton();
     });
-  });
+
 
   resultBlock.addEventListener('dragover', (event) => event.preventDefault());
 
@@ -299,22 +293,9 @@ export async function renderGame() {
     autoCompleteBtn.classList.add('game__autocomplete-btn_hidden');
   });
 
-  function updateCheckButton() {
-    if (resultWords.length === totalWords) {
-      checkBtn.classList.add('game__check-btn_visible');
-      autoCompleteBtn.classList.add('game__autocomplete-btn_hidden');
-    } else {
-      checkBtn.classList.remove('game__check-btn_visible');
-    }
-  }
 
-  function syncResultWords() {
-    resultWords.length = 0;
-    Array.from(resultBlock.querySelectorAll('.sentence__word'))
-      .forEach(word => {
-        resultWords[currentRound]?.words.push(word.textContent || '');
-    });
-  }
+
+
 
   function snapWord(wordEl: HTMLElement, targetEl: HTMLElement) {
     const targetRect = targetEl.getBoundingClientRect();
