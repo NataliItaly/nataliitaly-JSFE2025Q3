@@ -21,12 +21,21 @@ export async function renderGame() {
   const currentData: Sentence = round.words[0];
   if (!currentData) return;
 
-  let img = 'hint-bg.jpg';
-  let bg = `./assets/images/puzzle-images/${img}`;
+  /* let img = 'hint-bg.jpg';
+  let bg = `./assets/images/puzzle-images/${img}`; */
 
   const orderedArr = currentData.textExample.split(' ');
   // correct words array with puzzle bg, conserve and not put in DOM
-  const originalWordElements: HTMLElement[] = orderedArr.map(word => renderWordElement(word));
+  const originalWordElements: HTMLElement[] = orderedArr.map((word, i, arr) => {
+    const wordEl = renderWordElement(word);
+    wordEl.dataset.count = String(i);
+    if (i === arr.length - 1) {
+      wordEl.dataset.position = 'last';
+    }
+    wordEl.style.zIndex = String((arr.length - 1 - Number(wordEl.dataset.count)) * 10);
+    return wordEl;
+  });
+  console.log(originalWordElements);
 
   // shuffled sentence for show to user
   const shuffledWordElements = shuffleArray(originalWordElements.map(el => el.cloneNode(true) as HTMLElement));
@@ -52,7 +61,7 @@ export async function renderGame() {
   }
 
   // apply background for word elements after they appeared in DOM
-  applyWordsBackground(randomWordsSentence, bg);
+  applyWordsBackground(randomWordsSentence);
 
   const correctSentence = currentData.textExample;
   const resultWords: string[] = [];
@@ -251,7 +260,7 @@ export async function renderGame() {
       word.draggable = false;
       word.classList.add('sentence__word_guess')
     });
-    applyWordsBackground(autocompleteSentence, bg);
+    applyWordsBackground(autocompleteSentence);
 
 
     isGuess = true;

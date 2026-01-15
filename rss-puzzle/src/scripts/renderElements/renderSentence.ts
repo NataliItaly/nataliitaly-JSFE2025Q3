@@ -1,5 +1,4 @@
 import { createElement } from "../utils/createElement";
-import { renderWordElement } from "./renderWordElement";
 
 export interface Sentence {
   audioExample: string;
