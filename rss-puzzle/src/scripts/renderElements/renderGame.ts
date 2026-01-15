@@ -115,8 +115,8 @@ export async function renderGame() {
 
     returnedWords.push(target);
 
-    if (resultWords.includes(wordElement.textContent)) {
-      const indexOfTarget = resultWords.indexOf(wordElement.textContent);
+    if (resultWords[currentRound]?.words.includes(wordElement.textContent)) {
+      const indexOfTarget = resultWords[currentRound]?.words.indexOf(wordElement.textContent);
       resultWords.splice(indexOfTarget, 1);
 
       updateCheckButton();
@@ -163,6 +163,7 @@ export async function renderGame() {
 
   resultBlock.addEventListener('drop', (event) => {
     event.preventDefault();
+
     const draggedEl = document.querySelector('.dragging') as HTMLElement;
     if (!draggedEl || isGuess) return;
 
@@ -172,9 +173,15 @@ export async function renderGame() {
 
       // Upodate resultWords order
       resultWords.length = 0;
-      Array.from(resultBlock.children).forEach(child => {
-        resultWords.push((child as HTMLElement).textContent || '');
-      });
+
+      const currentRow = Array.from(resultBlock.children)[currentRound] as HTMLElement;
+      if (resultWords[currentRound]) {
+        Array.from(currentRow.children).forEach(child => {
+          if (resultWords[currentRound]) {
+            resultWords[currentRound].words.push((child as HTMLElement).textContent || '');
+          }
+        });
+      }
 
       updateCheckButton();
     }
@@ -305,7 +312,7 @@ export async function renderGame() {
     resultWords.length = 0;
     Array.from(resultBlock.querySelectorAll('.sentence__word'))
       .forEach(word => {
-        resultWords.push(word.textContent || '');
+        resultWords[currentRound]?.words.push(word.textContent || '');
     });
   }
 
