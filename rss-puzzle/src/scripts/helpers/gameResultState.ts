@@ -5,26 +5,52 @@ export interface RoundResultWords {
 
 export const gameResult: RoundResultWords[] = [];
 
-export function setNewGameRound(round: number): void {
-  const newRound: RoundResultWords = {round: round, words: []};
+// set new round
+export function setNewGameRound(): void {
+  const prevGameRoundCount = getGameRoundCount();
+  const newRoundCount = prevGameRoundCount ? prevGameRoundCount + 1 : 1;
+  const newRound: RoundResultWords = {round: newRoundCount, words: []};
   gameResult.push(newRound);
 }
 
+// get number of current round
 export function getGameRoundCount(): number {
-  const currentRound = gameResult[gameResult.length - 1]?.round;
-  return currentRound || 1;
+  return gameResult.length;
 }
 
+export function getCurrentGameRound(): RoundResultWords {
+  const currentRound = getGameRoundCount();
+  const round = gameResult[currentRound - 1];
+
+  if (!round) {
+    throw new Error('Current round is not initialized');
+  }
+
+  return round;
+}
+
+// add new word to current game
 export function setGameWord(word: string): void {
   const current = getGameRoundCount();
   gameResult[current - 1]?.words.push(word);
 }
 
+// delete word from current round words
+export function deleteGameWord(word: string): void {
+  const current = getGameRoundCount();
+  const wordIndex: number | undefined = gameResult[current - 1]?.words.indexOf(word);
+  if (wordIndex) {
+    gameResult[current - 1]?.words.splice(wordIndex, 1)
+  }
+}
+
+// get all game results
 export function getGameResult(): RoundResultWords[] {
   return gameResult;
 }
 
-export function getCurrentRoundWords() {
+// get words from current game
+export function getCurrentRoundWords(): string[] {
   const currentRound = getGameRoundCount();
-  return getGameResult()[currentRound - 1] ? gameResult[currentRound] : [];
+  return gameResult[currentRound - 1]?.words ?? [];
 }
