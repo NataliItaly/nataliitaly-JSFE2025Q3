@@ -2,11 +2,11 @@ import { createElement } from "../utils/createElement";
 import { setIsGuess, getIsGuess } from "../helpers/dragHandlers";
 //import { syncResultWords } from "../utils/syncResultWord";
 import { updateCheckButton } from "../helpers/updateCheckButton";
-import { setGameWord } from "../helpers/gameResultState";
+import { getCurrentRoundWords, setGameWord } from "../helpers/gameResultState";
 
-export function renderResultBlock(totalWords: number): HTMLElement {
+export function renderResultBlock(correctWords: string[]): HTMLElement {
   const resultBlock = createElement({tag: 'div', className: 'game__result'});
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 2; i++) {
     const resultRow = createElement({tag: 'div', id: String(i), className: 'game__result-row'});
     resultBlock.append(resultRow)
   }
@@ -43,38 +43,13 @@ export function renderResultBlock(totalWords: number): HTMLElement {
       block.appendChild(draggedEl);
       setGameWord(draggedEl.textContent);
 
-      // update state
-      updateCheckButton(totalWords);
+
+      // update buttons state
+      updateCheckButton(correctWords);
     }
   });
 
   resultBlock.addEventListener('dragover', (event) => event.preventDefault());
-
- /*  resultBlock.addEventListener('drop', (event) => {
-    event.preventDefault();
-
-    const draggedEl = document.querySelector('.dragging') as HTMLElement;
-    if (!draggedEl || getIsGuess()) return;
-
-    const target = event.target as HTMLElement;
-    if (target.classList.contains('sentence__word') && target !== draggedEl) {
-      resultBlock.insertBefore(draggedEl, target);
-
-      // Upodate resultWords order
-      resultWords.length = 0;
-
-      const currentRow = Array.from(resultBlock.children)[currentRound] as HTMLElement;
-      if (resultWords[currentRound]) {
-        Array.from(currentRow.children).forEach(child => {
-          if (resultWords[currentRound]) {
-            resultWords[currentRound].words.push((child as HTMLElement).textContent || '');
-          }
-        });
-      }
-
-      updateCheckButton(totalWords);
-    }
-  }); */
 
   return resultBlock;
 }

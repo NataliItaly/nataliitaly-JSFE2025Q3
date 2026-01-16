@@ -51,6 +51,11 @@ export function getGameResult(): RoundResultWords[] {
   return gameResult;
 }
 
+export function getRoundComplete(): boolean {
+  const currentRound = getCurrentGameRound();
+  return currentRound.isComplete;
+}
+
 export function setRoundComplete(): void {
   const currentRound = getCurrentGameRound();
   currentRound.isComplete = true;

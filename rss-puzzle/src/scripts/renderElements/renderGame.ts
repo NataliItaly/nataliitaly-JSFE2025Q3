@@ -13,6 +13,7 @@ import { renderResultBlock } from "./renderResultBlock";
 import { renderButtonsBlock } from "./renderButtonsBlock";
 import { RoundResultWords, getGameRoundCount, setNewGameRound, getCurrentRoundWords, setGameWord, deleteGameWord, setRoundComplete, setRoundWin } from "../helpers/gameResultState";
 import { updateCheckButton } from "../helpers/updateCheckButton";
+import { completeRoundHandler } from "../helpers/completeRoundHandler";
 
 export async function renderGame() {
   const response = await fetch('./assets/data/wordCollectionLevel1.json');
@@ -31,8 +32,6 @@ export async function renderGame() {
   let currentQuestionIndex = 0;
   const currentData: Sentence = currentRound.words[currentQuestionIndex];
   if (!currentData) return;
-
-  const correctSentence = currentData.textExample;
 
   // the words that was moved to resultBlock
   const returnedWords: HTMLElement[] = [];
@@ -53,7 +52,6 @@ export async function renderGame() {
     wordEl.style.zIndex = String((arr.length - 1 - Number(wordEl.dataset.count)) * 10);
     return wordEl;
   });
-  console.log(originalWordElements);
 
   // shuffled sentence for show to user
   const shuffledWordElements = shuffleArray(originalWordElements.map(el => el.cloneNode(true) as HTMLElement));
@@ -61,10 +59,10 @@ export async function renderGame() {
   const randomWordsSentence = renderSentence(shuffledWordElements);
   console.log('randomWordsSentence', randomWordsSentence)
 
-  const sourceBlock = createElement({tag: 'div', className: 'game__source'});
+  const sourceBlock = createElement({tag: 'div', className: 'game__source', id: 'source-block'});
   sourceBlock.append(randomWordsSentence);
 
-  const resultBlock = renderResultBlock(totalWords);
+  const resultBlock = renderResultBlock(correctWords);
   const buttonsBlock = renderButtonsBlock();
   const hintsBlock = renderHintsBlock(currentData.textExampleTranslate);
   const audioBlock = renderAudioBlock(currentData.audioExample);
@@ -94,7 +92,7 @@ export async function renderGame() {
     wordElement.classList.add('sentence__word_selected');
 
     setGameWord(wordElement.textContent);
-    updateCheckButton(totalWords);
+    updateCheckButton(correctWords);
   });
 
   resultBlock.addEventListener('click', (event) => {
@@ -108,7 +106,7 @@ export async function renderGame() {
     returnedWords.push(target);
     deleteGameWord(target.textContent);
 
-    updateCheckButton(totalWords);
+    updateCheckButton(correctWords);
 
     const sentence = sourceBlock.querySelector('.sentence') as HTMLElement | null;
     if (sentence) {
@@ -140,22 +138,20 @@ export async function renderGame() {
 
     sourceBlock.appendChild(draggedEl);
 
-    // update state
-    updateCheckButton(totalWords);
+    // update buttons state
+    updateCheckButton(correctWords);
   });
 
 
   const checkBtn = document.getElementById('check-btn') as HTMLButtonElement |  null;
   if (checkBtn) {
     checkBtn.addEventListener('click', function() {
-      if (isGuess) {
-        console.log('Go to next round');
-        return;
-      }
-
-      const currentResultSentence  = resultBlock.querySelector(`[id="${currentRound}"]`) as HTMLElement | null;
+      const currentRound = getGameRoundCount();
+      const currentResultSentence  = resultBlock.querySelector(`[id="${currentRound - 1}"]`) as HTMLElement | null;
+      console.log(currentResultSentence)
       if (currentResultSentence) {
         const resultElementsArr: HTMLElement[] = Array.from(currentResultSentence.querySelectorAll('.sentence__word_selected'));
+        console.log('resultElementsArr', resultElementsArr)
         resultElementsArr.forEach(el => {
           el.classList.remove(
             'sentence__word_correct',
@@ -174,33 +170,7 @@ export async function renderGame() {
 
         // check if the sentence is correct
         if (resultElementsArr.every((el: HTMLElement) => el.classList.contains('sentence__word_correct'))) {
-          isGuess = true;
-          setIsGuess(true);
-          checkBtn.textContent = 'Continue';
-          checkBtn.classList.add('game__check-btn_guess');
-          isGuess = true;
-
-          setAudioAllowed(true);
-          const audioBtn = document.getElementById('audio-btn') as HTMLButtonElement | null;
-          if (audioBtn) {
-            audioBtn.classList.remove('game__audio-btn_hidden');
-          }
-          const audioToggle = document.getElementById('audio-toggle') as HTMLButtonElement | null;
-          if (audioToggle) {
-            audioToggle.textContent = '⊘';
-          }
-
-          setHintAllowed(true);
-          setHint(true);
-          const hintText = document.getElementById('hint-text') as HTMLButtonElement | null;
-          if (hintText) {
-            hintText.classList.add('game__hint-text_visible');
-          }
-          const hintBtn = document.getElementById('hint-btn') as HTMLButtonElement | null;
-          if (hintBtn) {
-            hintBtn.textContent = 'Hide a Hint';
-            hintBtn.disabled = false;
-          }
+          completeRoundHandler();
 
           resultElementsArr.forEach(el => {
             el.removeEventListener('dragstart', onDragStart);
@@ -218,11 +188,12 @@ export async function renderGame() {
     autoCompleteBtn.addEventListener('click', function() {
       // update current round game state
       correctWords.forEach(word => setGameWord(word));
-      setRoundComplete();
+
       setRoundWin(false);
 
+      completeRoundHandler();
+
       // update UI
-      sourceBlock.innerHTML = '';
       const currentRound: number = getGameRoundCount() - 1;
       const currentResultSentence  = resultBlock.querySelector(`[id="${currentRound}"]`) as HTMLElement | null;
       if (currentResultSentence) {
@@ -240,35 +211,7 @@ export async function renderGame() {
         applyWordsBackground(autocompleteSentence);
       }
 
-      // allow all hints
-      setAudioAllowed(true);
-      const audioBtn = document.getElementById('audio-btn') as HTMLButtonElement | null;
-      if (audioBtn) {
-        audioBtn.classList.remove('game__audio-btn_hidden');
-      }
-      const audioToggle = document.getElementById('audio-toggle') as HTMLButtonElement | null;
-      if (audioToggle) {
-        audioToggle.textContent = '⊘';
-      }
-
-      setHintAllowed(true);
-      setHint(true);
-      const hintText = document.getElementById('hint-text') as HTMLButtonElement | null;
-      if (hintText) {
-        hintText.classList.add('game__hint-text_visible');
-      }
-      const hintBtn = document.getElementById('hint-btn') as HTMLButtonElement | null;
-      if (hintBtn) {
-        hintBtn.textContent = 'Hide a Hint';
-        hintBtn.disabled = false;
-      }
-
-      // set isGuess state to true
-      isGuess = true;
-      setIsGuess(true);
-
-      // set button text to continue
-      updateCheckButton(totalWords);
+      //updateCheckButton(correctWords);
     });
   }
 }

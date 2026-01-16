@@ -4,7 +4,6 @@ import { renderStartScreen } from "./renderStartScreen";
 
 export function renderLoginForm () {
   const loggedIn = isLoggedIn();
-  console.log('is logged from form', loggedIn)
 
   const loginContainer = createElement({tag: 'div', className: 'login', id: 'login-container'});
 

@@ -279,7 +279,7 @@ main {
 }
 
 .game__result {
-  height: 600px;
+  height:  fit-content; /*600px;*/
   border-radius: 10px;
   background-color: #7fc1ff;
   transition: 0.4s;
@@ -317,20 +317,18 @@ main {
 }
 
 .game__continue-btn {
-  background-color: #7209b7;
+  display: none;
+  background-color: #0ca311;
   border: 3px solid #a6e2f5;
-  color: #a6e2f5;
-  margin-left: auto;
+  color: #fff;
+}
+
+.game__continue-btn_visible {
+  display: flex;
 }
 
 .game__continue-btn:hover {
-  background-color: #9824e6;
-}
-
-.game__continue-btn:disabled {
-  background-color: #4cc9f0;
-  border: 3px solid #7209b7;
-  color: #7209b7;
+  background-color: #04bd0a;
 }
 
 .game__check-btn {
@@ -340,11 +338,15 @@ main {
   color: #a6e2f5;
 }
 
+.game__check-btn:hover {
+  background-color: #8306d6;
+}
+
 .game__check-btn_visible {
   display: flex;
 }
 
-.game__check-btn_guess {
+/* .game__check-btn_guess {
   background-color: #0ca311;
   color: #fff;
   border-color: #fff;
@@ -354,7 +356,7 @@ main {
   background-color: #28f82f;
   border-color: #0ca311;
   color: #edf8fc;
-}
+} */
 
 .game__autocomplete-btn {
   background-color: #e4e402;
