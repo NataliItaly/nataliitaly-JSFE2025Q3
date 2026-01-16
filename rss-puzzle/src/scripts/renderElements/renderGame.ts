@@ -10,6 +10,7 @@ import { renderHintsBlock } from "./renderHintsBlock";
 import { setHint, setHintAllowed } from "../helpers/hintsState";
 import { renderWordElement } from "./renderWordElement";
 import { renderResultBlock } from "./renderResultBlock";
+import { renderButtonsBlock } from "./renderButtonsBlock";
 import { RoundResultWords, gameResult, setGameRound, getGameRound } from "../helpers/gameResultState";
 
 export async function renderGame() {
@@ -18,7 +19,7 @@ export async function renderGame() {
 
   let isGuess = false;
   const game = data.rounds;
-  let currentRound = 0;
+  let currentRound = getGameRound();
   const round = game[currentRound];
   if (!round) return;
 
@@ -51,11 +52,7 @@ export async function renderGame() {
   sourceBlock.append(randomWordsSentence);
 
   const resultBlock = renderResultBlock();
-  const buttonsBlock = createElement({tag: 'div', className: 'game__buttons'});
-  const checkBtn = createButtonElement({className: 'game__check-btn', id: 'check-btn', type: 'button', text: 'Check'});
-  const autoCompleteBtn = createButtonElement({className: 'game__autocomplete-btn', id: 'autocomplete-btn', type: 'button', text: 'Autocomplete'});
-  buttonsBlock.append(checkBtn, autoCompleteBtn);
-
+  const buttonsBlock = renderButtonsBlock();
   const hintsBlock = renderHintsBlock(currentData.textExampleTranslate);
   const audioBlock = renderAudioBlock(currentData.audioExample);
 
