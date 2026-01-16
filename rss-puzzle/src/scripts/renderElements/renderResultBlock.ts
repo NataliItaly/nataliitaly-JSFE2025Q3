@@ -2,7 +2,7 @@ import { createElement } from "../utils/createElement";
 import { setIsGuess, getIsGuess } from "../helpers/dragHandlers";
 //import { syncResultWords } from "../utils/syncResultWord";
 import { updateCheckButton } from "../helpers/updateCheckButton";
-import { getCurrentRoundWords, setGameWord } from "../helpers/gameResultState";
+import { getCurrentGameRound, getCurrentRoundWords, getGameRoundCount, getRoundComplete, setGameWord, deleteGameWord } from "../helpers/gameResultState";
 
 export function renderResultBlock(correctWords: string[]): HTMLElement {
   const resultBlock = createElement({tag: 'div', className: 'game__result'});
@@ -50,6 +50,33 @@ export function renderResultBlock(correctWords: string[]): HTMLElement {
   });
 
   resultBlock.addEventListener('dragover', (event) => event.preventDefault());
+
+  resultBlock.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement;
+    const currentIndex: number = getGameRoundCount() - 1;
+    if (target.closest(`[id="${currentIndex}"]`)) {
+      const wordElement = target.closest('.sentence__word') as HTMLElement | null;
+      const isCompleteRound = getRoundComplete()
+      if (!wordElement || isCompleteRound) return;
+
+      // the words that was moved to resultBlock
+      const returnedWords: HTMLElement[] = [];
+
+      wordElement.classList.remove('sentence__word_selected', 'sentence__word_correct',
+        'sentence__word_noncorrect');
+
+        returnedWords.push(target);
+        deleteGameWord(target.textContent);
+
+        updateCheckButton(correctWords);
+
+        const sentence = document.getElementById('source-sentence') as HTMLElement | null;
+        if (sentence) {
+          sentence.append(...returnedWords);
+        }
+        returnedWords.length = 0;
+      }
+  });
 
   return resultBlock;
 }

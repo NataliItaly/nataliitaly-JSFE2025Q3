@@ -33,10 +33,7 @@ export async function renderGame() {
   const currentData: Sentence = currentRound.words[currentQuestionIndex];
   if (!currentData) return;
 
-  // the words that was moved to resultBlock
-  const returnedWords: HTMLElement[] = [];
   const correctWords: string[] = currentData.textExample.split(' ');
-  const totalWords: number = correctWords.length;
 
   const orderedArr = currentData.textExample.split(' ');
   // correct words array with puzzle bg, conserve and not put in DOM
@@ -93,26 +90,6 @@ export async function renderGame() {
 
     setGameWord(wordElement.textContent);
     updateCheckButton(correctWords);
-  });
-
-  resultBlock.addEventListener('click', (event) => {
-    const target = event.target as HTMLElement;
-    const wordElement = target.closest('.sentence__word') as HTMLElement | null;
-    if (!wordElement || isGuess) return;
-
-    wordElement.classList.remove('sentence__word_selected', 'sentence__word_correct',
-        'sentence__word_noncorrect');
-
-    returnedWords.push(target);
-    deleteGameWord(target.textContent);
-
-    updateCheckButton(correctWords);
-
-    const sentence = sourceBlock.querySelector('.sentence') as HTMLElement | null;
-    if (sentence) {
-      sentence.append(...returnedWords);
-    }
-    returnedWords.length = 0;
   });
 
   sourceBlock.addEventListener('dragover', (event) => {

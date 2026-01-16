@@ -4,13 +4,12 @@ export function updateCheckButton(correctWords: string[]): void {
   const checkBtn = document.getElementById('check-btn') as HTMLElement | null;
   const autoCompleteBtn = document.getElementById('autocomplete-btn') as HTMLElement | null;
 
-  const currentRound = getGameRoundCount();
-  const currentGame: RoundResultWords =  getCurrentGameRound();
   const currentResultWords: string[] = getCurrentRoundWords();
   const currentIsComplete = getRoundComplete()
   console.log('currentResultWords', currentResultWords, 'length', currentResultWords.length)
   console.log('correctWords',correctWords)
   console.log(currentResultWords.length === correctWords.length)
+  console.log('currentIsComplete', currentIsComplete)
   if (currentResultWords.length === correctWords.length && !currentIsComplete) {
     console.log('equal')
     if (checkBtn) {

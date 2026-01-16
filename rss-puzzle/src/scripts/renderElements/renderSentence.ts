@@ -10,7 +10,7 @@ export interface Sentence {
 };
 
 export function renderSentence(arr: HTMLElement[]): HTMLElement {
-  const sentenceElement = createElement({tag: 'div', className: 'sentence'});
+  const sentenceElement = createElement({tag: 'div', className: 'sentence', id: 'source-sentence'});
   for (const word of arr) {
     sentenceElement.append(word);
   }
