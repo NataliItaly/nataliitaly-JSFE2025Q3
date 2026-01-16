@@ -1,6 +1,8 @@
 export interface RoundResultWords {
   round: number;
   words: string[];
+  isComplete: boolean;
+  isWin: boolean;
 }
 
 export const gameResult: RoundResultWords[] = [];
@@ -9,7 +11,7 @@ export const gameResult: RoundResultWords[] = [];
 export function setNewGameRound(): void {
   const prevGameRoundCount = getGameRoundCount();
   const newRoundCount = prevGameRoundCount ? prevGameRoundCount + 1 : 1;
-  const newRound: RoundResultWords = {round: newRoundCount, words: []};
+  const newRound: RoundResultWords = {round: newRoundCount, words: [], isComplete: false, isWin: false};
   gameResult.push(newRound);
 }
 
@@ -47,6 +49,16 @@ export function deleteGameWord(word: string): void {
 // get all game results
 export function getGameResult(): RoundResultWords[] {
   return gameResult;
+}
+
+export function setRoundComplete(): void {
+  const currentRound = getCurrentGameRound();
+  currentRound.isComplete = true;
+}
+
+export function setRoundWin(val: boolean): void {
+  const currentRound = getCurrentGameRound();
+  currentRound.isWin = val;
 }
 
 // get words from current game

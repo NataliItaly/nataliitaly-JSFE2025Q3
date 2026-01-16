@@ -1,4 +1,4 @@
-import { getGameRoundCount, getGameResult, RoundResultWords, getCurrentGameRound } from "../helpers/gameResultState";
+import { getGameRoundCount, getGameResult, RoundResultWords, getCurrentGameRound, getCurrentRoundWords } from "../helpers/gameResultState";
 
 export function updateCheckButton(totalWords: number): void {
   const checkBtn = document.getElementById('check-btn') as HTMLElement | null;
@@ -6,7 +6,9 @@ export function updateCheckButton(totalWords: number): void {
 
   const currentRound = getGameRoundCount();
   const currentGame: RoundResultWords =  getCurrentGameRound();
-  const currentResultWords: string[] | [] = currentGame.words;
+  const currentResultWords: string[] = getCurrentRoundWords();
+  console.log('currentResultWords', currentResultWords, 'length', currentResultWords.length)
+  console.log('total words', totalWords)
   if (currentResultWords.length === totalWords) {
     if (checkBtn) {
       checkBtn.classList.add('game__check-btn_visible');

@@ -11,7 +11,7 @@ import { setHint, setHintAllowed } from "../helpers/hintsState";
 import { renderWordElement } from "./renderWordElement";
 import { renderResultBlock } from "./renderResultBlock";
 import { renderButtonsBlock } from "./renderButtonsBlock";
-import { RoundResultWords, getGameRoundCount, setNewGameRound, getCurrentRoundWords, setGameWord, deleteGameWord } from "../helpers/gameResultState";
+import { RoundResultWords, getGameRoundCount, setNewGameRound, getCurrentRoundWords, setGameWord, deleteGameWord, setRoundComplete, setRoundWin } from "../helpers/gameResultState";
 import { updateCheckButton } from "../helpers/updateCheckButton";
 
 export async function renderGame() {
@@ -35,15 +35,18 @@ export async function renderGame() {
   const correctSentence = currentData.textExample;
 
   // the words that was moved to resultBlock
-  const resultWords: string[] = [];
   const returnedWords: HTMLElement[] = [];
-  const totalWords: number = currentData.textExample.split(' ').length;
+  const correctWords: string[] = currentData.textExample.split(' ');
+  const totalWords: number = correctWords.length;
 
   const orderedArr = currentData.textExample.split(' ');
   // correct words array with puzzle bg, conserve and not put in DOM
   const originalWordElements: HTMLElement[] = orderedArr.map((word, i, arr) => {
     const wordEl = renderWordElement(word);
     wordEl.dataset.count = String(i);
+    if (i === 0) {
+      wordEl.dataset.position = 'first';
+    }
     if (i === arr.length - 1) {
       wordEl.dataset.position = 'last';
     }
@@ -138,7 +141,6 @@ export async function renderGame() {
     sourceBlock.appendChild(draggedEl);
 
     // update state
-    //syncResultWords();
     updateCheckButton(totalWords);
   });
 
@@ -150,74 +152,95 @@ export async function renderGame() {
         console.log('Go to next round');
         return;
       }
-      const correctedArr: string[] = correctSentence.split(' ');
-      console.log('correct', correctedArr)
-      console.log('result', resultWords)
-      const resultElementsArr: HTMLElement[] = Array.from(resultBlock.querySelectorAll('.sentence__word_selected'));
-      resultElementsArr.forEach(el => {
-        el.classList.remove(
-          'sentence__word_correct',
-          'sentence__word_noncorrect'
-        );
-      });
 
-      for (let i = 0; i < resultWords.length; i++) {
-        if (resultWords[i] === correctedArr[i]) {
-          resultElementsArr[i]?.classList.add('sentence__word_correct');
-        } else {
-          resultElementsArr[i]?.classList.add('sentence__word_noncorrect');
-        }
-      }
-
-      // check if the sentence is correct
-      if (resultElementsArr.every((el: HTMLElement) => el.classList.contains('sentence__word_correct'))) {
-        isGuess = true;
-        setIsGuess(true);
-        checkBtn.textContent = 'Continue';
-        checkBtn.classList.add('game__check-btn_guess');
-        isGuess = true;
-        resultWords.length = 0;
-
-        setAudioAllowed(true);
-        const audioBtn = document.getElementById('audio-btn') as HTMLButtonElement | null;
-        if (audioBtn) {
-          audioBtn.classList.remove('game__audio-btn_hidden');
-        }
-        const audioToggle = document.getElementById('audio-toggle') as HTMLButtonElement | null;
-        if (audioToggle) {
-          audioToggle.textContent = '⊘';
-        }
-
-        setHintAllowed(true);
-        setHint(true);
-        const hintText = document.getElementById('hint-text') as HTMLButtonElement | null;
-        if (hintText) {
-          hintText.classList.add('game__hint-text_visible');
-        }
-        const hintBtn = document.getElementById('hint-btn') as HTMLButtonElement | null;
-        if (hintBtn) {
-          hintBtn.textContent = 'Hide a Hint';
-          hintBtn.disabled = false;
-        }
-
+      const currentResultSentence  = resultBlock.querySelector(`[id="${currentRound}"]`) as HTMLElement | null;
+      if (currentResultSentence) {
+        const resultElementsArr: HTMLElement[] = Array.from(currentResultSentence.querySelectorAll('.sentence__word_selected'));
         resultElementsArr.forEach(el => {
-          el.removeEventListener('dragstart', onDragStart);
-          el.removeEventListener('dragend', onDragEnd);
-          el.draggable = false;
-          el.classList.add('sentence__word_guess');
+          el.classList.remove(
+            'sentence__word_correct',
+            'sentence__word_noncorrect'
+          );
         });
+
+        const resultWords = getCurrentRoundWords();
+        for (let i = 0; i < resultWords.length; i++) {
+          if (resultWords[i] === correctWords[i]) {
+            resultElementsArr[i]?.classList.add('sentence__word_correct');
+          } else {
+            resultElementsArr[i]?.classList.add('sentence__word_noncorrect');
+          }
+        }
+
+        // check if the sentence is correct
+        if (resultElementsArr.every((el: HTMLElement) => el.classList.contains('sentence__word_correct'))) {
+          isGuess = true;
+          setIsGuess(true);
+          checkBtn.textContent = 'Continue';
+          checkBtn.classList.add('game__check-btn_guess');
+          isGuess = true;
+
+          setAudioAllowed(true);
+          const audioBtn = document.getElementById('audio-btn') as HTMLButtonElement | null;
+          if (audioBtn) {
+            audioBtn.classList.remove('game__audio-btn_hidden');
+          }
+          const audioToggle = document.getElementById('audio-toggle') as HTMLButtonElement | null;
+          if (audioToggle) {
+            audioToggle.textContent = '⊘';
+          }
+
+          setHintAllowed(true);
+          setHint(true);
+          const hintText = document.getElementById('hint-text') as HTMLButtonElement | null;
+          if (hintText) {
+            hintText.classList.add('game__hint-text_visible');
+          }
+          const hintBtn = document.getElementById('hint-btn') as HTMLButtonElement | null;
+          if (hintBtn) {
+            hintBtn.textContent = 'Hide a Hint';
+            hintBtn.disabled = false;
+          }
+
+          resultElementsArr.forEach(el => {
+            el.removeEventListener('dragstart', onDragStart);
+            el.removeEventListener('dragend', onDragEnd);
+            el.draggable = false;
+            el.classList.add('sentence__word_guess');
+          });
+        }
       }
     });
   }
 
   const autoCompleteBtn = document.getElementById('autocomplete-btn') as HTMLButtonElement | null;
   if (autoCompleteBtn) {
-
     autoCompleteBtn.addEventListener('click', function() {
-      resultBlock.innerHTML = '';
-      sourceBlock.innerHTML = '';
-      resultWords.length = 0;
+      // update current round game state
+      correctWords.forEach(word => setGameWord(word));
+      setRoundComplete();
+      setRoundWin(false);
 
+      // update UI
+      sourceBlock.innerHTML = '';
+      const currentRound: number = getGameRoundCount() - 1;
+      const currentResultSentence  = resultBlock.querySelector(`[id="${currentRound}"]`) as HTMLElement | null;
+      if (currentResultSentence) {
+        currentResultSentence.innerHTML = '';
+        const autocompleteWordElements = originalWordElements.map(el => el.cloneNode(true) as HTMLElement);
+        const autocompleteSentence = renderSentence(autocompleteWordElements);
+        currentResultSentence.append(autocompleteSentence);
+
+        autocompleteWordElements.forEach((word: HTMLElement) => {
+          word.removeEventListener('dragstart', onDragStart);
+          word.removeEventListener('dragend', onDragEnd);
+          word.draggable = false;
+          word.classList.add('sentence__word_guess')
+        });
+        applyWordsBackground(autocompleteSentence);
+      }
+
+      // allow all hints
       setAudioAllowed(true);
       const audioBtn = document.getElementById('audio-btn') as HTMLButtonElement | null;
       if (audioBtn) {
@@ -240,41 +263,13 @@ export async function renderGame() {
         hintBtn.disabled = false;
       }
 
-      const autocompleteWordElements = originalWordElements.map(el => el.cloneNode(true) as HTMLElement);
-      const autocompleteSentence = renderSentence(autocompleteWordElements);
-      resultBlock.append(autocompleteSentence);
-
-      autocompleteWordElements.forEach((word: HTMLElement) => {
-        word.removeEventListener('dragstart', onDragStart);
-        word.removeEventListener('dragend', onDragEnd);
-        word.draggable = false;
-        word.classList.add('sentence__word_guess')
-      });
-      applyWordsBackground(autocompleteSentence);
-
-
+      // set isGuess state to true
       isGuess = true;
       setIsGuess(true);
 
-      const checkBtn = document.getElementById('check-btn') as HTMLButtonElement |  null;
-      if (checkBtn) {
-        checkBtn.textContent = 'Continue';
-        checkBtn.classList.add('game__check-btn_visible', 'game__check-btn_guess')
-      }
-      autoCompleteBtn.classList.add('game__autocomplete-btn_hidden');
+      // set button text to continue
+      updateCheckButton(totalWords);
     });
-  }
-
-
-
-
-
-  function snapWord(wordEl: HTMLElement, targetEl: HTMLElement) {
-    const targetRect = targetEl.getBoundingClientRect();
-    wordEl.style.position = 'absolute';
-    wordEl.style.left = `${targetRect.left}px`;
-    wordEl.style.top = `${targetRect.top}px`;
-    wordEl.classList.add('snap');
   }
 }
 

@@ -305,6 +305,7 @@ main {
 
 .game__buttons {
   max-width: 500px;
+  height: 45px;
   display: flex;
   justify-content: center;
   padding: 0 20px;
@@ -359,6 +360,10 @@ main {
   background-color: #e4e402;
   color: #fff;
   border-color: #fff;
+}
+
+.game__autocomplete-btn:hover {
+  color: #fff;
 }
 
 .game__autocomplete-btn_hidden {
@@ -519,7 +524,7 @@ main {
   z-index: 100;
 }
 
-.sentence__word:not([data-count="0"])::before {
+.sentence__word:not([data-position="first"])::before {
   content: '';
   position: absolute;
   top: 50%;
@@ -539,10 +544,6 @@ main {
 
 .sentence__word:hover {
   transform: scale(1.02);
-}
-
-.sentence__word:hover::after {
-
 }
 
 .sentence__word.dragging {
@@ -597,7 +598,7 @@ main {
   background: #7fc1ff;
 }
 
-.sentence__word_guess::after {
+.sentence__word.sentence__word_guess:not([data-position="last"])::after {
   background: #adfd88;
 }
 
