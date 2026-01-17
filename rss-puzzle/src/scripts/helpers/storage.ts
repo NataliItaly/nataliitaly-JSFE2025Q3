@@ -8,14 +8,7 @@ export interface StorageData {
 export const isLoggedIn = (): boolean => Boolean(localStorage.getItem('formData'));
 
 export function getUserData (): StorageData | null {
-  const savedData = localStorage.getItem('formData');
-  if (!savedData) return null;
-
-  try {
-    return JSON.parse(savedData) as StorageData;
-  } catch {
-    return null;
-  }
+  return getStorageData('formData');
 }
 
 export function renderUserGreeting() {
@@ -35,3 +28,17 @@ export function greetingMessage(): string {
     return `Welcome ${getUserData()?.firstName} ${getUserData()?.surname}!`;
   })() : '';
 }
+
+export function getStorageData(val: string) {
+  const savedData = localStorage.getItem(val);
+  if (!savedData) return null;
+
+  try {
+    return JSON.parse(savedData) //as StorageData;
+  } catch {
+    return null;
+  }
+}
+
+
+

@@ -1,16 +1,29 @@
-let hintAllowed = false;
+import { getStorageData } from "./storage";
+
+export interface HintStorage {
+  isAllowed: boolean;
+}
+
+export function getTextHintStorage (): HintStorage {
+  const raw = localStorage.getItem('textHint');
+  return raw ? JSON.parse(raw) : { isAllowed: false };
+}
 
 export function isHintAllowed(): boolean {
-  return hintAllowed;
+  return getTextHintStorage().isAllowed;
 }
 
 export function setHintAllowed(value: boolean): void {
-  hintAllowed = value;
+  localStorage.setItem(
+    'textHint',
+    JSON.stringify({ isAllowed: value })
+  );
 }
 
 export function toggleHintAllowed(): boolean {
-  hintAllowed = !hintAllowed;
-  return hintAllowed;
+  const newValue = !isHintAllowed();
+  setHintAllowed(newValue);
+  return newValue;
 }
 
 let hint = false;
@@ -24,30 +37,8 @@ export function setHint(value: boolean): void {
 }
 
 export function toggleHint(): boolean {
-  hint = !hint;
-  return hint;
+  let newValue = !hint;
+  setHint(newValue);
+  return newValue;
 }
 
-
-
-/**
- *
-  let isHintAllowed = false;
-  hintToggle.addEventListener('click', function() {
-    isHintAllowed = !isHintAllowed;
-    isHint = false;
-    hintText.classList.remove('game__hint-text_visible');
-    hintBtn.disabled = !isHintAllowed;
-    hintBtn.textContent = isHintAllowed ? 'Get a Hint' : 'Hide';
-    hintToggle.textContent = isHintAllowed ? '⊘' : '✔';
-  });
-
-  let isHint = false;
-  hintBtn.addEventListener('click', function() {
-    if (isHintAllowed) {
-      hintText.classList.toggle('game__hint-text_visible');
-      hintBtn.textContent = isHint ? 'Get a Hint' : 'Hide';
-      isHint = !isHint;
-    }
-  });
- */
