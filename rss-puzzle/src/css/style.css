@@ -17,13 +17,7 @@ body {
 }
 
 h1 {
-  font-family: "Racing Sans One", sans-serif;
-  font-size: 36px;
-  word-spacing: 10px;
-  color: #fff;
-  text-align: center;
-  text-transform: uppercase;
-  text-shadow: 5px 5px 20px #000, -1px -1px 20px #000;
+
 }
 
 section {
@@ -228,6 +222,17 @@ main {
   opacity: 0.95;
 }
 
+.start__title {
+  font-family: "Racing Sans One", sans-serif;
+  font-size: 36px;
+  word-spacing: 10px;
+  color: #fff;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 5px 5px 20px #000, -1px -1px 20px #000;
+  margin-bottom: 10px;
+}
+
 .start_active {
   display: block;
 }
@@ -252,6 +257,38 @@ main {
   margin: 10px auto;
 }
 
+.settinds__block {
+  margin-bottom: 10px;
+}
+
+.select__block {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 10px;
+}
+
+.select {
+  color: #3b0063;
+  font-size: 16px;
+  padding: 10px;
+  background: #4cc9f0;
+  border-radius: 5px;
+  outline: 3px solid #7209b7;
+}
+
+.settings__title-block {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.settings__title {
+  color: #762374;
+}
+
 .game {
   display: none;
   width: 100%;
@@ -263,6 +300,22 @@ main {
 
 .game_active {
   display: block;
+}
+
+.game__title {
+  font-family: "Racing Sans One", sans-serif;
+  font-size: 36px;
+  word-spacing: 10px;
+  color: #fff;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 5px 5px 20px #000, -1px -1px 20px #000;
+  margin-bottom: 10px;
+}
+
+.game__subtitle {
+  text-align: center;
+  text-shadow: 5px 5px 20px #000, -1px -1px 20px #000;
 }
 
 .game__content {

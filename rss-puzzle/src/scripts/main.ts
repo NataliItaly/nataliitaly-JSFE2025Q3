@@ -5,6 +5,7 @@ import { renderMainElement } from "./renderElements/renderMainElement";
 import { renderInitScreen } from "./renderElements/renderInitScreen";
 import { renderLoginForm } from "./renderElements/renderLoginForm";
 import { renderGameScreen } from "./renderElements/renderGameScreen";
+import { initGameRoot } from "./helpers/gameRoot";
 
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -16,6 +17,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const gameScreen = renderGameScreen();
   main.append(loginForm, initScreen, startScreen, gameScreen);
   document.body.append(header, main);
+
+  initGameRoot();
 
   if (isLoggedIn()) {
     startScreen.classList.add('start_active');
