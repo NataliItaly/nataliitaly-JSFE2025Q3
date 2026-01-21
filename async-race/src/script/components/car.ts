@@ -9,13 +9,26 @@ export interface Car {
 
 export function car({color, id, name}: Car) {
   const car = createElement({tag: 'div', className: 'car', id: id});
+
+  const carHeader = createElement({tag: 'div', className: 'car__header'});
+  const carSelectBtn = createElement({tag: 'button', className: 'car__btn', id: 'car-select-btn', text: 'Select'});
+  const carRemoveBtn = createElement({tag: 'button', className: 'car__btn', id: 'car-remove-btn', text: 'Remove'});
   const carName = createElement({tag: 'span', className: 'car__name', text: name});
+  carHeader.append(carSelectBtn, carRemoveBtn, carName);
+
+  const carMain = createElement({tag: 'div', className: 'car__main'});
+  const carStartBtn = createElement({tag: 'button', className: 'car__btn', id: 'car-select-btn', text: 'Go'});
+  const carStopBtn = createElement({tag: 'button', className: 'car__btn', id: 'car-remove-btn', text: 'Stop'});
+  const carItem = createElement({tag: 'span', className: 'car__item', id: id});
 
   const carIcon = document.createElement('span');
   carIcon.className = 'car__icon';
   carIcon.innerHTML = CAR_SVG;
   carIcon.style.color = color;
-  car.append(carIcon, carName);
+  carItem.append(carIcon);
+
+  carMain.append(carStartBtn, carStopBtn, carItem);
+  car.append(carHeader, carMain);
 
   return car;
 }

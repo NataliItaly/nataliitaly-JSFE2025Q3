@@ -1,12 +1,7 @@
-/* Минимальный CSS Reset */
-
 *,
 *::before,
 *::after {
   box-sizing: border-box;
-}
-
-* {
   margin: 0;
   padding: 0;
 }
@@ -27,8 +22,12 @@ img, picture, video, canvas, svg {
 
 input, button, textarea, select {
   font: inherit;
+  background: inherit;
 }
 
 button {
+  padding: 2px 15px;
+  border-radius: 5px;
   cursor: pointer;
+  transition: 0.5s;
 }
