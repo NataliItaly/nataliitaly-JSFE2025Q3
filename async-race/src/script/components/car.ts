@@ -8,17 +8,17 @@ export interface Car {
 }
 
 export function car({color, id, name}: Car) {
-  const car = createElement({tag: 'div', className: 'car', id: id});
+  const car = createElement({tag: 'li', className: 'car', id: id});
 
   const carHeader = createElement({tag: 'div', className: 'car__header'});
-  const carSelectBtn = createElement({tag: 'button', className: 'car__btn', id: 'car-select-btn', text: 'Select'});
-  const carRemoveBtn = createElement({tag: 'button', className: 'car__btn', id: 'car-remove-btn', text: 'Remove'});
+  const carSelectBtn = createElement({tag: 'button', className: 'car__btn', id: 'car-select-btn', text: 'Select', attributes: {'type': 'button'}});
+  const carRemoveBtn = createElement({tag: 'button', className: 'car__btn', id: 'car-remove-btn', text: 'Remove', attributes: {'type': 'button'}});
   const carName = createElement({tag: 'span', className: 'car__name', text: name});
   carHeader.append(carSelectBtn, carRemoveBtn, carName);
 
   const carMain = createElement({tag: 'div', className: 'car__main'});
-  const carStartBtn = createElement({tag: 'button', className: 'car__btn', id: 'car-select-btn', text: 'Go'});
-  const carStopBtn = createElement({tag: 'button', className: 'car__btn', id: 'car-remove-btn', text: 'Stop'});
+  const carStartBtn = createElement({tag: 'button', className: 'car__btn', id: 'car-select-btn', text: 'Go', attributes: {'type': 'button'}});
+  const carStopBtn = createElement({tag: 'button', className: 'car__btn', id: 'car-remove-btn', text: 'Stop', attributes: {'type': 'button'}});
   const carItem = createElement({tag: 'div', className: 'car__item', id: id});
 
   const carIcon = document.createElement('span');
