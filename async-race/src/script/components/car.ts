@@ -19,7 +19,7 @@ export function car({color, id, name}: Car) {
   const carMain = createElement({tag: 'div', className: 'car__main'});
   const carStartBtn = createElement({tag: 'button', className: 'car__btn', id: 'car-select-btn', text: 'Go'});
   const carStopBtn = createElement({tag: 'button', className: 'car__btn', id: 'car-remove-btn', text: 'Stop'});
-  const carItem = createElement({tag: 'span', className: 'car__item', id: id});
+  const carItem = createElement({tag: 'div', className: 'car__item', id: id});
 
   const carIcon = document.createElement('span');
   carIcon.className = 'car__icon';
@@ -27,7 +27,9 @@ export function car({color, id, name}: Car) {
   carIcon.style.color = color;
   carItem.append(carIcon);
 
-  carMain.append(carStartBtn, carStopBtn, carItem);
+  const carFlag = createElement({tag: 'div', className: 'car__flag'});
+
+  carMain.append(carStartBtn, carStopBtn, carItem, carFlag);
   car.append(carHeader, carMain);
 
   return car;

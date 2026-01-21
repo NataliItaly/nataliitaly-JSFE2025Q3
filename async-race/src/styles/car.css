@@ -1,3 +1,8 @@
+.car {
+  border-bottom: 3px dashed #ffff00;
+  margin-bottom: 15px;
+}
+
 .car__header,
 .car__main {
   display: flex;
@@ -18,10 +23,17 @@
 
 .car__item {
   width: 120px;
-  height: 50px;
+  height: 35px;
 }
 
 .car__icon {
   width: 100%;
   height: auto;
+}
+
+.car__flag {
+  width: 30px;
+  height: 40px;
+  margin: 0 120px 0 auto;
+  background: url(../assets/images/flag-icon.svg) no-repeat bottom center / cover;
 }
