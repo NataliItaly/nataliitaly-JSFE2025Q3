@@ -1,5 +1,15 @@
 .garage {}
 
+.garage__controls {
+  margin-bottom: 20px;
+}
+
+.garage__controls-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
 .garage__title {
   color: #DE1111;
 }
