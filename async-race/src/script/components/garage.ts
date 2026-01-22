@@ -3,22 +3,13 @@ import { initGarage } from "../helpers/initGarage";
 import {car} from "./car";
 import { getPageCount } from "../state/pageState";
 import { getCurrentPageItems } from "../helpers/getCurrentPageItems";
-import { renderForm } from "./form";
+import { garageControls } from "./garageControls";
+import { garageFooter } from "./garageFooter";
 
 export async function garage(): Promise<HTMLElement> {
   const currentPage = getPageCount();
   const garageEl = createElement({tag: 'div', className: 'garage', id: 'garage'});
-
-  const garageControls = createElement({tag: 'div', className: 'garage__controls', id: 'garage-controls'});
-  const createForm = renderForm('create-form', 'car-name', 'car-color', 'create-btn', 'Create Car');
-  const editForm = renderForm('edit-form', 'edit-name', 'edit-color', 'edit-btn', 'Edir Car');
-  const controlsRow = createElement({tag: 'div', className: 'garage__controls-row', id: 'controls-row'});
-  const raceBtn = createElement({tag: 'button', className: ['form__btn', 'form__btn_race'], id: 'race-btn', text: 'Race', attributes: {'type': 'button'}});
-  const resetBtn = createElement({tag: 'button', className: ['form__btn', 'form__btn_reset'], id: 'reset-btn', text: 'Reset', attributes: {'type': 'button'}});
-  const generateCarsBtn = createElement({tag: 'button', className: ['form__btn', 'form__btn_generate'], id: 'generate-btn', text: 'Generate Cars', attributes: {'type': 'button'}});
-
-  controlsRow.append(raceBtn, resetBtn, generateCarsBtn);
-  garageControls.append(createForm, editForm, controlsRow);
+  const garageControlsEl = garageControls();
 
   const garageTitle = createElement({tag: 'h1', className: 'garage__title', id: 'garage-title', text: 'Garage '});
   const garageTitleSpan = createElement({tag: 'span', className: 'garage__title-span', id: 'garage-count'});
@@ -37,11 +28,8 @@ export async function garage(): Promise<HTMLElement> {
     });
   }
 
-  const garageFooter = createElement({tag: 'div', className: 'garage__footer', id: 'garage-footer'});
-  const garagePrevBtn = createElement({tag: 'button', className: 'garage__btn', id: 'garage-prev-btn', text: 'Prev', attributes: {'type': 'button'}});
-  const garageNextBtn = createElement({tag: 'button', className: 'garage__btn', id: 'garage-next-btn', text: 'Next', attributes: {'type': 'button'}});
-  garageFooter.append(garagePrevBtn, garageNextBtn);
+  const garageFooterEl = garageFooter();
 
-  garageEl.append(garageControls, garageTitle, garagePage, garageList, garageFooter);
+  garageEl.append(garageControlsEl, garageTitle, garagePage, garageList, garageFooterEl);
   return garageEl;
 }
