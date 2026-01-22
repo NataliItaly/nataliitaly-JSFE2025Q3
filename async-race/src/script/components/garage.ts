@@ -1,5 +1,5 @@
 import { createElement } from "../utils/createElement";
-import { initGarage } from "../helpers/initGarage";
+import { initGarage } from "../state/initGarage";
 import {car} from "./car";
 import { getPageCount } from "../state/pageState";
 import { getCurrentPageItems } from "../helpers/getCurrentPageItems";
@@ -9,7 +9,7 @@ import { garageFooter } from "./garageFooter";
 export async function garage(): Promise<HTMLElement> {
   const currentPage = getPageCount();
   const garageEl = createElement({tag: 'div', className: 'garage', id: 'garage'});
-  const garageControlsEl = garageControls();
+  const garageControlsEl = await garageControls();
 
   const garageTitle = createElement({tag: 'h1', className: 'garage__title', id: 'garage-title', text: 'Garage '});
   const garageTitleSpan = createElement({tag: 'span', className: 'garage__title-span', id: 'garage-count'});

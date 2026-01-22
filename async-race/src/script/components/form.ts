@@ -3,7 +3,8 @@ import { createElement } from "../utils/createElement";
 export function renderForm(formId: string, inputId: string, colorId: string, bntId: string, btnText: string): HTMLFormElement {
   const form = createElement({tag: 'form', className: 'form', id: formId});
   const textInput = createElement({tag: 'input', className: 'form__input', id: inputId, attributes: {type: 'text'}});
-  const colorInput = createElement({tag: 'input', className: 'form__color', id: colorId, attributes: {type: 'color'}});
+  textInput.required = true;
+  const colorInput = createElement({tag: 'input', className: 'form__color', id: colorId, attributes: {type: 'color', value: "#DE1111"}});
   const btn = createElement({tag: 'button', className: 'form__btn', id: bntId, text: btnText, attributes: {type: 'submit'}});
 
   form.append(textInput, colorInput, btn);

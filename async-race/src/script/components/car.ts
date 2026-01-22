@@ -2,9 +2,9 @@ import { createElement } from "../utils/createElement";
 import CAR_SVG from '../../assets/images/car-icon.svg?raw';
 
 export interface Car {
-  color: string;
   id: string;
   name: string;
+  color?: string;
 }
 
 export function car({color, id, name}: Car) {
@@ -24,7 +24,7 @@ export function car({color, id, name}: Car) {
   const carIcon = document.createElement('span');
   carIcon.className = 'car__icon';
   carIcon.innerHTML = CAR_SVG;
-  carIcon.style.color = color;
+  carIcon.style.color = color ? color : '#DE1111';
   carItem.append(carIcon);
 
   const carFlag = createElement({tag: 'div', className: 'car__flag'});

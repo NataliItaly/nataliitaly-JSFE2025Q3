@@ -1,7 +1,7 @@
 .garage {}
 
 .garage__controls {
-  margin-bottom: 20px;
+  margin-bottom: 10px;
 }
 
 .garage__controls-row {
@@ -12,11 +12,13 @@
 
 .garage__title {
   color: #DE1111;
+  font-size: 24px;
+  line-height: 1;
 }
 
 .garage__page {
   color: yellow;
-  margin-bottom: 30px;
+  margin-bottom: 10px;
 }
 
 .garage__list {
@@ -30,7 +32,7 @@
 }
 
 .garage__btn {
-  color: yellow;
+  color: #fdfd3e;
   border: 2px solid yellow;
 }
 

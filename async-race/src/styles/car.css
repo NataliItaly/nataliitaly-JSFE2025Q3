@@ -1,6 +1,6 @@
 .car {
   border-bottom: 3px dashed #ffff00;
-  margin-bottom: 15px;
+  padding-top: 5px;
 }
 
 .car__header,
@@ -8,12 +8,13 @@
   display: flex;
   gap: 20px;
   align-items: center;
-  margin-bottom: 10px;
 }
 
 .car__btn {
   color: #61b6fc;
+  line-height: 1.2;
   border: 2px solid blue;
+  padding: 0 15px;
 }
 
 .car__btn:hover {
@@ -22,8 +23,8 @@
 }
 
 .car__item {
-  width: 120px;
-  height: 35px;
+  width: 80px;
+  height: 20px;
 }
 
 .car__icon {
@@ -32,8 +33,8 @@
 }
 
 .car__flag {
-  width: 30px;
-  height: 40px;
+  width: 25px;
+  height: 30px;
   margin: 0 120px 0 auto;
   background: url(../assets/images/flag-icon.svg) no-repeat bottom center / cover;
 }
