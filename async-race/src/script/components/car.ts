@@ -1,5 +1,6 @@
 import { createElement } from "../utils/createElement";
-import CAR_SVG from '../../assets/images/car-icon.svg?raw';
+import CAR_SVG from '../../assets/images/car-icon2.svg?raw';
+                  // ../../assets/images/car-icon.svg?raw
 
 export interface Car {
   id: string;
