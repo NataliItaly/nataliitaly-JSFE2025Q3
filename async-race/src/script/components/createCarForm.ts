@@ -20,12 +20,10 @@ export async function createCarForm() {
 
     try {
       if (colorInp) {
-        carColor = colorInp.value.trim();
         const bodyBg = '#0a0f1a';
-        console.log(carColor, bodyBg)
-        if (isColorTooCloseToBackground(carColor, bodyBg)) {
+       /*  if (isColorTooCloseToBackground(carColor, bodyBg)) {
           alert("Low brightness");
-        }
+        } */
         const newCar = await postCar({name: carName, color: carColor});
 
         const garageList = document.getElementById('garage-list') as HTMLUListElement | null;

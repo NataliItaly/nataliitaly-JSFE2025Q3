@@ -1,0 +1,28 @@
+import type { Car } from "../components/car";
+
+let cars: Car[] = [];
+
+export function setCarsState(data: Car[]) {
+  cars = data;
+}
+
+export function getCarsState() {
+  return cars;
+}
+
+export function getCarById(id: string) {
+  return cars.find(car => String(car.id) === id);
+}
+
+export function updateCarsState(id: number, updates: Partial<Car>) {
+  const exists = cars.some(car => id === car.id);
+  console.log(cars, cars.forEach(car => typeof car.id))
+  if (!exists) {
+    console.warn(`Car with id ${id} not found`);
+    return;
+  }
+
+  cars = cars.map(car =>
+    car.id === id ? { ...car, ...updates } : car
+  );
+}

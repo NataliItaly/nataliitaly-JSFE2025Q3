@@ -4,11 +4,12 @@ import {car} from "./car";
 import { addCartToGarageStorage } from "../state/addCartToGarageStorage";
 import { postCar } from "../helpers/postCar";
 import { createCarForm } from "./createCarForm";
+import { editCarForm } from "./editCarForm";
 
 export async function garageControls(): Promise<HTMLElement> {
   const garageControls = createElement({tag: 'div', className: 'garage__controls', id: 'garage-controls'});
   const createForm = await createCarForm();
-  const editForm = renderForm('edit-form', 'edit-name', 'edit-color', 'edit-btn', 'Edir Car');
+  const editForm = await editCarForm();
   const controlsRow = createElement({tag: 'div', className: 'garage__controls-row', id: 'controls-row'});
   const raceBtn = createElement({tag: 'button', className: ['form__btn', 'form__btn_race'], id: 'race-btn', text: 'Race', attributes: {'type': 'button'}});
   const resetBtn = createElement({tag: 'button', className: ['form__btn', 'form__btn_reset'], id: 'reset-btn', text: 'Reset', attributes: {'type': 'button'}});

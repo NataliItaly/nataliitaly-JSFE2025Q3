@@ -1,6 +1,7 @@
 import { createElement } from "../utils/createElement";
 import { initGarage } from "../state/initGarage";
 import {car} from "./car";
+import { garageList } from "./garageList";
 import { getPageCount } from "../state/pageState";
 import { getCurrentPageItems } from "../helpers/getCurrentPageItems";
 import { garageControls } from "./garageControls";
@@ -16,20 +17,12 @@ export async function garage(): Promise<HTMLElement> {
   garageTitle.append(garageTitleSpan);
   const garagePage = createElement({tag: 'div', className: 'garage__page', text: `Page #${currentPage}`});
 
-  const garageList = createElement({tag: 'ul', className: 'garage__list', id: 'garage-list'});
-
-  const carsData = await initGarage();
-  if (carsData) {
-    garageTitleSpan.textContent = `(${carsData.length})`;
-    const currentCars = getCurrentPageItems(carsData);
-    currentCars.forEach((data, i) => {
-      const carEl = car({color: data.color, id: String(i), name: data.name});
-      garageList.append(carEl);
-    });
-  }
+  const garageMain = createElement({tag: 'main', className: 'garage__main', id: 'garage-main'});
+  const garageListEl = await garageList();
+  garageMain.append(garageListEl);
 
   const garageFooterEl = garageFooter();
 
-  garageEl.append(garageControlsEl, garageTitle, garagePage, garageList, garageFooterEl);
+  garageEl.append(garageControlsEl, garageTitle, garagePage, garageMain, garageFooterEl);
   return garageEl;
 }
