@@ -17,13 +17,11 @@ export async function createCarForm() {
     }
     carName = textInp.value.trim();
     const colorInp = document.getElementById('car-color') as HTMLInputElement | null;
-
+    if (colorInp) {
+      carColor = colorInp.value;
+    }
     try {
       if (colorInp) {
-        const bodyBg = '#0a0f1a';
-       /*  if (isColorTooCloseToBackground(carColor, bodyBg)) {
-          alert("Low brightness");
-        } */
         const newCar = await postCar({name: carName, color: carColor});
 
         const garageList = document.getElementById('garage-list') as HTMLUListElement | null;
@@ -32,7 +30,7 @@ export async function createCarForm() {
           garageList.append(newCarEl);
           //addCartToGarageStorage(newCar);
           textInp.value = '';
-          //colorInp?.value = '';
+          colorInp.value = '#DE1111';
         }
       }
     } catch (err) {

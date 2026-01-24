@@ -1,8 +1,8 @@
 import type {Car} from "../components/car";
 
-let selectCar: string | null;
+let selectCar: number | null;
 
-export function setSelectCar(id: string) {
+export function setSelectCar(id: number) {
   selectCar = id;
 }
 

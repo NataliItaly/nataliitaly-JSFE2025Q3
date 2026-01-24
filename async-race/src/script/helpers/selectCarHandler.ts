@@ -6,14 +6,13 @@ export function selectCarHandler(e: MouseEvent) {
   if (!(e.target instanceof HTMLElement)) return;
   const selectedCarEl = e.target.closest('.car') as HTMLElement | null;
   if (selectedCarEl) {
-    const selectedId = selectedCarEl.dataset.id;
+    const selectedId = Number(selectedCarEl.id);
     console.log(selectedId)
     if (selectedId) {
       setSelectCar(selectedId);
       const selectedCar: Car | undefined = getCarById(selectedId);
-      console.log(selectedCar) // undefined
-      if (selectedCar) {
 
+      if (selectedCar) {
         const textInp = document.getElementById('edit-name') as HTMLInputElement | null;
         if (textInp) {
           textInp.disabled = false;
