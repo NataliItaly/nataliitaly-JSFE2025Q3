@@ -2,6 +2,7 @@ import { createElement } from "../utils/createElement";
 import CAR_SVG from '../../assets/images/car-icon2.svg?raw';
 import { setSelectCar } from "../state/selectCar";
 import { selectCarHandler } from "../helpers/selectCarHandler";
+import { deleteCarHandler } from "../helpers/deleteCarHandler";
 
 export interface Car {
   id: number;
@@ -16,8 +17,11 @@ export function car({color='#DE1111', id, name}: Car) {
   const carHeader = createElement({tag: 'div', className: 'car__header'});
   const carSelectBtn = createElement({tag: 'button', className: 'car__btn', id: 'car-select-btn', text: 'Select', attributes: {'type': 'button'}});
   carSelectBtn.addEventListener('click', selectCarHandler);
+
   const carRemoveBtn = createElement({tag: 'button', className: 'car__btn', id: 'car-remove-btn', text: 'Remove', attributes: {'type': 'button'}});
   const carName = createElement({tag: 'span', className: 'car__name', text: name});
+  carRemoveBtn.addEventListener('click', deleteCarHandler);
+
   carHeader.append(carSelectBtn, carRemoveBtn, carName);
 
   const carMain = createElement({tag: 'div', className: 'car__main'});
