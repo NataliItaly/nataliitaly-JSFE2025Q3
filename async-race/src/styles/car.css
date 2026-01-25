@@ -3,6 +3,19 @@
   padding-top: 5px;
 }
 
+.car_moving {
+  animation: move 2s forwards;
+}
+
+@keyframes move {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(400px);
+  }
+}
+
 .car__header,
 .car__main {
   display: flex;
@@ -29,11 +42,18 @@
 .car__item {
   width: 80px;
   height: 20px;
+  transition: transform 4s linear;
 }
 
 .car__icon {
   width: 100%;
   height: auto;
+}
+
+.car__way {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
 }
 
 .car__flag {
