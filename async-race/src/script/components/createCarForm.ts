@@ -1,6 +1,8 @@
 import { renderForm } from "./form";
 import { postCar } from "../helpers/postCar";
 import { car } from "./car";
+import { defaultColor } from "../constants/defaultColor";
+import { createCarHandler } from "../helpers/createCarHandler";
 import { addCartToGarageStorage } from "../state/addCartToGarageStorage";
 import { getBrightness, isColorTooCloseToBackground } from "../utils/colorSettings";
 
@@ -17,24 +19,12 @@ export async function createCarForm() {
     }
     carName = textInp.value.trim();
     const colorInp = document.getElementById('car-color') as HTMLInputElement | null;
-    if (colorInp) {
-      carColor = colorInp.value;
-    }
-    try {
-      if (colorInp) {
-        const newCar = await postCar({name: carName, color: carColor});
+    carColor = colorInp ? colorInp.value : defaultColor;
 
-        const garageList = document.getElementById('garage-list') as HTMLUListElement | null;
-        if (garageList) {
-          const newCarEl = car(newCar);
-          garageList.append(newCarEl);
-          //addCartToGarageStorage(newCar);
-          textInp.value = '';
-          colorInp.value = '#DE1111';
-        }
-      }
-    } catch (err) {
-      console.error(err);
+    await createCarHandler(carName, carColor);
+    textInp.value = '';
+    if (colorInp) {
+      colorInp.value = defaultColor;
     }
   });
 

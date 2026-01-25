@@ -29,7 +29,7 @@ export async function editCarHandler(e: SubmitEvent) {
     const garageListEl = document.getElementById('garage-list') as HTMLUListElement | null;
     if (garageListEl) {
       garageListEl.remove();
-      const newGarageListEl = await garageList();
+      const newGarageListEl = await garageList(getCarsState());
       const garageMain = document.getElementById('garage-main') as HTMLElement | null;
       if (garageMain) {
         garageMain.append(newGarageListEl);

@@ -5,6 +5,8 @@ import { addCartToGarageStorage } from "../state/addCartToGarageStorage";
 import { postCar } from "../helpers/postCar";
 import { createCarForm } from "./createCarForm";
 import { editCarForm } from "./editCarForm";
+import { getRandomColor, getRandomBrand } from "../helpers/generateCarRandomData";
+import { createCarHandler } from "../helpers/createCarHandler";
 
 export async function garageControls(): Promise<HTMLElement> {
   const garageControls = createElement({tag: 'div', className: 'garage__controls', id: 'garage-controls'});
@@ -14,6 +16,15 @@ export async function garageControls(): Promise<HTMLElement> {
   const raceBtn = createElement({tag: 'button', className: ['form__btn', 'form__btn_race'], id: 'race-btn', text: 'Race', attributes: {'type': 'button'}});
   const resetBtn = createElement({tag: 'button', className: ['form__btn', 'form__btn_reset'], id: 'reset-btn', text: 'Reset', attributes: {'type': 'button'}});
   const generateCarsBtn = createElement({tag: 'button', className: ['form__btn', 'form__btn_generate'], id: 'generate-btn', text: 'Generate Cars', attributes: {'type': 'button'}});
+
+  generateCarsBtn.addEventListener('click', async function generateHundredCars() {
+    for (let i = 0; i < 100; i++) {
+      const randomCarBrand = getRandomBrand();
+      const randomColor = getRandomColor();
+
+      await createCarHandler(randomCarBrand, randomColor);
+    }
+  });
 
   controlsRow.append(raceBtn, resetBtn, generateCarsBtn);
   garageControls.append(createForm, editForm, controlsRow);

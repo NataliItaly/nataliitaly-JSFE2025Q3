@@ -1,6 +1,7 @@
 import type { Car } from "../components/car";
 import { fetchCars } from "../helpers/fetchCars";
 import { getGarageKey } from "../constants/storageKey";
+import { setCarsState } from "./carsState";
 
 export async function initGarage(): Promise<Car[]> {
   const garageKey = getGarageKey();
@@ -13,6 +14,9 @@ export async function initGarage(): Promise<Car[]> {
   return JSON.parse(garageStorage); */
 
   const serverData = await fetchCars();
-  localStorage.setItem(garageKey, JSON.stringify(serverData));
+  if (serverData) {
+    setCarsState(serverData);
+  }
+  //localStorage.setItem(garageKey, JSON.stringify(serverData));
   return serverData;
 }

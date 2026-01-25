@@ -3,6 +3,7 @@ import CAR_SVG from '../../assets/images/car-icon2.svg?raw';
 import { setSelectCar } from "../state/selectCar";
 import { selectCarHandler } from "../helpers/selectCarHandler";
 import { deleteCarHandler } from "../helpers/deleteCarHandler";
+import { defaultColor } from "../constants/defaultColor";
 
 export interface Car {
   id: number;
@@ -10,7 +11,7 @@ export interface Car {
   color: string;
 }
 
-export function car({color='#DE1111', id, name}: Car) {
+export function car({color=defaultColor, id, name}: Car) {
   const car = createElement({tag: 'li', className: 'car', id: String(id)});
   car.dataset.id = String(id);
 

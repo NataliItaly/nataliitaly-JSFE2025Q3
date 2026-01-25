@@ -40,6 +40,12 @@ button {
   border: none;
 }
 
+input:disabled,
+button:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
 ul {
   list-style: none;
 }
