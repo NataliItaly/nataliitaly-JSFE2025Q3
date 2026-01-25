@@ -20,13 +20,17 @@ export async function startHandler(currentCar: Element) {
   currentCarItem.style.transform = `translateX(${wayWidth}px)`;
   currentCarItem.style.transition = `transform ${time}ms linear`;
 
-  driveEngine(carId).catch(() => {
+  try {
+    await driveEngine(carId);
+    return time;
+  } catch {
     const computed = getComputedStyle(currentCarItem);
     const matrix = new DOMMatrixReadOnly(computed.transform);
     const currentX = matrix.m41;
 
     currentCarItem.style.transition = 'none';
     currentCarItem.style.transform = `translateX(${currentX}px)`;
-  });
-  return time;
+
+    throw new Error('Car crashed');
+  }
 }

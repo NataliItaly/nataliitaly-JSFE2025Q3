@@ -9,7 +9,8 @@ export function winnerPopup(): HTMLElement {
   const popupTitle = createElement({tag: 'h2', className: 'winner__title', text: 'Winner'});
   const popupName = createElement({tag: 'h3', className: 'winner__name', id: 'popup-name'});
   const popupId = createElement({tag: 'p', className: 'winner__id', id: 'popup-id'});
+  const popupTime = createElement({tag: 'p', className: 'winner__time', id: 'popup-time'});
 
-  popup.append(popupImg, popupTitle, popupName, popupId);
+  popup.append(popupImg, popupTitle, popupName, popupId, popupTime);
   return popup;
 }
