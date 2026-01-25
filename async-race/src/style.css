@@ -1,13 +1,15 @@
+@import "./styles/header.css";
 @import "./styles/reset.css";
 @import "./styles/garage.css";
 @import "./styles/car.css";
 @import "./styles/form.css";
 @import "./styles/winner.css";
+@import "./styles/winners.css";
 
 body {
   color:  #fff;
   background: #0a0f1a;
-  padding: 20px;
+  padding: 0 20px 20px;
 }
 
 /*DE1111*/

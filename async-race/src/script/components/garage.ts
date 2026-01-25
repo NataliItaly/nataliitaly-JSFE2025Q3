@@ -11,7 +11,7 @@ import { winnerPopup } from "./winnerPopup";
 
 export async function garage(): Promise<HTMLElement> {
   const currentPage = getCurrentPage();
-  const garageEl = createElement({tag: 'div', className: 'garage', id: 'garage'});
+  const garageEl = createElement({tag: 'div', className: ['garage', 'garage_active'], id: 'garage'});
   const garageControlsEl = await garageControls();
 
   const garageTitle = createElement({tag: 'h1', className: 'garage__title', id: 'garage-title', text: 'Garage '});

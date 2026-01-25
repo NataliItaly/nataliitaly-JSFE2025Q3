@@ -1,4 +1,10 @@
-.garage {}
+.garage {
+  display: none;
+}
+
+.garage_active {
+  display: block;
+}
 
 .garage__controls {
   margin-bottom: 10px;
