@@ -10,6 +10,10 @@ export function getCarsState() {
   return cars;
 }
 
+export function addCarToState(car: Car) {
+  cars.push(car);
+}
+
 export function getCarById(id: number) {
   return cars.find(car => car.id === id);
 }

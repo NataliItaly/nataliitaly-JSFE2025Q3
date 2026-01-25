@@ -2,9 +2,9 @@ import { getCurrentPage } from "../state/pageState";
 import { getCarsState } from "../state/carsState";
 import { getItemsPerPage } from "../state/pageState";
 
-export function updatePageButtons() {
-  const prevBtn = document.getElementById('garage-prev-btn') as HTMLButtonElement | null;
-  const nextBtn = document.getElementById('garage-next-btn') as HTMLButtonElement | null;
+export function updatePaginationButtons(prevBtn: HTMLButtonElement, nextBtn: HTMLButtonElement) {
+  /* const prevBtn = document.getElementById('garage-prev-btn') as HTMLButtonElement | null;
+  const nextBtn = document.getElementById('garage-next-btn') as HTMLButtonElement | null; */
   const currentPage = getCurrentPage();
   const cars = getCarsState();
 
