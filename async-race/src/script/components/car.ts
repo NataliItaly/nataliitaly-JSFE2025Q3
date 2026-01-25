@@ -4,7 +4,7 @@ import { setSelectCar } from "../state/selectCar";
 import { selectCarHandler } from "../helpers/selectCarHandler";
 import { deleteCarHandler } from "../helpers/deleteCarHandler";
 import { defaultColor } from "../constants/defaultColor";
-import { carStartHandler } from "../helpers/carStarthandler";
+import { carStartHandler } from "../helpers/carStartMoveHandler";
 
 export interface Car {
   id: number;
