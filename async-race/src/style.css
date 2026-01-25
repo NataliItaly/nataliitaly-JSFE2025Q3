@@ -2,6 +2,7 @@
 @import "./styles/garage.css";
 @import "./styles/car.css";
 @import "./styles/form.css";
+@import "./styles/winner.css";
 
 body {
   color:  #fff;

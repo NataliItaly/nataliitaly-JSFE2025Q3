@@ -31,6 +31,35 @@ export async function garageControls(): Promise<HTMLElement> {
     })));
 
     const results = await Promise.allSettled(promises);
+    const winner = results
+      .filter((r): r is PromiseFulfilledResult<{ carId: number; time: number }> => r.status === 'fulfilled')
+      .sort((a, b) => a.value.time - b.value.time)[0];
+
+    results.forEach(r => console.log(r))
+
+    if (winner) {
+      console.log(winner);
+      const winnerPopup = document.getElementById('winner-popup') as HTMLElement | null;
+      if (winnerPopup) {
+        winnerPopup.classList.add('winner_visible');
+        const winnerName = winnerPopup.querySelector('.winner__name') as HTMLElement | null;
+        if (winnerName) {
+          const winnerEl = document.getElementById(String(winner.value.carId)) as HTMLElement | null;
+          if (winnerEl) {
+            const name = winnerEl.dataset.name;
+            winnerName.textContent = name ?? '';
+          }
+        }
+        const winnerId = winnerPopup.querySelector('.winner__id') as HTMLElement | null;
+        if (winnerId) {
+          winnerId.textContent = `ID: ${String(winner.value.carId)}`;
+        }
+
+        setTimeout(() => {
+          winnerPopup?.classList.remove('winner_visible')
+        }, 2000)
+      }
+    }
   });
   generateCarsBtn.addEventListener('click', generateHundredCars);
 

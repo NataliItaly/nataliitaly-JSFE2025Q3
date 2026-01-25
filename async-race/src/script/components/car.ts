@@ -14,7 +14,7 @@ export interface Car {
 
 export function car({color=defaultColor, id, name}: Car) {
   const car = createElement({tag: 'li', className: 'car', id: String(id)});
-  car.dataset.id = String(id);
+  car.dataset.name = name;
 
   const carHeader = createElement({tag: 'div', className: 'car__header'});
   const carSelectBtn = createElement({tag: 'button', className: 'car__btn', id: 'car-select-btn', text: 'Select', attributes: {'type': 'button'}});

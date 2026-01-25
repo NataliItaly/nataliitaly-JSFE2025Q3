@@ -3,7 +3,6 @@ import { startEngine } from "./startEngine";
 import { driveEngine } from "./driveEngine";
 
 export async function startHandler(currentCar: Element) {
-  const url = getApiUrl();
   const carId = Number(currentCar.id);
   const currentCarItem = currentCar.querySelector('.car__item') as HTMLElement | null;
   const currentWay = currentCar.querySelector('.car__way') as HTMLElement | null;
@@ -11,7 +10,10 @@ export async function startHandler(currentCar: Element) {
   const wayWidth = currentWay.clientWidth;
 
   const startData = await startEngine(carId);
-  if (!startData) return;
+  if (!startData) {
+    throw new Error('Engine not started');
+  }
+
   const {velocity, distance} = startData;
   const time = distance / velocity;
 

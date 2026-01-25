@@ -7,6 +7,7 @@ import { getCurrentPageItems } from "../helpers/getCurrentPageItems";
 import { garageControls } from "./garageControls";
 import { garageFooter } from "./garageFooter";
 import { getCarsState } from "../state/carsState";
+import { winnerPopup } from "./winnerPopup";
 
 export async function garage(): Promise<HTMLElement> {
   const currentPage = getCurrentPage();
@@ -27,7 +28,8 @@ export async function garage(): Promise<HTMLElement> {
   }
 
   const garageFooterEl = await garageFooter();
+  const garagePopup = winnerPopup();
 
-  garageEl.append(garageControlsEl, garageTitle, garagePage, garageMain, garageFooterEl);
+  garageEl.append(garageControlsEl, garageTitle, garagePage, garageMain, garageFooterEl, garagePopup);
   return garageEl;
 }
