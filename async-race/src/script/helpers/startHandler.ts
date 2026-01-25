@@ -1,0 +1,30 @@
+import { getApiUrl } from "../constants/apiUrl";
+import { startEngine } from "./startEngine";
+import { driveEngine } from "./driveEngine";
+
+export async function startHandler(currentCar: Element) {
+  const url = getApiUrl();
+  const carId = Number(currentCar.id);
+  const currentCarItem = currentCar.querySelector('.car__item') as HTMLElement | null;
+  const currentWay = currentCar.querySelector('.car__way') as HTMLElement | null;
+  if (!currentCarItem || !currentWay)  return;
+  const wayWidth = currentWay.clientWidth;
+
+  const startData = await startEngine(carId);
+  if (!startData) return;
+  const {velocity, distance} = startData;
+  const time = distance / velocity;
+
+  currentCarItem.style.transform = `translateX(${wayWidth}px)`;
+  currentCarItem.style.transition = `transform ${time}ms linear`;
+
+  driveEngine(carId).catch(() => {
+    const computed = getComputedStyle(currentCarItem);
+    const matrix = new DOMMatrixReadOnly(computed.transform);
+    const currentX = matrix.m41;
+
+    currentCarItem.style.transition = 'none';
+    currentCarItem.style.transform = `translateX(${currentX}px)`;
+  });
+  return time;
+}
