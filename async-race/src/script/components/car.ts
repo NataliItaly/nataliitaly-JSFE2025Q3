@@ -33,8 +33,7 @@ export function car({color=defaultColor, id, name}: Car) {
   const carStopBtn = createElement({tag: 'button', className: 'car__btn', id: 'car-stop-btn', text: 'Stop', attributes: {'type': 'button'}});
   const carItem = createElement({tag: 'div', className: 'car__item', id: String(id)});
 
-  const carIcon = document.createElement('span');
-  carIcon.className = 'car__icon';
+  const carIcon = createElement({tag: 'span', className: 'car__icon'});
   carIcon.innerHTML = CAR_SVG;
   carIcon.style.color = color;
   carItem.append(carIcon);

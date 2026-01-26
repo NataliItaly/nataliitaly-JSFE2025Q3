@@ -6,7 +6,9 @@ export async function startHandler(currentCar: Element) {
   const carId = Number(currentCar.id);
   const currentCarItem = currentCar.querySelector('.car__item') as HTMLElement | null;
   const currentWay = currentCar.querySelector('.car__way') as HTMLElement | null;
-  if (!currentCarItem || !currentWay)  return;
+  if (!currentCarItem || !currentWay)  {
+    throw new Error('Car elements not found');
+  }
   const wayWidth = currentWay.clientWidth;
 
   const startData = await startEngine(carId);

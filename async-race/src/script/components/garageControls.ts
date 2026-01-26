@@ -8,9 +8,10 @@ import { editCarForm } from "./editCarForm";
 import { getRandomColor, getRandomBrand } from "../helpers/generateCarRandomData";
 import { createCarHandler } from "../helpers/createCarHandler";
 import { generateHundredCars } from "../helpers/generateHundredCarsHandler";
-import { getCarsState } from "../state/carsState";
+import { getCarsState, getCarById } from "../state/carsState";
 import { getCurrentPageItems } from "../helpers/getCurrentPageItems";
 import { startHandler } from "../helpers/startHandler";
+import { createWinnerRow } from "./createWinnerRow";
 
 export async function garageControls(): Promise<HTMLElement> {
   const garageControls = createElement({tag: 'div', className: 'garage__controls', id: 'garage-controls'});
@@ -35,16 +36,14 @@ export async function garageControls(): Promise<HTMLElement> {
 
       if (winner) {
         console.log(winner);
+        const winnerObj = getCarById(winner.carId);
+        if (!winnerObj) return;
         const winnerPopup = document.getElementById('winner-popup') as HTMLElement | null;
         if (winnerPopup) {
           winnerPopup.classList.add('winner_visible');
           const winnerName = winnerPopup.querySelector('.winner__name') as HTMLElement | null;
           if (winnerName) {
-            const winnerEl = document.getElementById(String(winner.carId)) as HTMLElement | null;
-            if (winnerEl) {
-              const name = winnerEl.dataset.name;
-              winnerName.textContent = name ?? '';
-            }
+            winnerName.textContent = winnerObj.name;
           }
           const winnerId = winnerPopup.querySelector('.winner__id') as HTMLElement | null;
           if (winnerId) {
@@ -53,6 +52,12 @@ export async function garageControls(): Promise<HTMLElement> {
           const winnerTime = winnerPopup.querySelector('.winner__time') as HTMLElement | null;
           if (winnerTime && winner.time) {
             winnerTime.textContent = `Time: ${String(Math.round(winner.time) / 1000)}s`;
+          }
+
+          const newWinnersRow = createWinnerRow(winnerObj, winner.time);
+          const winnersTbody = document.getElementById('winners-tbody') as HTMLElement | null;
+          if (winnersTbody) {
+            winnersTbody.append(newWinnersRow);
           }
 
           setTimeout(() => {
