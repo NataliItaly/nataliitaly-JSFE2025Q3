@@ -1,6 +1,5 @@
 import type { Car } from "../components/car";
 import { getApiUrl } from "../constants/apiUrl";
-import { getSelectCar } from "../state/selectCar";
 
 export async function updateCar(id: number, data: {name: string, color: string}): Promise<Car> {
   const API_URL = getApiUrl();

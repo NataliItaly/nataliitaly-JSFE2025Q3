@@ -1,8 +1,7 @@
 import { createElement } from "../utils/createElement";
 import { updatePaginationButtons } from "../helpers/updatePaginationButtons";
-import { createPrevBtnHandler } from "../helpers/createPrevBtnHandler";
-import { createNextBtnHandler } from "../helpers/createNextBtnHandler";
-import { getCurrentPage } from "../state/pageState";
+import { createPrevBtnHandler } from "../handlers/createPrevBtnHandler";
+import { createNextBtnHandler } from "../handlers/createNextBtnHandler";
 
 export async function garageFooter(): Promise<HTMLElement> {
   const garageFooter = createElement({tag: 'div', className: 'garage__footer', id: 'garage-footer'});

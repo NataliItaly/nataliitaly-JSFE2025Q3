@@ -6,11 +6,18 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy": "gh-pages -d dist -e rss-puzzle --no-history"
   },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rolling-scopes-school/nataliitaly-JSFE2025Q3.git"
+  },
+  "homepage": "https://rolling-scopes-school.github.io/nataliitaly-JSFE2025Q3/async-race",
   "devDependencies": {
     "@eslint/js": "^9.39.2",
     "eslint": "^9.39.2",
+    "gh-pages": "^6.3.0",
     "globals": "^17.0.0",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.53.1",

@@ -1,7 +1,6 @@
-import { car } from "../components/car";
 import { getCarById } from "../state/carsState";
 import { getSelectCar } from "../state/selectCar";
-import { updateCar } from "./updateCar";
+import { updateCar } from "../helpers/updateCar";
 import { getCarsState, updateCarsState } from "../state/carsState";
 import { garageList } from "../components/garageList";
 

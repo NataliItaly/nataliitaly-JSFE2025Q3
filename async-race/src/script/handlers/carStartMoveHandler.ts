@@ -1,4 +1,3 @@
-import { getApiUrl } from "../constants/apiUrl";
 import { startHandler } from "./startHandler";
 
 export async function carStartHandler(e: MouseEvent) {

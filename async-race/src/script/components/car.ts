@@ -1,10 +1,9 @@
 import { createElement } from "../utils/createElement";
 import CAR_SVG from '../../assets/images/car-icon2.svg?raw';
-import { setSelectCar } from "../state/selectCar";
-import { selectCarHandler } from "../helpers/selectCarHandler";
-import { deleteCarHandler } from "../helpers/deleteCarHandler";
+import { selectCarHandler } from "../handlers/selectCarHandler";
+import { deleteCarHandler } from "../handlers/deleteCarHandler";
 import { defaultColor } from "../constants/defaultColor";
-import { carStartHandler } from "../helpers/carStartMoveHandler";
+import { carStartHandler } from "../handlers/carStartMoveHandler";
 
 export interface Car {
   id: number;

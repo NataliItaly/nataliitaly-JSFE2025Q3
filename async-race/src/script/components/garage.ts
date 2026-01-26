@@ -1,9 +1,7 @@
 import { createElement } from "../utils/createElement";
 import { initGarage } from "../state/initGarage";
-import {car} from "./car";
 import { garageList } from "./garageList";
 import { getCurrentPage } from "../state/pageState";
-import { getCurrentPageItems } from "../helpers/getCurrentPageItems";
 import { garageControls } from "./garageControls";
 import { garageFooter } from "./garageFooter";
 import { getCarsState } from "../state/carsState";

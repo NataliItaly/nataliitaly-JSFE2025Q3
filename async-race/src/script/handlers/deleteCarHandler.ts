@@ -1,4 +1,4 @@
-import { deleteCar } from "./deleteCar";
+import { deleteCar } from "../helpers/deleteCar";
 import { deleteCarFromState, getCarsState } from "../state/carsState";
 import { garageList } from "../components/garageList";
 

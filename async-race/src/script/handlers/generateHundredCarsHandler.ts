@@ -1,4 +1,4 @@
-import { getRandomBrand, getRandomColor } from "./generateCarRandomData";
+import { getRandomBrand, getRandomColor } from "../helpers/generateCarRandomData";
 import { createCarHandler } from "./createCarHandler";
 
 export async function generateHundredCars() {

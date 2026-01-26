@@ -1,4 +1,3 @@
-import type { Car } from "../components/car";
 import { getApiUrl } from "../constants/apiUrl";
 
 export async function deleteCar(id: number): Promise<number> {

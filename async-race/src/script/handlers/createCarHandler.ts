@@ -1,8 +1,7 @@
-import { postCar } from "./postCar";
-import { car } from "../components/car";
+import { postCar } from "../helpers/postCar";
 import { garageList } from "../components/garageList";
 import { getCarsState, addCarToState } from "../state/carsState";
-import { updatePaginationButtons } from "./updatePaginationButtons";
+import { updatePaginationButtons } from "../helpers/updatePaginationButtons";
 
 export async function createCarHandler(carName:string, carColor:string) {
   try {

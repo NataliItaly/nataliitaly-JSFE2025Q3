@@ -1,5 +1,4 @@
 import { createElement } from "../utils/createElement";
-import { initGarage } from "../state/initGarage";
 import { getCurrentPageItems } from "../helpers/getCurrentPageItems";
 import { car } from "./car";
 import type { Car } from "./car";

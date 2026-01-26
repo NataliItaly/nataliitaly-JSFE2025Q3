@@ -15,4 +15,10 @@
 .winners__th,
 .winners__td {
   padding: 10px;
+  text-align: center;
+}
+
+.winners .car__icon {
+  display: block;
+  width: 60px;
 }

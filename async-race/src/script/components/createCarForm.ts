@@ -1,10 +1,6 @@
 import { renderForm } from "./form";
-import { postCar } from "../helpers/postCar";
-import { car } from "./car";
 import { defaultColor } from "../constants/defaultColor";
-import { createCarHandler } from "../helpers/createCarHandler";
-import { addCartToGarageStorage } from "../state/addCartToGarageStorage";
-import { getBrightness, isColorTooCloseToBackground } from "../utils/colorSettings";
+import { createCarHandler } from "../handlers/createCarHandler";
 
 
 export async function createCarForm() {

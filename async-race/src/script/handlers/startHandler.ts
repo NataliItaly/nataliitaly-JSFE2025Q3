@@ -1,6 +1,5 @@
-import { getApiUrl } from "../constants/apiUrl";
-import { startEngine } from "./startEngine";
-import { driveEngine } from "./driveEngine";
+import { startEngine } from "../helpers/startEngine";
+import { driveEngine } from "../helpers/driveEngine";
 
 export async function startHandler(currentCar: Element) {
   const carId = Number(currentCar.id);

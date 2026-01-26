@@ -27,7 +27,8 @@ export function createWinnerRow(car: Car, time: number) {
 
   tRow.append(tdNum, tdCar, tdName, tdWins, tdBestTime);
 
-  updateWinnersState({car, bestTime: newBestTime, wins: winsCount})
+  updateWinnersState({...car, bestTime: newBestTime, wins: winsCount});
+  console.log('winners state', getWinnersState());
   return tRow;
 }
 

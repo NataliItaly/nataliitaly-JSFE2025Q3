@@ -1,5 +1,3 @@
-import type {Car} from "../components/car";
-
 let selectCar: number | null;
 
 export function setSelectCar(id: number) {

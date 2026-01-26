@@ -1,16 +1,10 @@
 import { createElement } from "../utils/createElement";
-import { renderForm } from "./form";
-import {car} from "./car";
-import { addCartToGarageStorage } from "../state/addCartToGarageStorage";
-import { postCar } from "../helpers/postCar";
 import { createCarForm } from "./createCarForm";
 import { editCarForm } from "./editCarForm";
-import { getRandomColor, getRandomBrand } from "../helpers/generateCarRandomData";
-import { createCarHandler } from "../helpers/createCarHandler";
-import { generateHundredCars } from "../helpers/generateHundredCarsHandler";
+import { generateHundredCars } from "../handlers/generateHundredCarsHandler";
 import { getCarsState, getCarById } from "../state/carsState";
 import { getCurrentPageItems } from "../helpers/getCurrentPageItems";
-import { startHandler } from "../helpers/startHandler";
+import { startHandler } from "../handlers/startHandler";
 import { createWinnerRow } from "./createWinnerRow";
 
 export async function garageControls(): Promise<HTMLElement> {
@@ -35,8 +29,10 @@ export async function garageControls(): Promise<HTMLElement> {
       const winner = await Promise.any(promises);
 
       if (winner) {
-        console.log(winner);
+        console.log('winner', winner);
+
         const winnerObj = getCarById(winner.carId);
+        console.log(winnerObj)
         if (!winnerObj) return;
         const winnerPopup = document.getElementById('winner-popup') as HTMLElement | null;
         if (winnerPopup) {

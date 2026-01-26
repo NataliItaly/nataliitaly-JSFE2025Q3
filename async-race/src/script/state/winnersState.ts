@@ -8,10 +8,6 @@ export interface Winner extends Car {
 
 let winners: Winner[] = [];
 
-/* export function setWinnersState(data: Car[]) {
-  winners = data;
-}
- */
 export function getWinnersState() {
   return winners;
 }
@@ -24,15 +20,18 @@ export function getWinnerById(id: number) {
   return winners.find(winner => winner.id === id);
 }
 
-export function updateWinnersState(winner: Winner) {
-  const exists = winners.some(winner => id === winner.id);
-  if (!exists) {
-    console.warn(`Car with id ${id} not found`);
-    return;
+export function updateWinnersState(car: Winner) {
+  const sameWinner = winners.find(winner => winner.id === car.id);
+  console.log('winners from state', winners)
+  console.log('id', car.id)
+  if (!sameWinner) {
+    addWinnerToState(car)
   }
-
-  winners = winners.map(winner =>
-    winner.id === id ? { ...winner, ...updates } : winner
-  );
+  if (sameWinner) {
+    const wins = sameWinner.wins + 1;
+    const bestTime = Math.max(sameWinner.bestTime, car.bestTime);
+    sameWinner.wins = wins;
+    sameWinner.bestTime = bestTime;
+  }
 }
 

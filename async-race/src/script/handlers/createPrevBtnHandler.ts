@@ -1,7 +1,7 @@
-import { getCurrentPage, getItemsPerPage, decreasePageCount, increasePageCount } from "../state/pageState";
+import { getCurrentPage, decreasePageCount } from "../state/pageState";
 import { garageList } from "../components/garageList";
 import { getCarsState } from "../state/carsState";
-import { updatePaginationButtons } from "./updatePaginationButtons";
+import { updatePaginationButtons } from "../helpers/updatePaginationButtons";
 
 export function createPrevBtnHandler(prevBtn: HTMLButtonElement, nextBtn: HTMLButtonElement) {
   return async function prevBtnHandler() {
