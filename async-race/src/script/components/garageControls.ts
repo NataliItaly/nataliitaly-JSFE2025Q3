@@ -6,6 +6,7 @@ import { getCarsState, getCarById } from "../state/carsState";
 import { getCurrentPageItems } from "../helpers/getCurrentPageItems";
 import { startHandler } from "../handlers/startHandler";
 import { createWinnerRow } from "./createWinnerRow";
+import { raceResetHandler } from "../handlers/raceResetHandler";
 
 export async function garageControls(): Promise<HTMLElement> {
   const garageControls = createElement({tag: 'div', className: 'garage__controls', id: 'garage-controls'});
@@ -65,6 +66,9 @@ export async function garageControls(): Promise<HTMLElement> {
       console.log('No winners, all cars crashed');
     }
   });
+
+  resetBtn.addEventListener('click', raceResetHandler);
+
   generateCarsBtn.addEventListener('click', generateHundredCars);
 
   controlsRow.append(raceBtn, resetBtn, generateCarsBtn);
