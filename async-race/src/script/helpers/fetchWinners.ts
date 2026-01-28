@@ -1,5 +1,4 @@
 import { getApiUrl } from "../constants/apiUrl";
-import { setWinnersState, type Winner } from "../state/winnersState";
 import type { WinnerAPI } from "../state/winnersAPIState";
 import { setWinnersAPIState } from "../state/winnersAPIState";
 

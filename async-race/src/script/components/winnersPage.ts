@@ -1,5 +1,6 @@
 import { createElement } from "../utils/createElement";
 import { getWinnersState } from "../state/winnersState";
+import { setWinnersTableHandler } from "../handlers/setWinnersTableHandler";
 
 export function winnersPage() {
   const winners = createElement({tag: 'div', className: 'winners', id: 'winners'});
