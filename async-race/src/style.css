@@ -5,6 +5,7 @@
 @import "./styles/form.css";
 @import "./styles/winner.css";
 @import "./styles/winners.css";
+@import "./styles/footer.css";
 
 body {
   color:  #fff;

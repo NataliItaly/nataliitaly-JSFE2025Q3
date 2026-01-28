@@ -1,0 +1,13 @@
+.footer {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer__icon {
+  width: 50px;
+}
+
