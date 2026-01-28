@@ -1,9 +1,9 @@
-import type { Car } from "./car";
+import type { Winner } from "../state/winnersState";
 import { createElement } from "../utils/createElement";
-import { getWinnersState, getWinnerById, updateWinnersState } from "../state/winnersState";
+import { getWinnersState, getWinnerById } from "../state/winnersState";
 import CAR_SVG from '../../assets/images/car-icon2.svg?raw';
 
-export function createWinnerRow(car: Car, time: number) {
+export function createWinnerRow(car: Winner) {
   const isInWinnersList = getWinnerById(car.id);
 
   const tRow = createElement({tag: 'tr', className: 'winners__row'});
@@ -21,14 +21,13 @@ export function createWinnerRow(car: Car, time: number) {
   tdWins.textContent = String(winsCount);
 
   const tdBestTime = createElement({tag: 'td', className: 'winners__td'});
-  const newBestTime = isInWinnersList ? Math.max(isInWinnersList.bestTime, time) : time;
+  const newBestTime = isInWinnersList ? Math.max(isInWinnersList.time, car.time) : car.time;
   tdBestTime.textContent = `${Math.round(newBestTime) / 1000}s`
 
 
   tRow.append(tdNum, tdCar, tdName, tdWins, tdBestTime);
 
-  updateWinnersState({...car, bestTime: newBestTime, wins: winsCount});
-  console.log('winners state', getWinnersState());
+
   return tRow;
 }
 

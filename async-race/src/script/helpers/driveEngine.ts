@@ -1,10 +1,10 @@
 import { getApiUrl } from "../constants/apiUrl";
 
-export async function driveEngine(carId: number) {
+export async function driveEngine(id: number) {
   const url = getApiUrl();
 
   return fetch(
-    `${url}/engine?id=${carId}&status=drive`,
+    `${url}/engine?id=${id}&status=drive`,
     { method: 'PATCH' }
   ).then(res => {
     if (!res.ok) throw new Error('Drive failed');

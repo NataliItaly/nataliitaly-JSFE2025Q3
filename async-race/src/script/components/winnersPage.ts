@@ -1,7 +1,7 @@
 import { createElement } from "../utils/createElement";
 import { getWinnersState } from "../state/winnersState";
 
-export function winners() {
+export function winnersPage() {
   const winners = createElement({tag: 'div', className: 'winners', id: 'winners'});
   const winnersTitle = createElement({tag: 'h1', className: 'winners__title', id: 'winners-title', text: 'Winners'});
   const winnersTitleSpan = createElement({tag: 'span', className: 'winners__title-span', id: 'winners-count', text: 'Winners'});

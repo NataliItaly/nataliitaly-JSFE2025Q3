@@ -1,10 +1,10 @@
 import { getApiUrl } from "../constants/apiUrl";
 
-export async function startEngine(carId: number) {
+export async function startEngine(id: number) {
   const url = getApiUrl();
 
   const res = await fetch(
-    `${url}/engine?id=${carId}&status=started`,
+    `${url}/engine?id=${id}&status=started`,
     { method: 'PATCH' }
   );
   if (!res.ok) {
