@@ -25,7 +25,6 @@ export function getWinnersState() {
 
 export function addWinnerToState(car: Winner) {
   const sameWinner = winners.find(winner => winner.id === car.id);
-  console.log('in state winne', sameWinner)
   if (!sameWinner) {
     winners.push(car);
     return;

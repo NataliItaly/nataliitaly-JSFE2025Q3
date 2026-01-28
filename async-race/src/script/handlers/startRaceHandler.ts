@@ -1,9 +1,7 @@
 import { getCarsState, getCarById } from "../state/carsState";
 import { getCurrentPageItems } from "../helpers/getCurrentPageItems";
 import { startHandler } from "./startHandler";
-import { createWinnerRow } from "../components/createWinnerRow";
-import { fetchWinners } from "../helpers/fetchWinners";
-import { getWinnerAPIById, setWinnersAPIState, type WinnerAPI } from "../state/winnersAPIState";
+import { getWinnerAPIById, type WinnerAPI } from "../state/winnersAPIState";
 import type {Car} from "../components/car";
 import { postWinner } from "../helpers/postWinner";
 import { winnerPopupHandler } from "./winnerPopupHandler";
@@ -31,14 +29,12 @@ export async function startRaceHandler() {
       const isExist = getWinnerAPIById(winner.id);
       const winnerToPost: WinnerAPI = {id: winner.id, time: winner.time, wins: isExist ? isExist.wins + 1 : 1};
       await postWinner(winnerToPost);
-      console.log('winner to post', winnerToPost);
-//--
+
       setWinnersTableHandler();
 
       // the car of last winner to display in winners table
       const currentWinnerCar: Car | undefined = getCarById(winner.id);
       if (!currentWinnerCar) return;
-      console.log('currentWinner', currentWinnerCar)
       const currentWinnerUI: Winner = {
         id: winner.id,
         time: winner.time,

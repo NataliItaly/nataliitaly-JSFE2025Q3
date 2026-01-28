@@ -7,7 +7,6 @@ export function selectCarHandler(e: MouseEvent) {
   const selectedCarEl = e.target.closest('.car') as HTMLElement | null;
   if (selectedCarEl) {
     const selectedId = Number(selectedCarEl.id);
-    console.log(selectedId)
     if (selectedId) {
       setSelectCar(selectedId);
       const selectedCar: Car | undefined = getCarById(selectedId);

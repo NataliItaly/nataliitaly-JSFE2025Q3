@@ -20,7 +20,6 @@ export function getCarById(id: number) {
 
 export function updateCarsState(id: number, updates: Partial<Car>) {
   const exists = cars.some(car => id === car.id);
-  console.log(cars, cars.forEach(car => typeof car.id))
   if (!exists) {
     console.warn(`Car with id ${id} not found`);
     return;

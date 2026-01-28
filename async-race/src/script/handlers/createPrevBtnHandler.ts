@@ -7,7 +7,7 @@ export function createPrevBtnHandler(prevBtn: HTMLButtonElement, nextBtn: HTMLBu
   return async function prevBtnHandler() {
     const currentPage = getCurrentPage();
     const cars = getCarsState();
-    console.log(currentPage)
+
     if (currentPage === 1) {
       return;
     }

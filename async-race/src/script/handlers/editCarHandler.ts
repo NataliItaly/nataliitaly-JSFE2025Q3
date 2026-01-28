@@ -1,7 +1,6 @@
-import { getCarById } from "../state/carsState";
 import { getSelectCar } from "../state/selectCar";
 import { updateCar } from "../helpers/updateCar";
-import { getCarsState, updateCarsState } from "../state/carsState";
+import { getCarsState, updateCarsState, getCarById } from "../state/carsState";
 import { garageList } from "../components/garageList";
 
 export async function editCarHandler(e: SubmitEvent) {
@@ -21,7 +20,6 @@ export async function editCarHandler(e: SubmitEvent) {
   const carColor = colorInp ? colorInp.value : selectedCar.color;
 
   try {
-    console.log('updated', getCarsState())
     const updatedCar = await updateCar(Number(carId), {name: carName, color: carColor});
     updateCarsState(updatedCar.id, updatedCar);
 

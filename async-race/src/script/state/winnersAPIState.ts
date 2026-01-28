@@ -1,5 +1,3 @@
-import type { Car } from "../components/car";
-
 export interface WinnerAPI {
   id: number;
   wins: number;
@@ -23,18 +21,3 @@ export function addWinnerAPIToState(car: WinnerAPI) {
 export function getWinnerAPIById(id: number) {
   return winnersAPI.find(winner => winner.id === id);
 }
-/*
-export function updateWinnersAPIState(car: WinnerAPI) {
-  const sameWinner = winners.find(winner => winner.id === car.id);
-  console.log('winners from state', winners)
-  console.log('id', car.id)
-  if (!sameWinner) {
-    addWinnerToState(car)
-  }
-  if (sameWinner) {
-    const wins = sameWinner.wins + 1;
-    const bestTime = Math.min(sameWinner.time, car.time);
-    sameWinner.wins = wins;
-    sameWinner.time = bestTime;
-  }
-} */

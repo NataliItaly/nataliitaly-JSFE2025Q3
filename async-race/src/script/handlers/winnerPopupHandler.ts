@@ -2,7 +2,6 @@ import { getCarById } from "../state/carsState";
 
 export function winnerPopupHandler(winner: {id: number, time: number}) {
   const winnerObj = getCarById(winner.id);
-  console.log(winnerObj)
   if (!winnerObj) return;
   const winnerPopup = document.getElementById('winner-popup') as HTMLElement | null;
   if (winnerPopup) {

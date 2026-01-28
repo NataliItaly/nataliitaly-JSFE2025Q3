@@ -7,6 +7,6 @@ export async function initGarage(): Promise<Car[]> {
   if (serverData) {
     setCarsState(serverData);
   }
-  //localStorage.setItem(garageKey, JSON.stringify(serverData));
+
   return serverData;
 }
