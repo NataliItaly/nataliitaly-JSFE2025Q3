@@ -11,16 +11,15 @@ export function winnersPage() {
   const winnersTable = createElement({tag: 'table', className: 'winners__table', id: 'winners-table'});
   const winnersTh = createElement({tag: 'thead', className: 'winners__thead', id: 'winners-thead'});
   const winnersThRow = createElement({tag: 'tr', className: 'winners__thead-row', id: 'winners-thead-row'});
-  const tHeaderData = ['#', 'Car', 'Name', 'Wins', 'Best time'];
+  const tHeaderData = ['#', 'Car', 'Name', 'Wins', 'Best-time'];
   tHeaderData.forEach(d => {
-    const winnersCeil = createElement({tag: 'th', className: 'winners__th', id: 'winners-th', text: d});
+    const winnersCeil = createElement({tag: 'th', className: 'winners__th', id: d, text: d});
     winnersThRow.append(winnersCeil);
   });
   winnersTh.append(winnersThRow);
 
   const winnersBody = createElement({tag: 'tbody', className: 'winners__tbody', id: 'winners-tbody'});
   winnersTable.append(winnersTh, winnersBody);
-
 
   winners.append(winnersTitle, winnersTable);
 

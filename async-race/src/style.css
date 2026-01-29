@@ -18,4 +18,11 @@ body {
     padding: 0 10px 20px;
   }
 }
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
 /*DE1111*/

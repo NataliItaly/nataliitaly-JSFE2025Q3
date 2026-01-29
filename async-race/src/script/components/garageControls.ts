@@ -12,6 +12,7 @@ export async function garageControls(): Promise<HTMLElement> {
   const controlsRow = createElement({tag: 'div', className: 'garage__controls-row', id: 'controls-row'});
   const raceBtn = createElement({tag: 'button', className: ['form__btn', 'form__btn_race'], id: 'race-btn', text: 'Race', attributes: {'type': 'button'}});
   const resetBtn = createElement({tag: 'button', className: ['form__btn', 'form__btn_reset'], id: 'reset-btn', text: 'Reset', attributes: {'type': 'button'}});
+  resetBtn.disabled = true;
   const generateCarsBtn = createElement({tag: 'button', className: ['form__btn', 'form__btn_generate'], id: 'generate-btn', text: 'Generate Cars', attributes: {'type': 'button'}});
 
   raceBtn.addEventListener('click', startRaceHandler);
