@@ -39,6 +39,12 @@
   background: blue;
 }
 
+.car__btn:disabled {
+  opacity: 0.6;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
 .car__item {
   width: 80px;
   height: 20px;

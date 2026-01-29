@@ -3,7 +3,8 @@ import CAR_SVG from '../../assets/images/car-icon2.svg?raw';
 import { selectCarHandler } from "../handlers/selectCarHandler";
 import { deleteCarHandler } from "../handlers/deleteCarHandler";
 import { defaultColor } from "../constants/defaultColor";
-import { carStartHandler } from "../handlers/carStartMoveHandler";
+import { carStartMoveHandler } from "../handlers/carStartMoveHandler";
+import { carStopMoveHandler } from "../handlers/carStopMoveHandler";
 
 export interface Car {
   id: number;
@@ -30,6 +31,7 @@ export function car({color=defaultColor, id, name}: Car) {
   const carStartBtn = createElement({tag: 'button', className: 'car__btn', id: 'car-start-btn', text: 'Go', attributes: {'type': 'button'}});
 
   const carStopBtn = createElement({tag: 'button', className: 'car__btn', id: 'car-stop-btn', text: 'Stop', attributes: {'type': 'button'}});
+  carStopBtn.disabled = true;
   const carItem = createElement({tag: 'div', className: 'car__item', id: String(id)});
 
   const carIcon = createElement({tag: 'span', className: 'car__icon'});
@@ -44,17 +46,8 @@ export function car({color=defaultColor, id, name}: Car) {
   car.append(carHeader, carMain);
 
 
-  carStartBtn.addEventListener('click', carStartHandler);
-  carStopBtn.addEventListener('click', function carStopHandler(e: MouseEvent) {
-    if (!(e.target instanceof HTMLElement)) return;
-    const currentCar = e.target.closest('.car');
-    if (!currentCar) return;
-    const currentCarItem = currentCar.querySelector('.car__item') as HTMLElement | null;
-    if (!currentCarItem)  return;
-
-    currentCarItem.style.transform = `translateX(0)`;
-    currentCarItem.style.transition = 'transform 0s linear';
-  });
+  carStartBtn.addEventListener('click', carStartMoveHandler);
+  carStopBtn.addEventListener('click', carStopMoveHandler);
 
   return car;
 }
