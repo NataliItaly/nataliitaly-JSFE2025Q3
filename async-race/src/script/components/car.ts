@@ -17,10 +17,10 @@ export function car({color=defaultColor, id, name}: Car) {
   car.dataset.name = name;
 
   const carHeader = createElement({tag: 'div', className: 'car__header'});
-  const carSelectBtn = createElement({tag: 'button', className: 'car__btn', id: 'car-select-btn', text: 'Select', attributes: {'type': 'button'}});
+  const carSelectBtn = createElement({tag: 'button', className: 'car__btn', id: `car-select-btn-${id}`, text: 'Select', attributes: {'type': 'button'}});
   carSelectBtn.addEventListener('click', selectCarHandler);
 
-  const carRemoveBtn = createElement({tag: 'button', className: 'car__btn', id: 'car-remove-btn', text: 'Remove', attributes: {'type': 'button'}});
+  const carRemoveBtn = createElement({tag: 'button', className: 'car__btn', id: `car-remove-btn-${id}`, text: 'Remove', attributes: {'type': 'button'}});
   const carName = createElement({tag: 'span', className: 'car__name', text: name});
   carRemoveBtn.addEventListener('click', deleteCarHandler);
 
@@ -28,9 +28,9 @@ export function car({color=defaultColor, id, name}: Car) {
 
   const carMain = createElement({tag: 'div', className: 'car__main'});
   const carWay = createElement({tag: 'div', className: 'car__way', id: 'car-way'});
-  const carStartBtn = createElement({tag: 'button', className: 'car__btn', id: 'car-start-btn', text: 'Go', attributes: {'type': 'button'}});
+  const carStartBtn = createElement({tag: 'button', className: 'car__btn', id: `car-start-btn-${id}`, text: 'Go', attributes: {'type': 'button'}});
 
-  const carStopBtn = createElement({tag: 'button', className: 'car__btn', id: 'car-stop-btn', text: 'Stop', attributes: {'type': 'button'}});
+  const carStopBtn = createElement({tag: 'button', className: 'car__btn', id: `car-stop-btn-${id}`, text: 'Stop', attributes: {'type': 'button'}});
   carStopBtn.disabled = true;
   const carItem = createElement({tag: 'div', className: 'car__item', id: String(id)});
 
