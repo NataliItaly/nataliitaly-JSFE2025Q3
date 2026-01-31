@@ -2,10 +2,10 @@ import { getCurrentPage, getItemsPerPage, increasePageCount } from "../state/pag
 import { garageList } from "../components/garageList";
 import { getCarsState } from "../state/carsState";
 import { updatePaginationButtons } from "../helpers/updatePaginationButtons";
+import { updateRaceButtons } from "../helpers/updateRaceButtons";
 
 export function createNextBtnHandler(prevBtn: HTMLButtonElement, nextBtn: HTMLButtonElement) {
   return async function nextBtnHandler() {
-
     const currentPage = getCurrentPage();
     const cars = getCarsState();
     if (currentPage === Math.ceil(cars.length / getItemsPerPage())) {
@@ -22,5 +22,7 @@ export function createNextBtnHandler(prevBtn: HTMLButtonElement, nextBtn: HTMLBu
       const garageListEl = await garageList(cars);
       garageMain.append(garageListEl);
     }
+
+    updateRaceButtons(true, false);
   }
 }

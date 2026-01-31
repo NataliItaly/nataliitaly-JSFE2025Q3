@@ -12,6 +12,7 @@ export function getCarsState() {
 
 export function addCarToState(car: Car) {
   cars.push(car);
+  console.log('cars', cars)
 }
 
 export function getCarById(id: number) {

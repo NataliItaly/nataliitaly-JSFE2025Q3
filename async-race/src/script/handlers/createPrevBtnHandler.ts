@@ -2,6 +2,7 @@ import { getCurrentPage, decreasePageCount } from "../state/pageState";
 import { garageList } from "../components/garageList";
 import { getCarsState } from "../state/carsState";
 import { updatePaginationButtons } from "../helpers/updatePaginationButtons";
+import { updateRaceButtons } from "../helpers/updateRaceButtons";
 
 export function createPrevBtnHandler(prevBtn: HTMLButtonElement, nextBtn: HTMLButtonElement) {
   return async function prevBtnHandler() {
@@ -22,5 +23,7 @@ export function createPrevBtnHandler(prevBtn: HTMLButtonElement, nextBtn: HTMLBu
       const garageListEl = await garageList(cars);
       garageMain.append(garageListEl);
     }
+
+    updateRaceButtons(true, false);
   }
 }

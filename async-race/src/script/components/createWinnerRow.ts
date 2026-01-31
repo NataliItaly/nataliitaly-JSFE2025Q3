@@ -3,9 +3,9 @@ import { createElement } from "../utils/createElement";
 import { getWinnersState, getWinnerById } from "../state/winnersState";
 import CAR_SVG from '../../assets/images/car-icon2.svg?raw';
 
-export function createWinnerRow(car: Winner) {
+export function createWinnerRow(car: Winner, i: number) {
   const tRow = createElement({tag: 'tr', className: 'winners__row'});
-  const tdNum = createElement({tag: 'td', className: 'winners__td', text: String(getWinnersState().length)});
+  const tdNum = createElement({tag: 'td', className: 'winners__td', text: String(i + 1)});
 
   const tdCar = createElement({tag: 'td', className: 'winners__td'});
   const carIcon = createElement({tag: 'span', className: 'car__icon'});

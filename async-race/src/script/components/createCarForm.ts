@@ -1,6 +1,7 @@
 import { renderForm } from "./form";
 import { defaultColor } from "../constants/defaultColor";
 import { createCarHandler } from "../handlers/createCarHandler";
+import { addNewCarToUI } from "../handlers/addNewCarToUI";
 
 
 export async function createCarForm() {
@@ -22,6 +23,7 @@ export async function createCarForm() {
     if (colorInp) {
       colorInp.value = defaultColor;
     }
+    await addNewCarToUI();
   });
 
   return createForm;

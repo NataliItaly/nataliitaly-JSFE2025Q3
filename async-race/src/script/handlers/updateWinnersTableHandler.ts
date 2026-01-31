@@ -7,8 +7,8 @@ export function updateWinnersTableHandler(winners: Winner[]) {
   if (winnersTableBody) {
     winnersTableBody.innerHTML = '';
 
-    winners.forEach(winner => {
-      const newRow = createWinnerRow(winner);
+    winners.forEach((winner, i) => {
+      const newRow = createWinnerRow(winner, i);
       winnersTableBody.append(newRow);
     });
   }
