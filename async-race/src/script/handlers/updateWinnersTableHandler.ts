@@ -1,14 +1,15 @@
 import { getWinnersState } from "../state/winnersState";
 import { createWinnerRow } from "../components/createWinnerRow";
+import type { Winner } from "../state/winnersState";
 
-export function updateWinnersTableHandler() {
-  const winnersTable = document.getElementById('winners-table') as HTMLTableElement | null;
-  if (winnersTable) {
-    winnersTable.innerHTML = '';
-    const winners = getWinnersState();
+export function updateWinnersTableHandler(winners: Winner[]) {
+  const winnersTableBody = document.getElementById('winners-tbody') as HTMLTableElement | null;
+  if (winnersTableBody) {
+    winnersTableBody.innerHTML = '';
+
     winners.forEach(winner => {
       const newRow = createWinnerRow(winner);
-      winnersTable.append(newRow);
+      winnersTableBody.append(newRow);
     });
   }
 }

@@ -1,5 +1,6 @@
 .garage {
   display: none;
+  flex-grow: 1;
 }
 
 .garage_active {

@@ -25,16 +25,12 @@ export function getWinnersState() {
 
 export function addWinnerToState(car: Winner) {
   const sameWinner = winners.find(winner => winner.id === car.id);
-  if (!sameWinner) {
-    winners.push(car);
-    return;
-  }
+
   if (sameWinner) {
-    const wins = sameWinner.wins + 1;
     const time = Math.min(sameWinner.time, car.time);
-    sameWinner.wins = wins;
     sameWinner.time = time;
   }
+  winners.push(car);
 }
 
 export function getWinnerById(id: number) {

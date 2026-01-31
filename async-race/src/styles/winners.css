@@ -1,5 +1,6 @@
 .winners {
   display: none;
+  flex-grow: 1;
 }
 
 .winners_active {
@@ -22,3 +23,8 @@
   display: block;
   width: 60px;
 }
+
+#Wins, #Best-time {
+  cursor: pointer;
+}
+

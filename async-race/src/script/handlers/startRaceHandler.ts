@@ -4,12 +4,15 @@ import { startHandler } from "./startHandler";
 import { getWinnerAPIById, type WinnerAPI } from "../state/winnersAPIState";
 import type {Car} from "../components/car";
 import { postWinner } from "../helpers/postWinner";
+import { putWinner } from "../helpers/putWinner";
 import { winnerPopupHandler } from "./winnerPopupHandler";
-import { addWinnerToState, type Winner } from "../state/winnersState";
+import { addWinnerToState, getWinnersState, type Winner } from "../state/winnersState";
 import { updateWinnersTableHandler } from "./updateWinnersTableHandler";
 import { setWinnersTableHandler } from "./setWinnersTableHandler";
+import { updateRaceButtons } from "../helpers/updateRaceButtons";
 
 export async function startRaceHandler() {
+  updateRaceButtons(false, true)
   const cars = getCarsState();
   const currentPageCars = getCurrentPageItems(cars);
 
@@ -27,12 +30,7 @@ export async function startRaceHandler() {
 
       // create new winner object to post on server
       const isExist = getWinnerAPIById(winner.id);
-      const winnerToPost: WinnerAPI = {id: winner.id, time: winner.time, wins: isExist ? isExist.wins + 1 : 1};
-      await postWinner(winnerToPost);
-
-      setWinnersTableHandler();
-
-      // the car of last winner to display in winners table
+       // the car of last winner to display in winners table
       const currentWinnerCar: Car | undefined = getCarById(winner.id);
       if (!currentWinnerCar) return;
       const currentWinnerUI: Winner = {
@@ -40,12 +38,28 @@ export async function startRaceHandler() {
         time: winner.time,
         name: currentWinnerCar.name,
         color: currentWinnerCar.color,
-        wins: winnerToPost.wins
+        wins: isExist ? isExist.wins + 1 : 1
       };
 
       addWinnerToState(currentWinnerUI);
 
-      updateWinnersTableHandler();
+      if (isExist) {
+        const winnerToPut: WinnerAPI = {id: winner.id, time: winner.time, wins: isExist.wins + 1};
+        await putWinner(winnerToPut);
+
+      } else {
+        const winnerToPost: WinnerAPI = {id: winner.id, time: winner.time, wins: 1};
+        await postWinner(winnerToPost);
+      }
+
+      setWinnersTableHandler();
+
+
+
+
+      addWinnerToState(currentWinnerUI);
+
+      updateWinnersTableHandler(getWinnersState());
 
     }
   } catch {
