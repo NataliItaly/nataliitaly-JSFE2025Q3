@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "deploy": "gh-pages -d dist -e rss-puzzle --no-history"
+    "deploy": "gh-pages -d dist -e async-race --no-history"
   },
   "repository": {
     "type": "git",
