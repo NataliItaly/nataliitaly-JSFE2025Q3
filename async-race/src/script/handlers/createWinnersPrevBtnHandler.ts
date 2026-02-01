@@ -1,4 +1,4 @@
-import { getWinnersCurrentPage, decreaseWinnersPageCount } from "../state/temp";
+import { getWinnersCurrentPage, decreaseWinnersPageCount } from "../state/winnersPageState";
 import { getWinnersState } from "../state/winnersState";
 import { updateWinnersPaginationButtons } from "../helpers/updateWinnersPaginationButtons";
 import { updateWinnersTableHandler } from "./updateWinnersTableHandler";

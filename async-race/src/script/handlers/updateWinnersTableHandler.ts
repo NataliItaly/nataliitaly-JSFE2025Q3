@@ -1,7 +1,7 @@
 import { createWinnerRow } from "../components/createWinnerRow";
 import type { Winner } from "../state/winnersState";
 import { getCurrentPageItems } from "../helpers/getCurrentPageItems";
-import { getWinnersCurrentPage, getWinnersItemsPerPage } from "../state/temp";
+import { getWinnersCurrentPage, getWinnersItemsPerPage } from "../state/winnersPageState";
 import { updateWinnersPaginationButtons } from "../helpers/updateWinnersPaginationButtons";
 
 export function updateWinnersTableHandler(winners: Winner[]) {

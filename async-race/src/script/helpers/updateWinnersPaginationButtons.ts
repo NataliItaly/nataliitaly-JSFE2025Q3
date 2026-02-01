@@ -1,4 +1,4 @@
-import { getWinnersCurrentPage, getWinnersItemsPerPage } from "../state/temp";
+import { getWinnersCurrentPage, getWinnersItemsPerPage } from "../state/winnersPageState";
 import { getWinnersState } from "../state/winnersState";
 
 export function updateWinnersPaginationButtons(prevBtn: HTMLButtonElement, nextBtn: HTMLButtonElement) {
