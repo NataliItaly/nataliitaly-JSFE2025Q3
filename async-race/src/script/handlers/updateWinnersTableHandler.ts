@@ -12,7 +12,7 @@ export function updateWinnersTableHandler(winners: Winner[]) {
     const currentWinners = getCurrentPageItems(winners, getWinnersCurrentPage, getWinnersItemsPerPage);
 
     currentWinners.forEach((winner, i) => {
-      const newRow = createWinnerRow(winner, i);
+      const newRow = createWinnerRow(winner, i + getWinnersItemsPerPage() * (getWinnersCurrentPage() - 1));
       winnersTableBody.append(newRow);
     });
   }
