@@ -13,6 +13,10 @@ import { updateRaceButtons } from "../helpers/updateRaceButtons";
 import { getCurrentPage, getItemsPerPage } from "../state/pageState";
 
 export async function startRaceHandler() {
+  const App = document.getElementById('app') as HTMLElement | null;
+  if (App) {
+    App.style.pointerEvents = 'none';
+  }
   updateRaceButtons(false, true)
   const cars = getCarsState();
   const currentPageCars = getCurrentPageItems(cars, getCurrentPage, getItemsPerPage);
@@ -55,13 +59,13 @@ export async function startRaceHandler() {
 
       setWinnersTableHandler();
 
-
-
-
       addWinnerToState(currentWinnerUI);
 
       updateWinnersTableHandler(getWinnersState());
 
+      if (App) {
+        App.style.pointerEvents = '';
+      }
     }
   } catch {
     console.log('No winners, all cars crashed');
