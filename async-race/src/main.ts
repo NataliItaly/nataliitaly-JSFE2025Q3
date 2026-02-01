@@ -17,7 +17,7 @@ if (garageEl) {
   app?.append(garageEl);
 }
 
-const winnersEl = winnersPage();
+const winnersEl = await winnersPage();
 if (winnersEl) {
   app?.append(winnersEl);
   setWinnersTableHandler();

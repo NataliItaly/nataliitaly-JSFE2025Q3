@@ -28,3 +28,17 @@
   cursor: pointer;
 }
 
+.winners__footer {
+  display: flex;
+  gap: 30px;
+  margin-top: 10px;
+}
+
+.winners__btn {
+  border: 2px solid #DE1111;
+}
+
+.winners__btn:hover {
+  background: #DE1111;
+}
+

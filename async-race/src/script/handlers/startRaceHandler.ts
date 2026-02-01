@@ -10,11 +10,12 @@ import { addWinnerToState, getWinnersState, type Winner } from "../state/winners
 import { updateWinnersTableHandler } from "./updateWinnersTableHandler";
 import { setWinnersTableHandler } from "./setWinnersTableHandler";
 import { updateRaceButtons } from "../helpers/updateRaceButtons";
+import { getCurrentPage, getItemsPerPage } from "../state/pageState";
 
 export async function startRaceHandler() {
   updateRaceButtons(false, true)
   const cars = getCarsState();
-  const currentPageCars = getCurrentPageItems(cars);
+  const currentPageCars = getCurrentPageItems(cars, getCurrentPage, getItemsPerPage);
 
   const carElements = currentPageCars.map(car => document.getElementById(String(car.id))).filter(Boolean) as Element[];
   const promises = carElements.map(carEl => startHandler(carEl).then(time => ({

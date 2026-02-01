@@ -1,6 +1,5 @@
 import type { Winner } from "../state/winnersState";
 import { createElement } from "../utils/createElement";
-import { getWinnersState, getWinnerById } from "../state/winnersState";
 import CAR_SVG from '../../assets/images/car-icon2.svg?raw';
 
 export function createWinnerRow(car: Winner, i: number) {
@@ -22,9 +21,7 @@ export function createWinnerRow(car: Winner, i: number) {
   const newBestTime = car.time;
   tdBestTime.textContent = `${Math.round(newBestTime) / 1000}s`
 
-
   tRow.append(tdNum, tdCar, tdName, tdWins, tdBestTime);
-
 
   return tRow;
 }

@@ -1,12 +1,14 @@
 import { createElement } from "../utils/createElement";
 import { getWinnersState } from "../state/winnersState";
+import { winnersFooter } from "./winnersFooter";
 
-export function winnersPage() {
+export async function winnersPage() {
   const winners = createElement({tag: 'div', className: 'winners', id: 'winners'});
   const winnersTitle = createElement({tag: 'h1', className: 'winners__title', id: 'winners-title', text: 'Winners'});
   const winnersTitleSpan = createElement({tag: 'span', className: 'winners__title-span', id: 'winners-count', text: 'Winners'});
   winnersTitleSpan.textContent = `(${getWinnersState().length})`;
   winnersTitle.append(winnersTitleSpan);
+  const winnerPage = createElement({tag: 'div', className: 'winners__page', id: 'winners-page'});
 
   const winnersTable = createElement({tag: 'table', className: 'winners__table', id: 'winners-table'});
   const winnersTh = createElement({tag: 'thead', className: 'winners__thead', id: 'winners-thead'});
@@ -21,7 +23,9 @@ export function winnersPage() {
   const winnersBody = createElement({tag: 'tbody', className: 'winners__tbody', id: 'winners-tbody'});
   winnersTable.append(winnersTh, winnersBody);
 
-  winners.append(winnersTitle, winnersTable);
+  const winnersFooterEl = await winnersFooter();
+
+  winners.append(winnersTitle, winnerPage, winnersTable, winnersFooterEl);
 
   return winners;
 }
