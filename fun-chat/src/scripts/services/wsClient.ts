@@ -3,9 +3,12 @@ export interface WSMessage {
   payload: Record<string, any>;
 }
 
+export type MessageHandler = (data: WSMessage) => void;
+
 export class WSClient {
   private socket: WebSocket | null = null;
   private url: string;
+  private handlers: MessageHandler[] = [];
 
   constructor(url: string) {
     this.url = url;
@@ -20,6 +23,7 @@ export class WSClient {
 
     this.socket.addEventListener('message', (event: MessageEvent) => {
       const data = JSON.parse(event.data);
+      this.handlers.forEach(h => h(data));
       console.log('Received:', data);
     });
 
@@ -32,6 +36,10 @@ export class WSClient {
     });
   }
 
+  onMessage(handler: MessageHandler): void {
+    this.handlers.push(handler);
+  }
+
   send(data: Record<string, any>): void {
     if (this.socket && this.socket.readyState === WebSocket.OPEN) {
       this.socket.send(JSON.stringify(data));
@@ -42,3 +50,6 @@ export class WSClient {
     this.socket?.close();
   }
 }
+
+export const wsClient = new WSClient('ws://localhost:4000');
+wsClient.connect();
