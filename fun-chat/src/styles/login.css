@@ -1,0 +1,31 @@
+.login {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: palevioletred;
+}
+
+.login__form {
+  width: 100%;
+  max-width: 500px;
+  margin: 10px;
+  padding: 5vw;
+  border-radius: 10px;
+  background: rgb(231, 145, 246);
+}
+
+.login__input {
+  width: 100%;
+  padding: 7px 15px;
+  border:  2px solid transparent;
+  border-bottom: 2px solid #8d028d;
+  margin-bottom: 20px;
+}
+
+.login__btn {
+  width: 200px;
+  color: #000;
+  background: linear-gradient(to bottom, palevioletred, #8d028d);
+}

@@ -21,6 +21,7 @@ img, picture, video, canvas, svg {
 }
 
 input, button, textarea, select {
+  display: block;
   font: inherit;
   color: inherit;
   background: inherit;
@@ -28,7 +29,7 @@ input, button, textarea, select {
 }
 
 input:focus {
-  outline: 3px solid green;
+  outline: 3px solid rgb(90, 1, 128);
   border: none;
 }
 

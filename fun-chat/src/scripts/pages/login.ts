@@ -5,7 +5,7 @@ export function loginPage() {
   const form = createElement({tag: 'form', className: 'login__form', id: 'login-form'});
   const nameInp = createElement({tag: 'input', className: 'login__input', id: 'login-name', attributes: {type: 'text'}});
   const passwordInp = createElement({tag: 'input', className: 'login__input', id: 'login-password', attributes: {type: 'password'}});
-  const loginBtn = createElement({tag: 'button', className: 'login__btn', id: 'login-btn'});
+  const loginBtn = createElement({tag: 'button', className: 'login__btn', id: 'login-btn', text: 'Login'});
 
   form.append(nameInp, passwordInp, loginBtn);
   login.append(form);
