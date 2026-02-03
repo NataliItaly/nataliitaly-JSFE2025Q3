@@ -13,15 +13,28 @@
   margin: 10px;
   padding: 5vw;
   border-radius: 10px;
-  background: rgb(231, 145, 246);
+  background: #e791f6;
+}
+
+.login__row {
+  margin-bottom: 20px;
 }
 
 .login__input {
   width: 100%;
   padding: 7px 15px;
+  background: #ebb4f5;
   border:  2px solid transparent;
   border-bottom: 2px solid #8d028d;
-  margin-bottom: 20px;
+}
+
+.login__input-error {
+  font-size: 14px;
+  color: red;
+}
+
+.login__input-error {
+  height: 16px;
 }
 
 .login__btn {

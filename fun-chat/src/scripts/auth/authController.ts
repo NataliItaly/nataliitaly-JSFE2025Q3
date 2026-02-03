@@ -1,5 +1,6 @@
 import { wsClient } from '../services/wsClient';
 import type { UserLoginRequest } from './authTypes';
+import { getIsAuthenticated, setIsAuthenticated } from '../states/authState';
 
 class AuthController {
   private lastLoginRequestId: string | null = null;
@@ -27,6 +28,7 @@ class AuthController {
 
     if (message.type === 'ERROR') {
       console.error(message.payload.error);
+      //uiEvents.emit('auth:error', message.payload.error);
       return;
     }
 
@@ -34,6 +36,11 @@ class AuthController {
       if (message.payload.user.isLogined) {
         console.log('Login success');
       }
+    }
+
+    if (message.type === 'USER_LOGIN' && message.payload.user.isLogined) {
+      setIsAuthenticated(true);
+      //navigateToMainPage(); ?
     }
   };
 }
