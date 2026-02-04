@@ -5,16 +5,13 @@ export interface User {
   isLogined: boolean;
 }
 
-let user: User = {
-  login:'',
-  isLogined: false
-};
+let user: User | null = null;
 
 export function getUser() {
   return user;
 }
 
-export function setUser(val: User) {
+export function setUser(val: User | null) {
   user = val;
   localStorage.setItem('currentUser', JSON.stringify(user));
 }

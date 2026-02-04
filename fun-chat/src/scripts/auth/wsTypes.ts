@@ -1,6 +1,8 @@
 export type WSMessageType =
   | 'USER_LOGIN'
   | 'USER_EXTERNAL_LOGIN'
+  | 'USER_LOGOUT'
+  | 'USER_EXTERNAL_LOGOUT'
   | 'ERROR';
 
 export interface WSBaseMessage<T extends WSMessageType, P, I = string | null> {
@@ -35,20 +37,33 @@ export type UserExternalLoginMessage = WSBaseMessage<
   null
 >;
 
+export type UserLogoutRequest = WSBaseMessage<
+  'USER_LOGOUT',
+  { user: LoginCredentials },
+  string
+>;
+
+export type UserExternalLogoutMessage = WSBaseMessage<
+  'USER_EXTERNAL_LOGOUT',
+  { user: AuthUser },
+  null
+>;
+
 export type ErrorMessage = WSBaseMessage<
   'ERROR',
   ErrorPayload,
   string
 >;
 
-export type WSMessage =
-  | UserLoginRequest
-  | UserExternalLoginMessage
-  | ErrorMessage;
-
 export type WSOutboundMessage =
-  | UserLoginRequest;
+  | UserLoginRequest
+  | UserLogoutRequest;
 
 export type WSInboundMessage =
   | UserExternalLoginMessage
+  | UserExternalLogoutMessage
   | ErrorMessage;
+
+export type WSMessage =
+  | WSInboundMessage
+  | WSOutboundMessage;
