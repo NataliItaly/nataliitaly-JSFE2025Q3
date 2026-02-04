@@ -1,0 +1,11 @@
+.main {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+}
+
+.users__block {
+  flex-grow: 1;
+}

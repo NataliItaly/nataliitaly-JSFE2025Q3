@@ -1,3 +1,6 @@
+import { setIsAuthenticated } from "../states/authState";
+import { setUser } from "../states/userState";
+
 export interface WSMessage {
   type: string;
   payload: Record<string, any>;
@@ -24,6 +27,8 @@ export class WSClient {
     this.socket.addEventListener('message', (event: MessageEvent) => {
       const data = JSON.parse(event.data);
       this.handlers.forEach(h => h(data));
+      setIsAuthenticated(true);
+      setUser(data);
       console.log('Received:', data);
     });
 
@@ -38,6 +43,10 @@ export class WSClient {
 
   onMessage(handler: MessageHandler): void {
     this.handlers.push(handler);
+  }
+
+  off(handler: MessageHandler): void {
+    this.handlers = this.handlers.filter(h => h !== handler);
   }
 
   send(data: Record<string, any>): void {
