@@ -1,6 +1,9 @@
 import { wsClient } from '../services/wsClient';
 import type { UserLoginRequest } from './authTypes';
 import { getIsAuthenticated, setIsAuthenticated } from '../states/authState';
+import { setUser } from '../states/userState';
+import { renderPage } from '../utils/renderPage';
+import { mainPage } from '../pages/mainPage';
 
 class AuthController {
   private lastLoginRequestId: string | null = null;
@@ -31,6 +34,10 @@ class AuthController {
 
         if (message.type === 'USER_LOGIN') {
           if (message.payload.user.isLogined) {
+            const userData = message.payload.user;
+            setUser(userData);
+            localStorage.setItem('currentUser', JSON.stringify(userData));
+            renderPage(mainPage());
             setIsAuthenticated(true);
             wsClient.off(handler);
             resolve();

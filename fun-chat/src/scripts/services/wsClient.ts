@@ -28,8 +28,8 @@ export class WSClient {
       const data = JSON.parse(event.data);
       this.handlers.forEach(h => h(data));
       setIsAuthenticated(true);
-      setUser(data);
-      console.log('Received:', data);
+      setUser(data.payload.user);
+      console.log('Received:', data.payload.user);
     });
 
     this.socket.addEventListener('close', () => {
