@@ -24,7 +24,6 @@ input, button, textarea, select {
   display: block;
   font: inherit;
   color: inherit;
-  background: inherit;
   border-radius: 5px;
 }
 

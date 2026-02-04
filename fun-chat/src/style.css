@@ -1,5 +1,7 @@
 @import "./styles/reset.css";
 @import "./styles/login.css";
+@import "./styles/header.css";
+@import "./styles/footer.css";
 
 :root {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
