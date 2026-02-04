@@ -1,12 +1,18 @@
 import { setIsAuthenticated } from "../states/authState";
 import { setUser } from "../states/userState";
+import type { WSOutboundMessage, WSInboundMessage } from "../auth/wsTypes";
 
 export interface WSMessage {
   type: string;
   payload: Record<string, any>;
 }
+export interface WSClient {
+  send(message: WSOutboundMessage): void;
+  onMessage(handler: MessageHandler): void;
+  off(handler: MessageHandler): void;
+}
 
-export type MessageHandler = (data: WSMessage) => void;
+export type MessageHandler = (message: WSInboundMessage) => void;
 
 export class WSClient {
   private socket: WebSocket | null = null;
