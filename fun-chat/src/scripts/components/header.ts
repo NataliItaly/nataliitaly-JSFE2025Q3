@@ -7,12 +7,12 @@ import { authController } from "../auth/authController";
 
 export function header() {
   const user = getUser();
-  console.log(user)  // null
+  //console.log(user)  // null
   if (!user) {
     return createElement({ tag: 'header', className: 'header' });
   }
   const header = createElement({tag: 'header', className: 'header', id: 'header'});
-  console.log('header', getUser());
+  //console.log('header', getUser());
   const headerName = createElement({tag: 'div', className: 'header__name', id: 'header-name', text: `Welcome ${user.login}` || ''});
   const logOutBtn = createElement({tag: 'button', className: 'header__btn', id: 'header-logout-btn', text: 'Logout'})
   header.append(headerName, logOutBtn);

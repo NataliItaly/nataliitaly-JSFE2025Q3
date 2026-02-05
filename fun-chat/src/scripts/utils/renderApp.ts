@@ -2,20 +2,19 @@ import { renderPage } from "./renderPage";
 import { getIsAuthenticated } from "../states/authState";
 import { mainPage } from "../pages/mainPage";
 import { loginPage } from "../pages/loginPage";
-import { loadUserFromStorage } from "../states/userState";
 
-export function renderApp() {
-  renderPage(
-    getIsAuthenticated()
-      ? mainPage()
-      : loginPage()
-  );
+export async function renderApp() {
+   try {
+    console.log('render app');
+
+    const page = getIsAuthenticated()
+      ? await mainPage()
+      : loginPage();
+
+    console.log('page resolved', page);
+
+    renderPage(page);
+  } catch (err) {
+    console.error('renderApp failed:', err);
+  }
 }
-
- /* const isAuth = loadUserFromStorage();
-  console.log('auth after load', getIsAuthenticated());
-  if (isAuth) {
-    renderPage(mainPage());
-  } else {
-    renderPage(loginPage())
-  } */

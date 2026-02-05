@@ -3,24 +3,32 @@ import { createElement } from './scripts/utils/createElements';
 import { loginPage } from './scripts/pages/loginPage';
 import { mainPage } from './scripts/pages/mainPage';
 import { renderPage } from './scripts/utils/renderPage';
-import { getIsAuthenticated } from './scripts/states/authState';
-import { loadUserFromStorage } from './scripts/states/userState';
+import { getIsAuthenticated, setIsAuthenticated } from './scripts/states/authState';
+import { loadUserFromStorage, setUser } from './scripts/states/userState';
 import { renderApp } from './scripts/utils/renderApp';
+import { wsClient } from './scripts/services/wsClient';
+import { authController } from './scripts/auth/authController';
 
 const APP = createElement({tag: 'div', className: 'app', id: 'app'});
 document.body.append(APP);
 
-loadUserFromStorage();
-console.log('auth after load', getIsAuthenticated());
-renderApp();
-/* if (isAuth) {
-  renderPage(mainPage());
-} else {
-  renderPage(loginPage())
-} */
-/* if (getIsAuthenticated()) {
-  renderPage(mainPageEl);
-} else {
-  renderPage(loginEl);
-} */
-//APP.append(loginEl, mainPageEl);
+async function initApp() {
+  await wsClient.connect();
+  const savedUser = await loadUserFromStorage();
+  console.log('auth after load', getIsAuthenticated());
+
+  if (savedUser && !getIsAuthenticated()) {
+    try {
+      await authController.login(savedUser.login, savedUser.password);
+    } catch(err) {
+      console.error('Failed to re-login:', err);
+      setIsAuthenticated(false);
+      setUser(null);
+    }
+  }
+
+  await renderApp();
+}
+
+await initApp();
+

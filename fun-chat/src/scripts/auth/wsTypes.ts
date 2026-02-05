@@ -3,7 +3,8 @@ export type WSMessageType =
   | 'USER_EXTERNAL_LOGIN'
   | 'USER_LOGOUT'
   | 'USER_EXTERNAL_LOGOUT'
-  | 'ERROR';
+  | 'ERROR'
+  | 'USER_ACTIVE';
 
 export interface WSBaseMessage<T extends WSMessageType, P, I = string | null> {
   id: I;
@@ -61,15 +62,25 @@ export type ErrorMessage = WSBaseMessage<
   string
 >;
 
+export interface UserActivePayload {
+  users: AuthUser[];
+}
+
+export type UserActiveRequest = WSBaseMessage<'USER_ACTIVE', null, string>;
+
+export type UserActiveMessage = WSBaseMessage<'USER_ACTIVE', UserActivePayload, string>;
+
 export type WSOutboundMessage =
   | UserLoginRequest
-  | UserLogoutRequest;
+  | UserLogoutRequest
+  | UserActiveRequest;
 
 export type WSInboundMessage =
   | UserLoginMessage
   | UserExternalLoginMessage
   | UserExternalLogoutMessage
-  | ErrorMessage;
+  | ErrorMessage
+  | UserActiveMessage;
 
 export type WSMessage =
   | WSInboundMessage
