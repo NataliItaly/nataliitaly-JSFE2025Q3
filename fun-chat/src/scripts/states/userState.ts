@@ -1,3 +1,6 @@
+import { loginPage } from "../pages/loginPage";
+import { mainPage } from "../pages/mainPage";
+import { renderPage } from "../utils/renderPage";
 import { setIsAuthenticated } from "./authState";
 
 export interface User {
@@ -13,23 +16,29 @@ export function getUser() {
 
 export function setUser(val: User | null) {
   user = val;
-  localStorage.setItem('currentUser', JSON.stringify(user));
+  if (val) {
+    localStorage.setItem('currentUser', JSON.stringify(val));
+  } else {
+    localStorage.removeItem('currentUser');
+  }
 }
 
-export function loadUserFromStorage() {
+export function loadUserFromStorage(): void {
   const saved = localStorage.getItem('currentUser');
   console.log('storage', saved)
   if (!saved) {
+    setUser(null);
     setIsAuthenticated(false);
     return;
   }
   try {
     const savedUser: User = JSON.parse(saved);
-    setIsAuthenticated(savedUser.isLogined);
-    console.log(savedUser)
     setUser(savedUser)
+    setIsAuthenticated(savedUser.isLogined);
   } catch(err) {
-    console.error('failed to parse user from storage');
+    console.error('Failed to parse user from storage', err);
+    localStorage.removeItem('currentUser');
+    setUser(null);
     setIsAuthenticated(false);
   }
 }

@@ -25,6 +25,12 @@ export interface ErrorPayload {
   error: string;
 }
 
+export type UserLoginMessage = WSBaseMessage<
+  'USER_LOGIN',
+  { user: AuthUser },
+  string
+>;
+
 export type UserLoginRequest = WSBaseMessage<
   'USER_LOGIN',
   { user: LoginCredentials },
@@ -60,6 +66,7 @@ export type WSOutboundMessage =
   | UserLogoutRequest;
 
 export type WSInboundMessage =
+  | UserLoginMessage
   | UserExternalLoginMessage
   | UserExternalLogoutMessage
   | ErrorMessage;

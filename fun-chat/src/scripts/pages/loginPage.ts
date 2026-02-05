@@ -48,10 +48,11 @@ export function loginPage() {
     }
 
     authController.login(nameValue, passwordValue)
-    .then(() => {
+    /* .then(() => {
       renderPage(mainPage());
-    })
+    }) */
     .catch((err: Error) => {
+      //renderPage(mainPage())
       console.error(err.message);
     })
   });

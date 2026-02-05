@@ -7,9 +7,9 @@ import { authController } from "../auth/authController";
 
 export function header() {
   const user = getUser();
+  console.log(user)  // null
   if (!user) {
-    //throw new Error('Header rendered without authorized user');
-    return;
+    return createElement({ tag: 'header', className: 'header' });
   }
   const header = createElement({tag: 'header', className: 'header', id: 'header'});
   console.log('header', getUser());
@@ -20,7 +20,7 @@ export function header() {
   logOutBtn.addEventListener('click', async function() {
     try {
       await authController.logout()
-      setUser({login: '', isLogined: false});
+      //setUser({login: '', isLogined: false});
       setIsAuthenticated(false);
       localStorage.removeItem('currentUser');
       renderPage(loginPage());

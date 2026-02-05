@@ -5,6 +5,7 @@ import { setUser } from '../states/userState';
 import { renderPage } from '../utils/renderPage';
 import { mainPage } from '../pages/mainPage';
 import  {loginPage} from "../pages/loginPage";
+import { renderApp } from '../utils/renderApp';
 
 
 class AuthController {
@@ -24,23 +25,31 @@ class AuthController {
       };
 
       const handler = (message: WSInboundMessage) => {
+        console.log('message type', message.type)
         if (message.type === 'ERROR' && message.id === requestId) {
           wsClient.off(handler);
           reject(new Error(message.payload.error || 'Login error'));
           return;
         }
 
-        if (message.type === 'USER_EXTERNAL_LOGIN' &&
+        if (message.type === 'USER_LOGIN' &&
+          message.id === requestId &&
           message.payload.user.login === login &&
           message.payload.user.isLogined === true) {
           const userData = message.payload.user;
           setUser(userData);
-          localStorage.setItem('currentUser', JSON.stringify(userData));
-          renderPage(mainPage());
           setIsAuthenticated(true);
+          console.log('auth right after set', getIsAuthenticated()); // 👈
+
+          localStorage.setItem('currentUser', JSON.stringify(userData));
+          renderApp();
 
           wsClient.off(handler);
           resolve();
+        }
+
+        if (message.type === 'USER_EXTERNAL_LOGIN') {
+          console.log('Другой пользователь вошёл', message.payload.user.login);
         }
       };
         wsClient.onMessage(handler);
@@ -73,11 +82,12 @@ class AuthController {
 
         if (message.type === 'USER_EXTERNAL_LOGOUT' &&
           message.payload.user.login === login &&
-          message.payload.user.isLogined === true) {
+          message.payload.user.isLogined === false) {
           setUser(null);
           localStorage.removeItem('currentUser');
-          renderPage(loginPage());
+          //renderPage(loginPage());
           setIsAuthenticated(false);
+          renderApp();
 
           wsClient.off(handler);
           resolve();
