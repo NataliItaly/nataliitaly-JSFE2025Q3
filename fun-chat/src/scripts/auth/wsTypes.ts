@@ -20,6 +20,7 @@ export interface LoginCredentials {
 export interface AuthUser {
   login: string;
   isLogined: boolean;
+  password: string;
 }
 
 export interface ErrorPayload {
@@ -50,6 +51,12 @@ export type UserLogoutRequest = WSBaseMessage<
   string
 >;
 
+export type UserLogoutMessage = WSBaseMessage<
+  'USER_LOGOUT',
+  {user: LoginCredentials},
+  string
+>
+
 export type UserExternalLogoutMessage = WSBaseMessage<
   'USER_EXTERNAL_LOGOUT',
   { user: AuthUser },
@@ -78,6 +85,7 @@ export type WSOutboundMessage =
 export type WSInboundMessage =
   | UserLoginMessage
   | UserExternalLoginMessage
+  | UserLogoutMessage
   | UserExternalLogoutMessage
   | ErrorMessage
   | UserActiveMessage;

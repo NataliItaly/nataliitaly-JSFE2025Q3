@@ -27,7 +27,6 @@ export function setUser(val: User | null) {
 
 export async function loadUserFromStorage(): Promise<User | null> {
   const saved = localStorage.getItem('currentUser');
-  //console.log('storage', saved)
   if (!saved) {
     setUser(null);
     setIsAuthenticated(false);

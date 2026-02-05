@@ -39,7 +39,7 @@ class AuthController {
           const userData = message.payload.user;
           setUser(userData);
           setIsAuthenticated(true);
-          console.log('auth right after set', getIsAuthenticated()); // 👈
+          console.log('auth right after set', getIsAuthenticated());
 
           localStorage.setItem('currentUser', JSON.stringify(userData));
           renderApp();
@@ -49,7 +49,7 @@ class AuthController {
         }
 
         if (message.type === 'USER_EXTERNAL_LOGIN') {
-          console.log('Другой пользователь вошёл', message.payload.user.login);
+          console.log('Another user login', message.payload.user.login);
         }
       };
         wsClient.onMessage(handler);
@@ -80,12 +80,10 @@ class AuthController {
           return;
         }
 
-        if (message.type === 'USER_EXTERNAL_LOGOUT' &&
-          message.payload.user.login === login &&
-          message.payload.user.isLogined === false) {
+        if (message.type === 'USER_LOGOUT' &&
+          message.payload.user.login === login) {  // && message.payload.user.isLogined === false
           setUser(null);
           localStorage.removeItem('currentUser');
-          //renderPage(loginPage());
           setIsAuthenticated(false);
           renderApp();
 
