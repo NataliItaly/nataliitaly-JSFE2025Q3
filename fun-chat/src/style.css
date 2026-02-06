@@ -3,6 +3,7 @@
 @import "./styles/header.css";
 @import "./styles/footer.css";
 @import "./styles/main.css";
+@import "./styles/users.css";
 
 :root {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;

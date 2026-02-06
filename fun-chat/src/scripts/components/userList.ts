@@ -1,15 +1,16 @@
 import { createElement } from "../utils/createElements";
 import { user } from "./user";
-import { fetchActiveUsers } from "../auth/fetchActiveUsers";
+import { type ActiveUser, mockUsers, fetchActiveUsers } from "../auth/fetchActiveUsers";
 
 export async function userList(): Promise<HTMLUListElement> {
   const userList = createElement({tag: 'ul', className: 'user-list', id: 'user-list'});
 
   try {
-    const users = await fetchActiveUsers();
+    const users: ActiveUser[] = await fetchActiveUsers();
+    const finalUsers = [...mockUsers, ...users]
     console.log('users', users)
-    users.forEach(u => {
-      const userEl = user();
+    finalUsers.forEach(u => {
+      const userEl = user(u);
       userList.append(userEl);
     });
   } catch(err) {
