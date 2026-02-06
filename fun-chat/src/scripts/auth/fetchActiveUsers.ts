@@ -3,12 +3,6 @@ import type { AuthUser, UserActiveRequest, WSInboundMessage } from "./wsTypes";
 import { getUser } from "../states/userState";
 import { type ActiveUser, setActiveUsers } from "../states/activeUsersState";
 
-
-export const mockUsers: ActiveUser[] = [
-  { login: 'Alice', isOnline: true, unread: 2 },
-  { login: 'Bob', isOnline: false, unread: 0 },
-];
-
 export async function fetchActiveUsers(): Promise<ActiveUser[]> {
   await wsClient.connect();
   return new Promise((resolve, reject) => {

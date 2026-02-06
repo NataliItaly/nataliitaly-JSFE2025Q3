@@ -7,7 +7,9 @@ export async function mainPage() {
   const main = createElement({tag: 'main', className: 'main', id: 'main'});
   const headerEl = header();
   const footerEl = footer();
+  const mainBlock = createElement({tag: 'div', className: 'chat', id: 'chat'});
   const usersBlockEl = await usersBlock();
+  mainBlock.append(usersBlockEl);
 
   main.append(headerEl, usersBlockEl, footerEl);
 

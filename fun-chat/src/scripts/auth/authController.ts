@@ -1,11 +1,9 @@
 import { wsClient } from '../services/wsClient';
-import type { WSMessageType, WSBaseMessage, LoginCredentials, AuthUser, ErrorPayload, UserLoginRequest, UserLogoutRequest, UserExternalLoginMessage, ErrorMessage, WSMessage, WSOutboundMessage, WSInboundMessage } from './wsTypes';
+import type { LoginCredentials, UserLoginRequest, UserLogoutRequest, WSInboundMessage } from './wsTypes';
 import { getIsAuthenticated, setIsAuthenticated } from '../states/authState';
-import { setUser } from '../states/userState';
-import { renderPage } from '../utils/renderPage';
-import { mainPage } from '../pages/mainPage';
-import  {loginPage} from "../pages/loginPage";
+import { type User, setUser } from '../states/userState';
 import { renderApp } from '../utils/renderApp';
+import { setUsers, getUsers } from '../states/usersState';
 
 
 class AuthController {
@@ -34,10 +32,28 @@ class AuthController {
 
         if (message.type === 'USER_LOGIN' &&
           message.id === requestId &&
-          message.payload.user.login === login &&
-          message.payload.user.isLogined === true) {
+          message.payload.user.login === login) {
           const userData = message.payload.user;
-          setUser(userData);
+          const users = getUsers();
+
+          let user = users.find(u => u.login === login && u.password === password);
+          if (!user) {
+            /* user = {
+              id: crypto.randomUUID(),
+              login,
+              password,
+              isLogined: true,
+              messages: []
+            }; */
+            user = {
+              id: crypto.randomUUID(),
+              ...userData,
+              messages: []
+            }
+            users.push(user);
+          }
+          sessionStorage.setItem('currentUserId', user.id);
+          setUser(user);
           setIsAuthenticated(true);
           console.log('auth right after set', getIsAuthenticated());
 

@@ -20,6 +20,11 @@
   height: 16px;
 }
 
+.users__info {
+  display: flex;
+  gap: 20px;
+}
+
 .user-list {
 
 }
@@ -28,7 +33,13 @@
   display: flex;
   align-items: center;
   gap: 30px;
-  margin-bottom: 20px;
+  padding: 20px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.user-item:hover {
+  background: #fff;
 }
 
 .user-item__avatar {
