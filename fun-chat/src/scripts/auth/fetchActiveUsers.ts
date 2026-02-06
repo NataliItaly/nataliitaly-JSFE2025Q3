@@ -1,12 +1,8 @@
 import { wsClient } from "../services/wsClient";
 import type { AuthUser, UserActiveRequest, WSInboundMessage } from "./wsTypes";
 import { getUser } from "../states/userState";
+import { type ActiveUser, setActiveUsers } from "../states/activeUsersState";
 
-export interface ActiveUser {
-  login: string;
-  isOnline: boolean;
-  unread: number;
-}
 
 export const mockUsers: ActiveUser[] = [
   { login: 'Alice', isOnline: true, unread: 2 },
@@ -38,6 +34,7 @@ export async function fetchActiveUsers(): Promise<ActiveUser[]> {
           isOnline: true,
           unread: 0
         }));
+
         resolve(users);
       }
     }

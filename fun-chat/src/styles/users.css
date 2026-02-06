@@ -1,7 +1,23 @@
-.users {}
+.users__header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
 
 .users__input {
-  margin-bottom: 30px;
+  width: 300px;
+  max-width: 90%;
+  padding: 7px 15px;
+  background: #fff;
+  border:  2px solid transparent;
+  border-bottom: 2px solid #8d028d;
+  margin-bottom: 10px;
+}
+
+.users__search-result {
+  height: 16px;
 }
 
 .user-list {

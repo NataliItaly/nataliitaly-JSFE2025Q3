@@ -1,5 +1,5 @@
 import { createElement } from "../utils/createElements";
-import type { ActiveUser } from "../auth/fetchActiveUsers";
+import type { ActiveUser } from "../states/activeUsersState";
 
 export function user(actUser: ActiveUser) {
   const user = createElement({tag: 'li', className: 'user-item', id: 'user'});

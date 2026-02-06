@@ -6,5 +6,8 @@
 }
 
 .header__btn {
+  width: 200px;
+  color: #000;
+  background: linear-gradient(to bottom, palevioletred, #8d028d);
   margin-right: 0;
 }
