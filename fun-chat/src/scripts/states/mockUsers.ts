@@ -14,7 +14,7 @@ import type { User } from "./userState";
   senderId: string;
   receiverId: string;
   text: string;
-  timestamp: number;
+  timestamp: Date;
   isRead: boolean;
   isEdited?: boolean;
 }
@@ -29,7 +29,7 @@ export const  mockUsers: User[] = [
       senderId: id2,
       receiverId: id1,
       text: 'Hello',
-      timestamp: new Date().getMilliseconds(),
+      timestamp: new Date(2026, 1, 7, 19, 5),
       isRead: false,
       isEdited: false,
     },
@@ -38,29 +38,29 @@ export const  mockUsers: User[] = [
       senderId: id1,
       receiverId: id2,
       text: 'Hi, how are you?',
-      timestamp: new Date().getMilliseconds(),
+      timestamp: new Date(2026, 1, 7, 19, 22),
       isRead: false,
       isEdited: false,
     }
   ] },
   { id: id2, login: 'Bob', password: 'qwerty456', isLogined: false, messages: [
-    {
+     {
       id: crypto.randomUUID(),
-      senderId: id1,
-      receiverId: id2,
-      text: 'Hi, how are you?',
-      timestamp: new Date().getMilliseconds(),
+      senderId: id2,
+      receiverId: id1,
+      text: 'Hello',
+      timestamp: new Date(2026, 1, 7, 19, 5),
       isRead: false,
       isEdited: false,
     },
     {
       id: crypto.randomUUID(),
-      senderId: id2,
-      receiverId: id1,
-      text: 'Hello',
-      timestamp: new Date().getMilliseconds(),
+      senderId: id1,
+      receiverId: id2,
+      text: 'Hi, how are you?',
+      timestamp: new Date(2026, 1, 7, 19, 22),
       isRead: false,
       isEdited: false,
-    }
+    },
   ]},
 ];

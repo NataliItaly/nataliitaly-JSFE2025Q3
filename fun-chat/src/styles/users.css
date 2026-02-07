@@ -22,13 +22,13 @@
 
 .users__info {
   height: 250px;
-  overflow-y: scroll;
   display: flex;
   gap: 20px;
 }
 
 .user-list {
   max-width: 300px;
+  overflow-y: scroll;
 }
 
 .user-item {
