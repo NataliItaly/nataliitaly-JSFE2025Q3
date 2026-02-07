@@ -20,6 +20,7 @@ export class WSClient {
   private url: string;
   private handlers: MessageHandler[] = [];
   private connectedPromise: Promise<void> | null = null;
+  private isConnected = false;
 
   constructor(url: string) {
     this.url = url;
@@ -33,6 +34,7 @@ export class WSClient {
 
       this.socket.addEventListener('open', () => {
         console.log('Connected to server');
+        this.isConnected = true;
         resolve();
       });
 
@@ -44,6 +46,7 @@ export class WSClient {
 
       this.socket.addEventListener('close', () => {
         console.log('Disconnected from server');
+        this.isConnected = false;
       });
 
       this.socket.addEventListener('error', (err) => {
@@ -64,9 +67,12 @@ export class WSClient {
   }
 
   send(data: Record<string, any>): void {
-    if (this.socket && this.socket.readyState === WebSocket.OPEN) {
+    /* if (this.socket && this.socket.readyState === WebSocket.OPEN) {
       this.socket.send(JSON.stringify(data));
-    } else {
+    } */
+    if (this.isConnected) {
+    this.socket?.send(JSON.stringify(data));
+  } else {
       console.warn('WebSocket not open yet, cannot send message');
     }
   }
