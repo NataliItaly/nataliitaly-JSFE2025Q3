@@ -32,6 +32,15 @@ export const  mockUsers: User[] = [
       timestamp: new Date().getMilliseconds(),
       isRead: false,
       isEdited: false,
+    },
+    {
+      id: crypto.randomUUID(),
+      senderId: id1,
+      receiverId: id2,
+      text: 'Hi, how are you?',
+      timestamp: new Date().getMilliseconds(),
+      isRead: false,
+      isEdited: false,
     }
   ] },
   { id: id2, login: 'Bob', password: 'qwerty456', isLogined: false, messages: [
@@ -43,6 +52,15 @@ export const  mockUsers: User[] = [
       timestamp: new Date().getMilliseconds(),
       isRead: false,
       isEdited: false,
+    },
+    {
+      id: crypto.randomUUID(),
+      senderId: id2,
+      receiverId: id1,
+      text: 'Hello',
+      timestamp: new Date().getMilliseconds(),
+      isRead: false,
+      isEdited: false,
     }
-  ] },
+  ]},
 ];
