@@ -4,7 +4,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background: palevioletred;
+  background: #e6c4cf;
 }
 
 .login__form {
@@ -37,8 +37,6 @@
   height: 16px;
 }
 
-.login__btn {
-  width: 200px;
-  color: #000;
-  background: linear-gradient(to bottom, palevioletred, #8d028d);
+.login__btn::after {
+  content: 'Login';
 }

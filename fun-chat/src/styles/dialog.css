@@ -1,5 +1,7 @@
 .dialog {
   flex: 1 1 300px;
+  height: 100%;
+  overflow: auto;
 }
 
 .dialog__header {
@@ -28,7 +30,7 @@
 }
 
 .dialog__messages {
-  height: 100%;
+  height: calc(100% - 50px);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -37,5 +39,5 @@
   padding: 10px;
   border-bottom-left-radius: 10px;
   border-bottom-right-radius: 10px;
-  overflow-y: scroll;
+  overflow-y: auto;
 }

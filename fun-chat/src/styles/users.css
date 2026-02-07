@@ -13,7 +13,6 @@
   background: #fff;
   border:  2px solid transparent;
   border-bottom: 2px solid #8d028d;
-  margin-bottom: 10px;
 }
 
 .users__search-result {
@@ -28,20 +27,23 @@
 
 .user-list {
   max-width: 300px;
-  overflow-y: scroll;
+  min-width: 280px;
+  overflow-y: auto;
+  background: #faf8fb;
+  border-radius: 10px;
 }
 
 .user-item {
   display: flex;
   align-items: center;
-  gap: 30px;
+  gap: 5px;
   padding: 20px;
   border-radius: 10px;
   cursor: pointer;
 }
 
 .user-item:hover {
-  background: #fff;
+  background: #ffffff;
 }
 
 .user-item__avatar {
@@ -55,6 +57,6 @@
 }
 
 .user-item__online {
-  font-size: 14px;
+  font-size: 10px;
   text-transform: lowercase;
 }
