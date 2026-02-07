@@ -38,13 +38,6 @@ class AuthController {
 
           let user = users.find(u => u.login === login && u.password === password);
           if (!user) {
-            /* user = {
-              id: crypto.randomUUID(),
-              login,
-              password,
-              isLogined: true,
-              messages: []
-            }; */
             user = {
               id: crypto.randomUUID(),
               ...userData,

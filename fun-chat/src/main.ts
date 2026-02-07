@@ -17,7 +17,7 @@ async function initApp() {
   const savedUser = await loadUserFromStorage();
   console.log('auth after load', getIsAuthenticated());
 
-  if (savedUser && !getIsAuthenticated()) {
+  /* if (savedUser && !getIsAuthenticated()) {
     try {
       await authController.login(savedUser.login, savedUser.password);
     } catch(err) {
@@ -25,7 +25,7 @@ async function initApp() {
       setIsAuthenticated(false);
       setUser(null);
     }
-  }
+  } */
 
   await renderApp();
 }

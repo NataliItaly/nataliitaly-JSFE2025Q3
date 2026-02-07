@@ -13,15 +13,16 @@ export function user(user: User): HTMLLIElement {
   userEl.append(avatar, userName, userOnline, userUnreadMes);
 
   userEl.addEventListener('click', function() {
-    const usersInfo = document.getElementById('users-info') as HTMLElement | null;
-    if (usersInfo) {
-    const prevDialog = usersInfo.querySelector('.dialog') as HTMLElement | null;
+    const usersInfo = document.querySelector<HTMLElement>('#users-info');
+    if (!usersInfo) {
+      throw new Error('Usersinfo element was not found');
+    }
+    const prevDialog = usersInfo.querySelector<HTMLElement>('.dialog');
     if (prevDialog) {
       prevDialog.remove();
     }
     const dialogEl = dialog(user);
-      usersInfo.append(dialogEl);
-    }
+    usersInfo.append(dialogEl);
   });
   return userEl;
 }

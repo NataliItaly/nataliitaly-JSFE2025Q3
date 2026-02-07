@@ -22,14 +22,15 @@ export async function usersBlock(): Promise<HTMLElement> {
     } else {
       searchResult.textContent = `Found ${filteredUsers.length} users`;
 
-      const userListEl = document.getElementById('user-list') as HTMLUListElement | null;
-      if (userListEl) {
-        userListEl.innerHTML = '';
-        filteredUsers.forEach(u => {
-          const userEl = user(u);
-          userListEl.append(userEl);
-        });
+      const userListEl = document.querySelector<HTMLUListElement>('#user-list');
+      if (!userListEl) {
+        throw new Error('User list was not found');
       }
+      userListEl.innerHTML = '';
+      filteredUsers.forEach(u => {
+        const userEl = user(u);
+        userListEl.append(userEl);
+      });
     }
   });
 

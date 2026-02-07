@@ -26,10 +26,11 @@ export function loginPage() {
 
   [nameInp, passwordInp].forEach(inp => {
     inp.addEventListener('input', function() {
-      const errMessage = inp.nextSibling as HTMLElement | null;
-      if (errMessage) {
-        errMessage.textContent = '';
+      const errMessage = inp.nextSibling;
+      if (!errMessage) {
+        throw new Error('Error message element info was not found');
       }
+      errMessage.textContent = '';
     });
   })
 
