@@ -14,6 +14,10 @@
   text-align: right;
 }
 
+.message_unread {
+  background: rgb(173, 98, 173);
+}
+
 .message__time {
   position: absolute;
   right: 10px;

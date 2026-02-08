@@ -1,6 +1,7 @@
 import { createElement } from "../utils/createElements";
 import { type Message, message } from "./message";
-import type { User } from "../states/userState";
+import { getUser, type User } from "../states/userState";
+import { getUsers, setUsers } from "../states/usersState";
 
 export function dialog(user: User): HTMLElement {
   const dialog = createElement({tag: 'div', className: 'dialog', id: `dialog-${user.id}`});
@@ -16,13 +17,23 @@ export function dialog(user: User): HTMLElement {
   const messagesList = createElement({tag: 'ul', className: 'dialog__messages', id: 'dialog-messages'});
   dialogMain.append(messagesList);
 
-  user.messages.forEach(mes => {
-    console.log(mes)
-    const mesEl = message(mes, user.id);
-    messagesList.append(mesEl);
-  });
+  const form = createElement({tag: 'form', className: 'dialog__form'});
+  const input = createElement({tag: 'input', className: 'dialog__input'});
+  const formBtn = createElement({tag: 'button', className: 'dialog__send-btn'});
+  form.append(input, formBtn);
 
-  dialog.append(dialogHeader, dialogMain);
+  if (user.messages.length > 0) {
+    user.messages.forEach(mes => {
+      console.log('mes', mes)
+      const mesEl = message(mes);
+      messagesList.append(mesEl);
+    });
+  } else {
+    const emptyMes = createElement({tag: 'p', className: 'message_empty', text: `This is beginning of your dialog with ${user.login}`});
+    messagesList.append(emptyMes)
+  }
+
+  dialog.append(dialogHeader, dialogMain, form);
 
   backBtn.addEventListener('click', function(e: Event) {
     const el = e.target as HTMLElement;
@@ -30,5 +41,41 @@ export function dialog(user: User): HTMLElement {
     if (!currentDialog) return;
     currentDialog.remove();
   });
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const messageText = form.querySelector('input')?.value.trim();
+    if (!messageText) return;
+
+    const currentUser = getUser();
+    if (!currentUser) return;
+
+    const newMessage: Message = {
+      id: crypto.randomUUID(),
+      senderId: currentUser.id,
+      receiverId: user.id,
+      text: messageText,
+      timestamp: new Date(),
+      isRead: false,
+      isEdited: false,
+    }
+
+    const users = getUsers();
+    const sender = users.find(u => u.id === currentUser.id);
+    const receiver = users.find(u => u.id === user.id);
+    if (!sender || !receiver) return;
+    sender.messages.push(newMessage);
+    receiver.messages.push(newMessage);
+    setUsers(users);
+
+    messagesList.innerHTML = '';
+    user.messages.forEach(mes => {
+      const mesEl = message(mes);
+      messagesList.append(mesEl);
+    });
+
+    form.querySelector('input')!.value = '';
+  });
+
   return dialog
 }

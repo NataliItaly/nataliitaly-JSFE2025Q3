@@ -1,5 +1,6 @@
 import { createElement } from "../utils/createElements";
 import { createTimeString } from "../utils/createTimeString";
+import { getUser } from "../states/userState";
 
 export interface Message {
   id: string;
@@ -11,12 +12,14 @@ export interface Message {
   isEdited?: boolean;
 }
 
-export function message(mes: Message, id: string): HTMLLIElement {
+export function message(mes: Message): HTMLLIElement {
   const message = createElement({tag: 'li', className: 'message', id: `message-${mes.id}`, text: mes.text});
   const messageTime = createElement({tag: 'span', className: 'message__time', id: `time-${mes.id}`, text: createTimeString(mes.timestamp)});
 
   message.append(messageTime);
-  if (mes.senderId === id) {
+
+  const currentUser = getUser();
+  if (currentUser && mes.senderId === currentUser.id) {
     message.classList.add('message_yours');
   }
   return message;

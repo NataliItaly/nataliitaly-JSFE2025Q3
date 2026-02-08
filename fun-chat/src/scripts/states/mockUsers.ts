@@ -21,6 +21,10 @@ import type { User } from "./userState";
  */
 const id1 = crypto.randomUUID();
 const id2 = crypto.randomUUID();
+const id3 = crypto.randomUUID();
+const id4 = crypto.randomUUID();
+const id5 = crypto.randomUUID();
+
 
 export const  mockUsers: User[] = [
   { id: id1, login: 'Alice', password: 'qwerty123', isLogined: true, messages: [
@@ -99,4 +103,12 @@ export const  mockUsers: User[] = [
       isEdited: false,
     }
   ]},
+  /* {
+    id: id3, login: 'Alice', password: 'qwerty123', isLogined: true, messages: []
+  }, {
+    id: id4, login: 'Alice', password: 'qwerty123', isLogined: true, messages: []
+  },
+  {
+    id: id5, login: 'Alice', password: 'qwerty123', isLogined: true, messages: []
+  } */
 ];

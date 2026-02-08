@@ -20,7 +20,7 @@
 }
 
 .users__info {
-  height: 250px;
+  height: 256px;
   display: flex;
   gap: 20px;
   position: relative;

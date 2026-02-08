@@ -3,14 +3,18 @@ import { user } from "./user";
 import { fetchActiveUsers } from "../auth/fetchActiveUsers";
 import { type ActiveUser, getActiveUsers, setActiveUsers } from "../states/activeUsersState";
 import { getUsers } from "../states/usersState";
+import { getUser } from "../states/userState";
 
 export async function userList(): Promise<HTMLUListElement> {
   const userList = createElement({tag: 'ul', className: 'user-list', id: 'user-list'});
 
   const users = getUsers();
+  const currentUser = getUser();
   users.forEach(u => {
-    const userEl = user(u);
-    userList.append(userEl);
+    if (currentUser && u.id !== currentUser.id) {
+      const userEl = user(u);
+      userList.append(userEl);
+    }
   });
 
   /* try {
