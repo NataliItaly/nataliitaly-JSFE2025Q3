@@ -3,6 +3,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 30px;
 }
 
 .header__btn {
@@ -11,4 +12,17 @@
 
 .header__btn::after {
   content: 'Logout';
+}
+
+@media (max-width: 400px) {
+  .header {
+    flex-direction: column;
+    justify-content: end;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .header__name {
+    margin-left: auto;
+  }
 }

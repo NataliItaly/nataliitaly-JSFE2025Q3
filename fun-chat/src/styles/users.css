@@ -23,6 +23,7 @@
   height: 250px;
   display: flex;
   gap: 20px;
+  position: relative;
 }
 
 .user-list {
@@ -59,4 +60,13 @@
 .user-item__online {
   font-size: 10px;
   text-transform: lowercase;
+}
+
+
+@media (max-width: 620px) {
+  .users__info,
+  .user-list {
+    max-width: 100%;
+    min-width: 100%;
+  }
 }
