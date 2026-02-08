@@ -1,3 +1,7 @@
+.users {
+  flex-grow: 1;
+}
+
 .users__header {
   display: flex;
   align-items: center;

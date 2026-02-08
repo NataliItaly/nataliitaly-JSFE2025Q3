@@ -8,14 +8,23 @@ import { loadUserFromStorage, setUser } from './scripts/states/userState';
 import { renderApp } from './scripts/utils/renderApp';
 import { wsClient } from './scripts/services/wsClient';
 import { authController } from './scripts/auth/authController';
+import { subscribe } from './scripts/states/stateListeners';
 
 const APP = createElement({tag: 'div', className: 'app', id: 'app'});
 document.body.append(APP);
 
 async function initApp() {
+  subscribe(renderApp);
+
   await wsClient.connect();
-  const savedUser = await loadUserFromStorage();
-  console.log('auth after load', getIsAuthenticated());
+
+  await renderApp();
+}
+
+await initApp();
+
+//const savedUser = await loadUserFromStorage();
+  //console.log('auth after load', getIsAuthenticated());
 
   /* if (savedUser && !getIsAuthenticated()) {
     try {
@@ -26,9 +35,4 @@ async function initApp() {
       setUser(null);
     }
   } */
-
-  await renderApp();
-}
-
-await initApp();
 

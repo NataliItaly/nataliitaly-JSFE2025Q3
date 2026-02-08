@@ -4,6 +4,7 @@ import { getIsAuthenticated, setIsAuthenticated } from '../states/authState';
 import { type User, setUser } from '../states/userState';
 import { renderApp } from '../utils/renderApp';
 import { setUsers, getUsers } from '../states/usersState';
+import { authUserToUser } from '../utils/userMapper';
 
 
 class AuthController {
@@ -47,22 +48,29 @@ class AuthController {
           }
           sessionStorage.setItem('currentUserId', user.id);
           setUser(user);
+          setUsers(users);
           setIsAuthenticated(true);
           console.log('auth right after set', getIsAuthenticated());
 
           localStorage.setItem('currentUser', JSON.stringify(userData));
-          renderApp();
+          //renderApp();
 
           wsClient.off(handler);
           resolve();
         }
 
         if (message.type === 'USER_EXTERNAL_LOGIN') {
+          const users = getUsers();
+          if (!users.some(u => u.login === message.payload.user.login)) {
+            const user = authUserToUser(message.payload.user);
+            setUsers([...users, user]);
+          }
           console.log('Another user login', message.payload.user.login);
         }
       };
-        wsClient.onMessage(handler);
-        wsClient.send(request);
+
+      wsClient.onMessage(handler);
+      wsClient.send(request);
       });
   };
 
@@ -94,7 +102,7 @@ class AuthController {
           setUser(null);
           localStorage.removeItem('currentUser');
           setIsAuthenticated(false);
-          renderApp();
+          //renderApp();
 
           wsClient.off(handler);
           resolve();

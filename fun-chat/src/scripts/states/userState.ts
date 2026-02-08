@@ -1,6 +1,7 @@
 import { authController } from "../auth/authController";
 import { setIsAuthenticated } from "./authState";
 import type { Message } from "../components/message";
+import { notify } from './stateListeners';
 
 export interface User {
   id: string;
@@ -23,6 +24,7 @@ export function setUser(val: User | null) {
   } else {
     localStorage.removeItem('currentUser');
   }
+  notify();
 }
 
 export async function loadUserFromStorage(): Promise<User | null> {

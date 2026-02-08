@@ -23,10 +23,16 @@ export function dialog(user: User): HTMLElement {
   form.append(input, formBtn);
 
   if (user.messages.length > 0) {
+    const currentUser = getUser();
+    if (!currentUser) {
+      throw new Error('Current user is not find');
+    }
     user.messages.forEach(mes => {
-      console.log('mes', mes)
-      const mesEl = message(mes);
-      messagesList.append(mesEl);
+      if ( (mes.receiverId === user.id && mes.senderId === currentUser.id) || (mes.senderId === user.id && mes.receiverId === currentUser.id)) {
+        console.log('mes', mes)
+        const mesEl = message(mes);
+        messagesList.append(mesEl);
+      }
     });
   } else {
     const emptyMes = createElement({tag: 'p', className: 'message_empty', text: `This is beginning of your dialog with ${user.login}`});
@@ -70,8 +76,10 @@ export function dialog(user: User): HTMLElement {
 
     messagesList.innerHTML = '';
     user.messages.forEach(mes => {
-      const mesEl = message(mes);
-      messagesList.append(mesEl);
+      if ( (mes.receiverId === user.id && mes.senderId === currentUser.id) || (mes.senderId === user.id && mes.receiverId === currentUser.id)) {
+        const mesEl = message(mes);
+        messagesList.append(mesEl);
+      }
     });
 
     form.querySelector('input')!.value = '';

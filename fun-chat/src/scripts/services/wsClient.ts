@@ -41,7 +41,7 @@ export class WSClient {
       this.socket.addEventListener('message', (event: MessageEvent) => {
         const data = JSON.parse(event.data);
         this.handlers.forEach(h => h(data));
-        console.log('Received:', data.payload.user);
+        console.log('Received:', data);
       });
 
       this.socket.addEventListener('close', () => {

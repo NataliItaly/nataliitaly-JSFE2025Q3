@@ -2,6 +2,7 @@ import { renderPage } from "./renderPage";
 import { getIsAuthenticated } from "../states/authState";
 import { mainPage } from "../pages/mainPage";
 import { loginPage } from "../pages/loginPage";
+import { subscribe } from "../states/stateListeners";
 
 export async function renderApp() {
    try {
