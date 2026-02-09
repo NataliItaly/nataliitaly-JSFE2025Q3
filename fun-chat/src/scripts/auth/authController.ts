@@ -13,7 +13,7 @@ class AuthController {
 
   async login(login: string, password: string): Promise<void> {
     this.credentials = {login, password};
-
+console.log('SET CREDENTIALS', this.credentials);
     return new Promise((resolve, reject) => {
       const requestId = crypto.randomUUID();
       const request: UserLoginRequest = {
@@ -36,14 +36,17 @@ class AuthController {
           message.id === requestId &&
           message.payload.user.login === login) {
           const userData = message.payload.user;
+          console.log('userData', userData)
           const users = getUsers();
 
-          let user = users.find(u => u.login === login && u.password === password);
+          let user = users.find(u => u.login === login);
+
           if (!user) {
             user = {
-              id: userData.login,//crypto.randomUUID(),
+              id: userData.login, //crypto.randomUUID(),
               ...userData,
-              messages: []
+              messages: [],
+              password: password
             }
             users.push(user);
           }
@@ -53,7 +56,7 @@ class AuthController {
           setIsAuthenticated(true);
           console.log('auth right after set', getIsAuthenticated());
 
-          localStorage.setItem('currentUser', JSON.stringify(userData));
+          //localStorage.setItem('currentUser', JSON.stringify(userData));
           notify();
 
           wsClient.off(handler);
@@ -80,14 +83,22 @@ class AuthController {
       });
   };
 
+  /*  */
   async logout(): Promise<void> {
+console.log('LOGOUT credentials', this.credentials);
     if (!this.credentials) return;
     const { login, password } = this.credentials;
+    console.log(this.credentials)    // я не вижу этот console.log
     // sending USER_LOGOUT
     this.credentials = null;
+    /* const user = getUser();
+    if (!user) return;
+console.log('USER', user)
+    const { login, password } = user; */
 
     return new Promise((resolve, reject) => {
-      const requestId = crypto.randomUUID();        const request: UserLogoutRequest = {
+      const requestId = crypto.randomUUID();
+      const request: UserLogoutRequest = {
         id: requestId,
         type: 'USER_LOGOUT',
         payload: {
@@ -96,24 +107,29 @@ class AuthController {
       };
 
       const handler = (message: WSInboundMessage) => {
+        console.log(message)
         if (message.type === 'ERROR' && message.id === requestId) {
           wsClient.off(handler);
           reject(new Error(message.payload.error));
           return;
         }
 
-        if (message.type === 'USER_LOGOUT' &&
-          message.payload.user.login === login) {  // && message.payload.user.isLogined === false
-          localStorage.removeItem('currentUser');
+        if (
+          message.type === 'USER_LOGOUT' &&
+          message.id === requestId &&
+          message.payload.user.login === login
+        ) {
           setIsAuthenticated(false);
           setUser(null);
-          notify();
+          console.log('user after logout', getUser())
 
           wsClient.off(handler);
           resolve();
         }
       };
         wsClient.onMessage(handler);
+        console.log('LOGOUT REQUEST', request);
+
         wsClient.send(request);
       });
   };

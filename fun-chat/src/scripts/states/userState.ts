@@ -14,7 +14,9 @@ export interface User {
 let user: User | null = null;
 
 export function getUser() {
-  return user;
+  const raw = localStorage.getItem('currentUser');
+  if (raw) return JSON.parse(raw);
+  else return null;
 }
 
 export function setUser(val: User | null) {

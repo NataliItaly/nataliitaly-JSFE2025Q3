@@ -5,7 +5,7 @@ import { getUsers, setUsers } from "../states/usersState";
 import { getDialogState, setDialogState, getActiveDialog } from "../states/dialogState";
 
 export function dialog(user: User): HTMLElement {
-  console.log('user from dialog', user)
+  //console.log('user from dialog', user)
   const dialogEl = createElement({tag: 'div', className: 'dialog__content', id: `dialog-${user.id}`});
   const currentActiveDialog = getActiveDialog();
   if (currentActiveDialog) dialogEl.style.zIndex = '100';
@@ -74,9 +74,12 @@ export function dialog(user: User): HTMLElement {
     const users = getUsers();
     const sender = users.find(u => u.id === currentUser.id);
     const receiver = users.find(u => u.id === user.id);
+    /* console.log('sender', sender)
+    console.log('receiver', receiver) */
     if (!sender || !receiver) return;
     sender.messages.push(newMessage);
     receiver.messages.push(newMessage);
+    localStorage.setItem('users', JSON.stringify(users));
     setUsers(users);
     console.log('sender', sender)
     console.log('receiver', receiver)
