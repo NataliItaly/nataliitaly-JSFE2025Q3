@@ -1,10 +1,11 @@
 import { wsClient } from '../services/wsClient';
 import type { LoginCredentials, UserLoginRequest, UserLogoutRequest, WSInboundMessage } from './wsTypes';
 import { getIsAuthenticated, setIsAuthenticated } from '../states/authState';
-import { type User, setUser } from '../states/userState';
+import { type User, getUser, setUser } from '../states/userState';
 import { renderApp } from '../utils/renderApp';
 import { setUsers, getUsers } from '../states/usersState';
 import { authUserToUser } from '../utils/userMapper';
+import {notify} from '../states/stateListeners';
 
 
 class AuthController {
@@ -40,7 +41,7 @@ class AuthController {
           let user = users.find(u => u.login === login && u.password === password);
           if (!user) {
             user = {
-              id: crypto.randomUUID(),
+              id: userData.login,//crypto.randomUUID(),
               ...userData,
               messages: []
             }
@@ -53,13 +54,18 @@ class AuthController {
           console.log('auth right after set', getIsAuthenticated());
 
           localStorage.setItem('currentUser', JSON.stringify(userData));
-          //renderApp();
+          notify();
 
           wsClient.off(handler);
           resolve();
         }
 
         if (message.type === 'USER_EXTERNAL_LOGIN') {
+          const currentUser = getUser();
+          if (currentUser?.login === message.payload.user.login) {
+            return; // it's me
+          }
+
           const users = getUsers();
           if (!users.some(u => u.login === message.payload.user.login)) {
             const user = authUserToUser(message.payload.user);
@@ -81,8 +87,7 @@ class AuthController {
     this.credentials = null;
 
     return new Promise((resolve, reject) => {
-      const requestId = crypto.randomUUID();
-      const request: UserLogoutRequest = {
+      const requestId = crypto.randomUUID();        const request: UserLogoutRequest = {
         id: requestId,
         type: 'USER_LOGOUT',
         payload: {
@@ -99,10 +104,10 @@ class AuthController {
 
         if (message.type === 'USER_LOGOUT' &&
           message.payload.user.login === login) {  // && message.payload.user.isLogined === false
-          setUser(null);
           localStorage.removeItem('currentUser');
           setIsAuthenticated(false);
-          //renderApp();
+          setUser(null);
+          notify();
 
           wsClient.off(handler);
           resolve();

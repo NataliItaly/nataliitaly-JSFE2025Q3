@@ -6,10 +6,7 @@ import { loginPage } from "../pages/loginPage";
 import { authController } from "../auth/authController";
 
 export function header() {
-  const user = getUser();
-  if (!user) {
-    return createElement({ tag: 'header', className: 'header' });
-  }
+  const user = getUser()!;
   const header = createElement({tag: 'header', className: 'header', id: 'header'});
   const headerName = createElement({tag: 'div', className: 'header__name', id: 'header-name', text: `Welcome ${user.login}` || ''});
   const logOutBtn = createElement({tag: 'button', className: 'header__btn', id: 'header-logout-btn', text: 'Logout'})
@@ -18,9 +15,7 @@ export function header() {
   logOutBtn.addEventListener('click', async function() {
     try {
       await authController.logout();
-      /* setIsAuthenticated(false);
-      localStorage.removeItem('currentUser'); */
-      renderPage(loginPage());
+      //renderPage(loginPage());
     } catch (e) {
       console.error('Logout failed:', e);
       alert((e as Error).message);
@@ -29,3 +24,7 @@ export function header() {
 
   return header;
 }
+
+ /* if (!user) {
+    const header = createElement({tag: 'header', className: 'header', id: 'header'});
+  } */

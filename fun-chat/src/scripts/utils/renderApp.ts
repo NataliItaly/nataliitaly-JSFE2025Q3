@@ -10,7 +10,7 @@ export async function renderApp() {
 
     const page = getIsAuthenticated()
       ? await mainPage()
-      : loginPage();
+      : await loginPage();
 
     console.log('page resolved', page);
 
