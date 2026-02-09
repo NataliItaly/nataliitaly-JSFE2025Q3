@@ -7,7 +7,6 @@ let users: User[] = [...mockUsers];
 export function setUsers (val: User[]) {
   users = val;
   localStorage.setItem('users', JSON.stringify(users));
-  console.log('users after setting', users)
 
   notify();
 }

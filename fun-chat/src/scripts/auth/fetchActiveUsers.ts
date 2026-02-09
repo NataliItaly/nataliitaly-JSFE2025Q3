@@ -14,7 +14,7 @@ export async function fetchActiveUsers(): Promise<ActiveUser[]> {
     };
 
     const handler = (message: WSInboundMessage) => {
-      console.log(message)
+      //console.log(message)
       if (message.type === 'ERROR') {
         wsClient.off(handler);
         reject(new Error(message.payload.error  || 'Failed to fetch active users'));

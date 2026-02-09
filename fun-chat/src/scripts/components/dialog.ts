@@ -2,9 +2,14 @@ import { createElement } from "../utils/createElements";
 import { type Message, message } from "./message";
 import { getUser, type User } from "../states/userState";
 import { getUsers, setUsers } from "../states/usersState";
+import { getDialogState, setDialogState, getActiveDialog } from "../states/dialogState";
 
 export function dialog(user: User): HTMLElement {
-  const dialog = createElement({tag: 'div', className: 'dialog', id: `dialog-${user.id}`});
+  console.log('user from dialog', user)
+  const dialogEl = createElement({tag: 'div', className: 'dialog__content', id: `dialog-${user.id}`});
+  const currentActiveDialog = getActiveDialog();
+  if (currentActiveDialog) dialogEl.style.zIndex = '100';
+  else dialogEl.style.zIndex = '0';
   const dialogHeader = createElement({tag: 'div', className: 'dialog__header'});
   const avatar = createElement({tag: 'img', className: 'dialog__avatar', attributes: {src: '../../../public/avatar.svg', alt: `${user.login} avatar`}});
   const name = createElement({tag: 'div', className: 'dialog__name', id: 'dialog__name', text: user.login});
@@ -18,28 +23,28 @@ export function dialog(user: User): HTMLElement {
   dialogMain.append(messagesList);
 
   const form = createElement({tag: 'form', className: 'dialog__form'});
-  const input = createElement({tag: 'input', className: 'dialog__input'});
+  const input = createElement({tag: 'input', className: 'dialog__input', id: 'dialog-input'});
   const formBtn = createElement({tag: 'button', className: 'dialog__send-btn'});
   form.append(input, formBtn);
+  input.focus();
 
-  if (user.messages.length > 0) {
-    const currentUser = getUser();
-    if (!currentUser) {
-      throw new Error('Current user is not find');
-    }
-    user.messages.forEach(mes => {
-      if ( (mes.receiverId === user.id && mes.senderId === currentUser.id) || (mes.senderId === user.id && mes.receiverId === currentUser.id)) {
-        console.log('mes', mes)
-        const mesEl = message(mes);
-        messagesList.append(mesEl);
-      }
+  const raw = localStorage.getItem('currentUser');
+  if (!raw) {
+    throw new Error('Current user is not find');
+  }
+  const currentUser = JSON.parse(raw);
+  const messagesWithCurrentUser = user.messages.filter(mes => (mes.receiverId === user.id && mes.senderId === currentUser.id) || (mes.senderId === user.id && mes.receiverId === currentUser.id))
+  if (messagesWithCurrentUser.length > 0) {
+    messagesWithCurrentUser.forEach(mes => {
+      const mesEl = message(mes);
+      messagesList.append(mesEl);
     });
   } else {
     const emptyMes = createElement({tag: 'p', className: 'message_empty', text: `This is beginning of your dialog with ${user.login}`});
     messagesList.append(emptyMes)
   }
 
-  dialog.append(dialogHeader, dialogMain, form);
+  dialogEl.append(dialogHeader, dialogMain, form);
 
   backBtn.addEventListener('click', function(e: Event) {
     const el = e.target as HTMLElement;
@@ -73,17 +78,14 @@ export function dialog(user: User): HTMLElement {
     sender.messages.push(newMessage);
     receiver.messages.push(newMessage);
     setUsers(users);
-
-    messagesList.innerHTML = '';
-    user.messages.forEach(mes => {
-      if ( (mes.receiverId === user.id && mes.senderId === currentUser.id) || (mes.senderId === user.id && mes.receiverId === currentUser.id)) {
-        const mesEl = message(mes);
-        messagesList.append(mesEl);
-      }
-    });
+    console.log('sender', sender)
+    console.log('receiver', receiver)
+    setDialogState({isDialog: true, currentUser: sender, opponentUser: receiver})
 
     form.querySelector('input')!.value = '';
   });
 
-  return dialog
+  requestAnimationFrame(() => input.focus());
+
+  return dialogEl
 }

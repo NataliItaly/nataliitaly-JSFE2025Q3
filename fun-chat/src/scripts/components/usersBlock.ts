@@ -1,8 +1,9 @@
 import { createElement } from "../utils/createElements";
 import { userList } from "./userList";
-import { getActiveUsers } from "../states/activeUsersState";
 import {user} from "./user";
 import { getUsers } from "../states/usersState";
+import { getUser } from "../states/userState";
+import { dialog } from "./dialog";
 
 export async function usersBlock(): Promise<HTMLElement> {
   const usersBlock = createElement({tag: 'div', className: 'users', id: 'users'});
@@ -35,7 +36,19 @@ export async function usersBlock(): Promise<HTMLElement> {
   });
 
   const userListEl = await userList();
-  usersInfo.append(userListEl);
+
+  const dialogWrapper = createElement({tag: 'div', className: 'dialog', id: 'dialog'});
+  const users = getUsers();
+  const currentUser = getUser()
+  if (users && currentUser) {
+    const opponents = users.filter(u => u.id !== currentUser.id);
+    opponents.forEach(u => {
+      const newDialog = dialog(u);
+      dialogWrapper.append(newDialog);
+    });
+  }
+
+  usersInfo.append(userListEl, dialogWrapper);
   usersBlock.append(usersHeader, usersInfo);
 
   return usersBlock;

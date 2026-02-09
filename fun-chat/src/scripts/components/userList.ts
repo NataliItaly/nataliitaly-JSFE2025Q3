@@ -13,23 +13,10 @@ export async function userList(): Promise<HTMLUListElement> {
   users.forEach(u => {
     if (currentUser && u.id !== currentUser.id) {
       const userEl = user(u);
+      userEl.classList.remove('user-item_choosen');
       userList.append(userEl);
     }
   });
-
-  /* try {
-    const users: ActiveUser[] = await fetchActiveUsers();
-    const finalUsers = [...mockUsers, ...users]
-    setActiveUsers(finalUsers);
-    console.log('final users', finalUsers)
-    finalUsers.forEach(u => {
-      const userEl = user(u);
-      userList.append(userEl);
-    });
-  } catch(err) {
-    console.error('Failed to fetch users:', err);
-    userList.textContent = 'Failed to load users';
-  } */
 
   return userList;
 }
