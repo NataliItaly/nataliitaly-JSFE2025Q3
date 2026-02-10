@@ -13,7 +13,7 @@ export async function userList(): Promise<HTMLUListElement> {
   users.forEach(u => {
     if (currentUser && u.id !== currentUser.id) {
       const userEl = user(u);
-      userEl.classList.remove('user-item_choosen');
+      userEl.classList.remove('user-item_chosen');
       userList.append(userEl);
     }
   });

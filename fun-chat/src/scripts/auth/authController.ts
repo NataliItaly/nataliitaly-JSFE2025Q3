@@ -53,6 +53,7 @@ console.log('SET CREDENTIALS', this.credentials);
           sessionStorage.setItem('currentUserId', user.id);
           setUser(user);
           setUsers(users);
+          console.log('users after login', getUsers())
           setIsAuthenticated(true);
           console.log('auth right after set', getIsAuthenticated());
 
