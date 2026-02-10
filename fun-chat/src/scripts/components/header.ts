@@ -1,6 +1,7 @@
 import { createElement } from "../utils/createElements";
-import { getUser, setUser } from "../states/userState";
+import { getUser } from "../states/userState";
 import { setIsAuthenticated } from "../states/authState";
+import { authController } from "../auth/authController";
 
 export function header() {
   const user = getUser()!;
@@ -12,9 +13,9 @@ export function header() {
   logOutBtn.addEventListener('click', async function() {
     console.log('logout from header')
     try {
-      setIsAuthenticated(false);
+      //setIsAuthenticated(false);
+      authController.logout();
       sessionStorage.removeItem('currentUserId');
-      setUser(null);
     } catch (e) {
       console.error('Logout failed:', e);
       alert((e as Error).message);

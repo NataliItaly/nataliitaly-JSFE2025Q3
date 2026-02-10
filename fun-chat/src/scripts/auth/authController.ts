@@ -5,6 +5,7 @@ import { getUser, setUser } from '../states/userState';
 import { setUsers, getUsers } from '../states/usersState';
 import { authUserToUser } from '../utils/userMapper';
 import {notify} from '../states/stateListeners';
+import { setActiveDialog } from '../states/dialogState';
 
 
 class AuthController {
@@ -115,6 +116,11 @@ console.log('SET CREDENTIALS', this.credentials);
           setIsAuthenticated(false);
           setUser(null);
           console.log('user after logout', getUser())
+
+          const updatedUsers = getUsers().filter(u => u.login !== login);
+          setUsers(updatedUsers);
+
+          setActiveDialog(null);
 
           wsClient.off(handler);
           resolve();

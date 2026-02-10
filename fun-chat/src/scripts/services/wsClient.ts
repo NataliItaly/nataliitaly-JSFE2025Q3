@@ -69,6 +69,7 @@ export class WSClient {
       this.socket?.send(JSON.stringify(data));
     } else {
       console.warn('WebSocket not open yet, cannot send message');
+      alert('WebSocket not open yet, cannot send message. Please, reload the page');
     }
   }
 

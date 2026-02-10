@@ -1,6 +1,5 @@
 import { getUsers } from "../states/usersState";
 import {user} from "../components/user";
-import { getActiveDialog } from "../states/dialogState";
 
 export function renderUsersList() {
   const usersContainer = document.getElementById('users-list');

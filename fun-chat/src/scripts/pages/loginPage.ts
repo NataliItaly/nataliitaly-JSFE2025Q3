@@ -45,7 +45,6 @@ export function loginPage() {
     }
 
     authController.login(nameValue, passwordValue)
-
     .catch((err: Error) => {
       console.error(err.message);
     })

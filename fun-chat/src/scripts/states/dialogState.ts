@@ -1,15 +1,20 @@
 import { getUser } from "./userState";
 import type { User } from "./userState";
 
-let activeDialog: string = '';
+let activeDialog: string | null = localStorage.getItem('activeDialog');
 
 export function getActiveDialog() {
-  return localStorage.getItem('activeDialog');
+  return activeDialog;
 }
 
-export function setActiveDialog(str: string) {
-  localStorage.setItem('activeDialog', str)
-  activeDialog = str;
+export function setActiveDialog(id: string | null) {
+  activeDialog = id;
+
+  if (id === null) {
+    localStorage.removeItem('activeDialog');
+  } else {
+    localStorage.setItem('activeDialog', id);
+  }
 }
 
 export interface Dialog {
@@ -18,11 +23,15 @@ export interface Dialog {
   opponentUser: User | null;
 }
 
-let dialogState: Dialog = {
-  isDialog: true,
-  currentUser: null,
-  opponentUser: null
-}
+const storedDialog = localStorage.getItem('dialogState');
+
+let dialogState: Dialog = storedDialog
+  ? JSON.parse(storedDialog)
+  : {
+      isDialog: true,
+      currentUser: null,
+      opponentUser: null,
+    };
 
 export function setDialogState(params: Partial<Dialog>) {
    dialogState = {
