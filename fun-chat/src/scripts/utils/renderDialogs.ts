@@ -15,6 +15,6 @@ export function renderDialogs() {
     if (u.id === activeId) {
       dialogEl.classList.add('dialog__content_active');
     }
-    dialogsContainer.appendChild(dialogEl);
+    dialogsContainer.append(dialogEl);
   });
 }

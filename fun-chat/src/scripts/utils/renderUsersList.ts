@@ -9,6 +9,6 @@ export function renderUsersList() {
   const users = getUsers();
   users.forEach(u => {
     const userEl = user(u);
-    usersContainer.appendChild(userEl);
+    usersContainer.append(userEl);
   });
 }

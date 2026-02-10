@@ -1,15 +1,10 @@
-import type { WSOutboundMessage, WSInboundMessage } from "../auth/wsTypes";
+import type { WSInboundMessage } from "../auth/wsTypes";
 
 export interface WSMessage {
   type: string;
-  payload: Record<string, any>;
+  payload: Record<string, unknown>; // In web sockets  payload can be any object
 }
 
-export interface WSClient {
-  send(message: WSOutboundMessage): void;
-  onMessage(handler: MessageHandler): void;
-  off(handler: MessageHandler): void;
-}
 
 export type MessageHandler = (message: WSInboundMessage) => void;
 
@@ -61,7 +56,7 @@ export class WSClient {
     this.handlers = this.handlers.filter(h => h !== handler);
   }
 
-  send(data: Record<string, any>): void {
+  send(data: Record<string, unknown>): void {
     if (this.isConnected) {
       this.socket?.send(JSON.stringify(data));
     } else {
