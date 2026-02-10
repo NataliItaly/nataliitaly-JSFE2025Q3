@@ -1,6 +1,6 @@
 import { wsClient } from '../services/wsClient';
 import type { LoginCredentials, UserLoginRequest, UserLogoutRequest, WSInboundMessage } from './wsTypes';
-import { getIsAuthenticated, setIsAuthenticated } from '../states/authState';
+import { setIsAuthenticated } from '../states/authState';
 import { getUser, setUser } from '../states/userState';
 import { setUsers, getUsers } from '../states/usersState';
 import { authUserToUser } from '../utils/userMapper';
@@ -13,7 +13,7 @@ class AuthController {
 
   async login(login: string, password: string): Promise<void> {
     this.credentials = {login, password};
-console.log('SET CREDENTIALS', this.credentials);
+
     return new Promise((resolve, reject) => {
       const requestId = crypto.randomUUID();
       const request: UserLoginRequest = {
@@ -25,7 +25,6 @@ console.log('SET CREDENTIALS', this.credentials);
       };
 
       const handler = (message: WSInboundMessage) => {
-        console.log('message type', message.type)
         if (message.type === 'ERROR' && message.id === requestId) {
           wsClient.off(handler);
           reject(new Error(message.payload.error || 'Login error'));
@@ -36,7 +35,7 @@ console.log('SET CREDENTIALS', this.credentials);
           message.id === requestId &&
           message.payload.user.login === login) {
           const userData = message.payload.user;
-          console.log('userData', userData)
+
           const users = getUsers();
 
           let user = users.find(u => u.login === login);
@@ -53,9 +52,7 @@ console.log('SET CREDENTIALS', this.credentials);
           sessionStorage.setItem('currentUserId', user.id);
           setUser(user);
           setUsers(users);
-          console.log('users after login', getUsers())
           setIsAuthenticated(true);
-          console.log('auth right after set', getIsAuthenticated());
 
           notify();
 
@@ -74,7 +71,6 @@ console.log('SET CREDENTIALS', this.credentials);
             const user = authUserToUser(message.payload.user);
             setUsers([...users, user]);
           }
-          console.log('Another user login', message.payload.user.login);
         }
       };
 
@@ -84,7 +80,6 @@ console.log('SET CREDENTIALS', this.credentials);
   };
 
   async logout(): Promise<void> {
-    console.log('LOGOUT credentials', this.credentials);
     if (!this.credentials) return;
     const { login, password } = this.credentials;
     // sending USER_LOGOUT
@@ -101,7 +96,6 @@ console.log('SET CREDENTIALS', this.credentials);
       };
 
       const handler = (message: WSInboundMessage) => {
-        console.log(message)
         if (message.type === 'ERROR' && message.id === requestId) {
           wsClient.off(handler);
           reject(new Error(message.payload.error));
@@ -115,7 +109,6 @@ console.log('SET CREDENTIALS', this.credentials);
         ) {
           setIsAuthenticated(false);
           setUser(null);
-          console.log('user after logout', getUser())
 
           const updatedUsers = getUsers().filter(u => u.login !== login);
           setUsers(updatedUsers);
@@ -127,7 +120,6 @@ console.log('SET CREDENTIALS', this.credentials);
         }
       };
         wsClient.onMessage(handler);
-        console.log('LOGOUT REQUEST', request);
 
         wsClient.send(request);
       });

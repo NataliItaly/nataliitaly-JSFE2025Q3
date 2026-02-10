@@ -39,8 +39,8 @@ export async function usersBlock(): Promise<HTMLElement> {
 
   const dialogWrapper = createElement({tag: 'div', className: 'dialog', id: 'dialogs'});
   const users = getUsers();
-  console.log('users from users block', users)
-  const currentUser = getUser()
+  const currentUser = getUser();
+
   if (users && currentUser) {
     const opponents = users.filter(u => u.id !== currentUser.id);
     opponents.forEach(u => {

@@ -31,7 +31,6 @@ export class WSClient {
       this.socket = new WebSocket(this.url);
 
       this.socket.addEventListener('open', () => {
-        console.log('Connected to server');
         this.isConnected = true;
         resolve();
       });
@@ -39,11 +38,9 @@ export class WSClient {
       this.socket.addEventListener('message', (event: MessageEvent) => {
         const data = JSON.parse(event.data);
         this.handlers.forEach(h => h(data));
-        console.log('Received:', data);
       });
 
       this.socket.addEventListener('close', () => {
-        console.log('Disconnected from server');
         this.isConnected = false;
       });
 

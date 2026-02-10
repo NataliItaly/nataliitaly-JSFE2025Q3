@@ -12,10 +12,9 @@ module.exports = {
     'plugin:unicorn/recommended',
   ],
   rules: {
-    // правила RS School / твои предпочтения
-    'no-console': 'off', // разрешаем console.log
-    '@typescript-eslint/no-explicit-any': 'error', // запрещаем any
-    'unicorn/prevent-abbreviations': 'off', // отключаем строгие сокращения
+    'no-console': 'off',
+    '@typescript-eslint/no-explicit-any': 'error',
+    'unicorn/prevent-abbreviations': 'off',
     'unicorn/filename-case': [
       'error',
       {

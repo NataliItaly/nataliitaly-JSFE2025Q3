@@ -61,7 +61,6 @@ export function dialog(user: User): HTMLElement {
     if (!messageText) return;
 
     const currentUser = getUser();
-    console.log('current user from dialog submit', currentUser)
     if (!currentUser) return;
 
     const newMessage: Message = {
@@ -75,20 +74,15 @@ export function dialog(user: User): HTMLElement {
     }
 
     const users = getUsers();
-    console.log('current', currentUser)
-    console.log('users', users)
 
     const sender = users.find(u => u.id === currentUser.id);
     const receiver = users.find(u => u.id === user.id);
-    console.log('sender before', sender)
-    console.log('receiver before', receiver)
+
     if (!sender || !receiver) return;
     sender.messages.push(newMessage);
     receiver.messages.push(newMessage);
     localStorage.setItem('users', JSON.stringify(users));
     setUsers(users);
-    console.log('sender after', sender)
-    console.log('receiver after', receiver)
     setDialogState({isDialog: true, currentUser: sender, opponentUser: receiver})
 
     form.querySelector('input')!.value = '';

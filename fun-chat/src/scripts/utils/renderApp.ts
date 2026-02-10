@@ -4,7 +4,6 @@ import { mainPage } from "../pages/mainPage";
 import { loginPage } from "../pages/loginPage";
 
 export async function renderApp() {
-  console.log('auth', getIsAuthenticated())
    try {
     const page = getIsAuthenticated()
       ? await mainPage()
