@@ -56,16 +56,7 @@ export class WSClient {
     this.handlers = this.handlers.filter(h => h !== handler);
   }
 
-  /* send<T extends Record<string, unknown>>(data: T): void {
-    if (this.isConnected) {
-      this.socket?.send(JSON.stringify(data));
-    } else {
-      console.warn('WebSocket not open yet, cannot send message');
-      alert('WebSocket not open yet, cannot send message. Please, reload the page');
-    }
-  } */
-
-    send<T>(data: T): void {
+  send<T>(data: T): void {
     if (this.isConnected) {
       this.socket?.send(JSON.stringify(data));
     } else {
