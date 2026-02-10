@@ -106,7 +106,7 @@
 .dialog__send-btn {
   width: 40px;
   height: 30px;
-  background: url(../public/send-icon.svg) center / cover no-repeat, transparent;
+  background: url(../assets/send-icon.svg) center / cover no-repeat, transparent;
 }
 
 .dialog__send-btn::after {

@@ -1,8 +1,7 @@
 import { createElement } from "../utils/createElements";
 import type { User } from "../states/userState";
 import { getActiveDialog, setActiveDialog } from "../states/dialogState";
-import { notify } from "../states/stateListeners";
-
+import avatarIcon from '../../assets/avatar.svg';
 
 export function user(user: User): HTMLLIElement {
   const userEl = createElement({tag: 'li', className: 'user-item', id: user.id});
@@ -11,7 +10,7 @@ export function user(user: User): HTMLLIElement {
     userEl.classList.add('user-item_chosen');
   }
 
-  const avatar = createElement({tag: 'img', className: 'user-item__avatar', attributes: {src: '../../../public/avatar.svg', alt: `${user.login} avatar`}});
+  const avatar = createElement({tag: 'img', className: 'user-item__avatar', attributes: {src: avatarIcon, alt: `${user.login} avatar`}});
   const userName = createElement({tag: 'p', className: 'user-item__name', text: user.login});
   const userOnline = createElement({tag: 'p', className: 'user-item__online', text: user.isLogined ? 'Online' : 'Offline'});
   const userUnreadMes = createElement({tag: 'p', className: 'user-item_unread', text: String(0) });

@@ -3,6 +3,8 @@ import { type Message, message } from "./message";
 import { getUser, type User } from "../states/userState";
 import { getUsers, setUsers } from "../states/usersState";
 import { getDialogState, setDialogState, getActiveDialog } from "../states/dialogState";
+import avatarIcon from '../../assets/avatar.svg';
+
 
 export function dialog(user: User): HTMLElement {
   //console.log('user from dialog', user)
@@ -12,7 +14,7 @@ export function dialog(user: User): HTMLElement {
   else dialogEl.classList.remove('dialog__content_active');
 
   const dialogHeader = createElement({tag: 'div', className: 'dialog__header'});
-  const avatar = createElement({tag: 'img', className: 'dialog__avatar', attributes: {src: '../../../public/avatar.svg', alt: `${user.login} avatar`}});
+  const avatar = createElement({tag: 'img', className: 'dialog__avatar', attributes: {src: avatarIcon, alt: `${user.login} avatar`}});
   const name = createElement({tag: 'div', className: 'dialog__name', id: 'dialog__name', text: user.login});
   const online = createElement({tag: 'div', className: 'dialog__online', text: `${user.isLogined ? 'online' : 'offline'}`});
   const backBtn = createElement({tag: 'button', className: 'dialog__back-btn', text: '\u2190'});
