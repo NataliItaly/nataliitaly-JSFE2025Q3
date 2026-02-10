@@ -1,10 +1,10 @@
-let isAuthenticated = Boolean(localStorage.getItem('isAuthenticated')) || false;
+let isAuthenticated: boolean =  JSON.parse(localStorage.getItem('isAuthenticated') ?? 'false');
 
 export function setIsAuthenticated(val: boolean) {
-  localStorage.setItem('isAuthenticated', JSON.stringify(val));
   isAuthenticated = val;
+  localStorage.setItem('isAuthenticated', JSON.stringify(val));
 }
 
 export function getIsAuthenticated() {
-  return JSON.parse(localStorage.getItem('isAuthenticated') ?? 'false');
+  return isAuthenticated;
 }
