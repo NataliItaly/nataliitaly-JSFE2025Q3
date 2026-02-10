@@ -19,9 +19,7 @@ export function user(user: User): HTMLLIElement {
 
   userEl.addEventListener('click', function() {
     setActiveDialog(userEl.id);
-    /* const usersList = document.querySelectorAll<HTMLElement>('.user-item');
-    usersList.forEach(u => u.classList.remove('user-item_chosen'));
-    userEl.classList.add('user-item_chosen'); */
+
     const dialogList = document.querySelectorAll<HTMLElement>('.dialog__content');
     const usersList = document.querySelectorAll<HTMLElement>('.user-item');
     usersList.forEach(u => u.classList.remove('user-item_chosen'));

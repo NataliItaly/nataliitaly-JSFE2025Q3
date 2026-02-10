@@ -2,12 +2,11 @@ import { createElement } from "../utils/createElements";
 import { type Message, message } from "./message";
 import { getUser, type User } from "../states/userState";
 import { getUsers, setUsers } from "../states/usersState";
-import { getDialogState, setDialogState, getActiveDialog } from "../states/dialogState";
+import { setDialogState, getActiveDialog } from "../states/dialogState";
 import avatarIcon from '../../assets/avatar.svg';
 
 
 export function dialog(user: User): HTMLElement {
-  //console.log('user from dialog', user)
   const dialogEl = createElement({tag: 'div', className: 'dialog__content', id: `dialog-${user.id}`});
   const currentActiveDialog = getActiveDialog();
   if (currentActiveDialog === dialogEl.id.slice(7)) dialogEl.classList.add('dialog__content_active');

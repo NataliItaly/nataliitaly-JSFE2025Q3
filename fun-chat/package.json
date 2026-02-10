@@ -9,8 +9,15 @@
     "preview": "vite preview",
     "lint": "eslint 'src/**/*.{ts,tsx,js,jsx}'",
     "format": "prettier --write 'src/**/*.{ts,tsx,js,jsx,json,css,scss,md,html}'",
-    "prepare": "husky"
+    "prepare": "husky",
+    "clean": "rimraf dist",
+    "deploy": "gh-pages -d dist -e fun-chat --no-history"
   },
+   "repository": {
+    "type": "git",
+    "url": "https://github.com/rolling-scopes-school/nataliitaly-JSFE2025Q3.git"
+  },
+   "homepage": "https://rolling-scopes-school.github.io/nataliitaly-JSFE2025Q3/fun-chat",
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^8.54.0",
     "@typescript-eslint/parser": "^8.54.0",

@@ -11,21 +11,20 @@ export interface User {
   messages: Message[];
 }
 
-let user: User | null = null;
+const STORAGE_KEY = "currentUser";
 
-export function getUser() {
-  const raw = localStorage.getItem('currentUser');
-  if (raw) return JSON.parse(raw);
-  else return null;
+export function getUser(): User | null {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  return raw ? (JSON.parse(raw) as User) : null;
 }
 
-export function setUser(val: User | null) {
-  user = val;
-  if (val) {
-    localStorage.setItem('currentUser', JSON.stringify(val));
+export function setUser(user: User | null): void {
+  if (user) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
   } else {
-    localStorage.removeItem('currentUser');
+    localStorage.removeItem(STORAGE_KEY);
   }
+
   notify();
 }
 

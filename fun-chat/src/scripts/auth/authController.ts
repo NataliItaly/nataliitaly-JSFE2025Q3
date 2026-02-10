@@ -1,8 +1,7 @@
 import { wsClient } from '../services/wsClient';
 import type { LoginCredentials, UserLoginRequest, UserLogoutRequest, WSInboundMessage } from './wsTypes';
 import { getIsAuthenticated, setIsAuthenticated } from '../states/authState';
-import { type User, getUser, setUser } from '../states/userState';
-import { renderApp } from '../utils/renderApp';
+import { getUser, setUser } from '../states/userState';
 import { setUsers, getUsers } from '../states/usersState';
 import { authUserToUser } from '../utils/userMapper';
 import {notify} from '../states/stateListeners';
@@ -57,7 +56,6 @@ console.log('SET CREDENTIALS', this.credentials);
           setIsAuthenticated(true);
           console.log('auth right after set', getIsAuthenticated());
 
-          //localStorage.setItem('currentUser', JSON.stringify(userData));
           notify();
 
           wsClient.off(handler);
@@ -84,18 +82,12 @@ console.log('SET CREDENTIALS', this.credentials);
       });
   };
 
-  /*  */
   async logout(): Promise<void> {
-console.log('LOGOUT credentials', this.credentials);
+    console.log('LOGOUT credentials', this.credentials);
     if (!this.credentials) return;
     const { login, password } = this.credentials;
-    console.log(this.credentials)    // я не вижу этот console.log
     // sending USER_LOGOUT
     this.credentials = null;
-    /* const user = getUser();
-    if (!user) return;
-console.log('USER', user)
-    const { login, password } = user; */
 
     return new Promise((resolve, reject) => {
       const requestId = crypto.randomUUID();

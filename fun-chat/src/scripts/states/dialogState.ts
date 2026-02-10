@@ -1,6 +1,5 @@
 import { getUser } from "./userState";
 import type { User } from "./userState";
-//import { notify } from "./stateListeners";
 
 let activeDialog: string = '';
 
@@ -11,7 +10,6 @@ export function getActiveDialog() {
 export function setActiveDialog(str: string) {
   localStorage.setItem('activeDialog', str)
   activeDialog = str;
-  //notify();
 }
 
 export interface Dialog {

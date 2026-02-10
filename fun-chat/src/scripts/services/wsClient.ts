@@ -1,5 +1,3 @@
-import { setIsAuthenticated } from "../states/authState";
-import { setUser } from "../states/userState";
 import type { WSOutboundMessage, WSInboundMessage } from "../auth/wsTypes";
 
 export interface WSMessage {
@@ -67,9 +65,6 @@ export class WSClient {
   }
 
   send(data: Record<string, any>): void {
-    /* if (this.socket && this.socket.readyState === WebSocket.OPEN) {
-      this.socket.send(JSON.stringify(data));
-    } */
     if (this.isConnected) {
       this.socket?.send(JSON.stringify(data));
     } else {

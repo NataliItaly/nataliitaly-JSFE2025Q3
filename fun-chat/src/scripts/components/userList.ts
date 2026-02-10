@@ -1,7 +1,5 @@
 import { createElement } from "../utils/createElements";
 import { user } from "./user";
-import { fetchActiveUsers } from "../auth/fetchActiveUsers";
-import { type ActiveUser, getActiveUsers, setActiveUsers } from "../states/activeUsersState";
 import { getUsers } from "../states/usersState";
 import { getUser } from "../states/userState";
 

@@ -1,11 +1,7 @@
 import { createElement } from "../utils/createElements"
-import { wsClient } from "../services/wsClient";
-import type { UserLoginRequest } from "../auth/authTypes";
 import { authController } from "../auth/authController";
 import { validateLogin, validatePassword } from "../utils/validateLogin";
 import { showInputError } from "../utils/showInputError";
-import { renderPage } from "../utils/renderPage";
-import { mainPage } from "./mainPage";
 
 export function loginPage() {
   const login = createElement({tag: 'div', className: 'login', id: 'login'});
@@ -49,11 +45,8 @@ export function loginPage() {
     }
 
     authController.login(nameValue, passwordValue)
-    /* .then(() => {
-      renderPage(mainPage());
-    }) */
+
     .catch((err: Error) => {
-      //renderPage(mainPage())
       console.error(err.message);
     })
   });
