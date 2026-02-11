@@ -1,5 +1,8 @@
 .header {
   padding: 10px 0;
+}
+
+.header__nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -34,10 +37,13 @@
 
 @media (max-width: 540px) {
   .header {
+    margin-bottom: 10px;
+  }
+
+  .header__nav {
     flex-direction: column;
     justify-content: center;
     gap: 10px;
-    margin-bottom: 10px;
   }
 
   .header__name {

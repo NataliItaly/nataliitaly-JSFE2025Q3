@@ -2,6 +2,7 @@ import { authController } from "../auth/authController";
 import { setIsAuthenticated } from "./authState";
 import type { Message } from "../components/message";
 import { notify } from './stateListeners';
+import { displayErrorMessage } from "../utils/displayErrorMessage";
 
 export interface User {
   id: string;
@@ -52,6 +53,7 @@ export async function loadUserFromStorage(): Promise<User | null> {
     localStorage.removeItem('currentUser');
     setUser(null);
     setIsAuthenticated(false);
+    displayErrorMessage('Failed to parse user from storage', err);
     return null;
   }
 }

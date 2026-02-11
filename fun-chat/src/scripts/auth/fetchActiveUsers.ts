@@ -2,6 +2,7 @@ import { wsClient } from "../services/wsClient";
 import type { UserActiveRequest, WSInboundMessage } from "./wsTypes";
 import { getUser } from "../states/userState";
 import { type ActiveUser} from "../states/activeUsersState";
+import { displayErrorMessage } from "../utils/displayErrorMessage";
 
 export async function fetchActiveUsers(): Promise<ActiveUser[]> {
   await wsClient.connect();
@@ -16,6 +17,8 @@ export async function fetchActiveUsers(): Promise<ActiveUser[]> {
     const handler = (message: WSInboundMessage) => {
       if (message.type === 'ERROR') {
         wsClient.off(handler);
+        displayErrorMessage('Failed to fetch active users', message.payload.error);
+
         reject(new Error(message.payload.error  || 'Failed to fetch active users'));
         return;
       }

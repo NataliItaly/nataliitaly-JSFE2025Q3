@@ -1,10 +1,10 @@
 import type { WSInboundMessage } from "../auth/wsTypes";
+import { displayErrorMessage } from "../utils/displayErrorMessage";
 
 export interface WSMessage {
   type: string;
   payload: Record<string, unknown>; // In web sockets  payload can be any object
 }
-
 
 export type MessageHandler = (message: WSInboundMessage) => void;
 
@@ -41,6 +41,7 @@ export class WSClient {
 
       this.socket.addEventListener('error', (err) => {
         console.error('WebSocket error:', err);
+        displayErrorMessage('WebSocket error:', err);
         reject(err);
       });
     });
@@ -61,11 +62,9 @@ export class WSClient {
       this.socket?.send(JSON.stringify(data));
     } else {
       console.warn('WebSocket not open yet, cannot send message');
-      alert('WebSocket not open yet, cannot send message. Please, reload the page');
+      displayErrorMessage('WebSocket not open yet, cannot send message. Please reload the page');
     }
   }
-
-
 
   close(): void {
     this.socket?.close();

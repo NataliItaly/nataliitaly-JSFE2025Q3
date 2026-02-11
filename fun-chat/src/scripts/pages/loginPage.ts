@@ -3,6 +3,7 @@ import { authController } from "../auth/authController";
 import { validateLogin, validatePassword } from "../utils/validateLogin";
 import { showInputError } from "../utils/showInputError";
 import { moveToAbout } from "../utils/moveToAbout";
+import { displayErrorMessage } from "../utils/displayErrorMessage";
 
 export function loginPage() {
   const login = createElement({tag: 'div', className: 'login', id: 'login'});
@@ -52,7 +53,8 @@ export function loginPage() {
     authController.login(nameValue, passwordValue)
     .catch((err: Error) => {
       console.error(err.message);
-    })
+      displayErrorMessage('Authentification failed', err);
+    });
   });
 
   login.append(form);

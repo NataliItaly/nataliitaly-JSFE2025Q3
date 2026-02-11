@@ -6,6 +6,7 @@ import { setUsers, getUsers } from '../states/usersState';
 import { authUserToUser } from '../utils/userMapper';
 import {notify} from '../states/stateListeners';
 import { setActiveDialog } from '../states/dialogState';
+import { displayErrorMessage } from '../utils/displayErrorMessage';
 
 
 class AuthController {
@@ -27,6 +28,7 @@ class AuthController {
       const handler = (message: WSInboundMessage) => {
         if (message.type === 'ERROR' && message.id === requestId) {
           wsClient.off(handler);
+          displayErrorMessage('Login error', message.payload.error);
           reject(new Error(message.payload.error || 'Login error'));
           return;
         }
@@ -98,6 +100,8 @@ class AuthController {
       const handler = (message: WSInboundMessage) => {
         if (message.type === 'ERROR' && message.id === requestId) {
           wsClient.off(handler);
+          displayErrorMessage('Logout error', message.payload.error);
+
           reject(new Error(message.payload.error));
           return;
         }
