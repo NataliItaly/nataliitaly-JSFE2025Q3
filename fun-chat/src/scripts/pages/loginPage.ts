@@ -2,6 +2,7 @@ import { createElement } from "../utils/createElements"
 import { authController } from "../auth/authController";
 import { validateLogin, validatePassword } from "../utils/validateLogin";
 import { showInputError } from "../utils/showInputError";
+import { moveToAbout } from "../utils/moveToAbout";
 
 export function loginPage() {
   const login = createElement({tag: 'div', className: 'login', id: 'login'});
@@ -17,8 +18,12 @@ export function loginPage() {
   passwordRow.append(passwordInp, passwordErMessage);
 
   const loginBtn = createElement({tag: 'button', className: 'login__btn', id: 'login-btn', text: 'Login', attributes: {type: 'submit'}});
+  loginBtn.style.marginBottom = '20px';
 
-  form.append(nameRow, passwordRow, loginBtn);
+  const toAboutBtn = createElement({tag: 'button', className: 'header__about-btn', id: 'header-about-btn', text: 'About', attributes: {type: 'button'}})
+  toAboutBtn.addEventListener('click', moveToAbout);
+
+  form.append(nameRow, passwordRow, loginBtn, toAboutBtn);
 
   [nameInp, passwordInp].forEach(inp => {
     inp.addEventListener('input', function() {
