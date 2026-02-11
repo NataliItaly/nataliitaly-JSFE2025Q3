@@ -109,6 +109,10 @@
   background: url(../assets/send-icon.svg) center / cover no-repeat, transparent;
 }
 
+.dialog__send-btn:hover {
+  opacity: 0.6;
+}
+
 .dialog__send-btn::after {
   content: none;
 }

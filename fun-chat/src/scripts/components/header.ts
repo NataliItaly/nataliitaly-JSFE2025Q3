@@ -6,8 +6,9 @@ export function header() {
   const user = getUser()!;
   const header = createElement({tag: 'header', className: 'header', id: 'header'});
   const headerName = createElement({tag: 'div', className: 'header__name', id: 'header-name', text: `Welcome ${user.login || ''}`});
+  const title = createElement({tag: 'h1', className: 'header__title', id: 'header-title', text: 'Fun Chat'});
   const logOutBtn = createElement({tag: 'button', className: 'header__btn', id: 'header-logout-btn', text: 'Logout'})
-  header.append(headerName, logOutBtn);
+  header.append(headerName, title, logOutBtn);
 
   logOutBtn.addEventListener('click', async function() {
     try {

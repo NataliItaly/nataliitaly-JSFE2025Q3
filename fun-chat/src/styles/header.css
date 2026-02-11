@@ -6,6 +6,13 @@
   gap: 30px;
 }
 
+.header__title {
+  background: -webkit-linear-gradient(#fca3c0, #8d028d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 .header__btn {
   margin-right: 0;
 }
