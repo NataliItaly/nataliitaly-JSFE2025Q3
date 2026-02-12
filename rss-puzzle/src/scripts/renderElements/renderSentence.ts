@@ -1,4 +1,4 @@
-import { createElement } from "../utils/createElement";
+import { createElement } from '../utils/createElement';
 
 export interface Sentence {
   audioExample: string;
@@ -7,13 +7,15 @@ export interface Sentence {
   id: number;
   word: string;
   wordTranslate: string;
-};
+}
 
 export function renderSentence(arr: HTMLElement[]): HTMLElement {
-  const sentenceElement = createElement({tag: 'div', className: 'sentence', id: 'source-sentence'});
-  for (const word of arr) {
-    sentenceElement.append(word);
-  }
+  const sentenceElement = createElement({
+    tag: 'div',
+    className: 'sentence',
+    id: 'source-sentence',
+  });
+  sentenceElement.append(...arr);
 
   return sentenceElement;
 }

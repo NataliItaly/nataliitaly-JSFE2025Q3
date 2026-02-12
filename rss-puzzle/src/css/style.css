@@ -17,7 +17,6 @@ body {
 }
 
 h1 {
-
 }
 
 section {
@@ -166,7 +165,9 @@ button:hover {
   transition: 0.6s;
 }
 
-.form__input:invalid:not(:placeholder-shown) + .form__error > .form__error-message {
+.form__input:invalid:not(:placeholder-shown)
+  + .form__error
+  > .form__error-message {
   opacity: 1;
   visibility: visible;
   pointer-events: all;
@@ -218,18 +219,22 @@ main {
   width: 100%;
   min-height: 100vh;
   padding: 110px 0;
-  background: url(../assets/images/start-bg.jpg) center / cover no-repeat, #be73a7;
+  background:
+    url(../assets/images/start-bg.jpg) center / cover no-repeat,
+    #be73a7;
   opacity: 0.95;
 }
 
 .start__title {
-  font-family: "Racing Sans One", sans-serif;
+  font-family: 'Racing Sans One', sans-serif;
   font-size: 36px;
   word-spacing: 10px;
   color: #fff;
   text-align: center;
   text-transform: uppercase;
-  text-shadow: 5px 5px 20px #000, -1px -1px 20px #000;
+  text-shadow:
+    5px 5px 20px #000,
+    -1px -1px 20px #000;
   margin-bottom: 10px;
 }
 
@@ -303,19 +308,23 @@ main {
 }
 
 .game__title {
-  font-family: "Racing Sans One", sans-serif;
+  font-family: 'Racing Sans One', sans-serif;
   font-size: 36px;
   word-spacing: 10px;
   color: #fff;
   text-align: center;
   text-transform: uppercase;
-  text-shadow: 5px 5px 20px #000, -1px -1px 20px #000;
+  text-shadow:
+    5px 5px 20px #000,
+    -1px -1px 20px #000;
   margin-bottom: 10px;
 }
 
 .game__subtitle {
   text-align: center;
-  text-shadow: 5px 5px 20px #000, -1px -1px 20px #000;
+  text-shadow:
+    5px 5px 20px #000,
+    -1px -1px 20px #000;
 }
 
 .game__content {
@@ -335,7 +344,7 @@ main {
 
 .game__result {
   max-width: 768px;
-  height:  fit-content;
+  height: fit-content;
   border-radius: 10px;
   background-color: #7fc1ff;
   transition: 0.4s;
@@ -345,7 +354,7 @@ main {
 
 .game__result-row {
   height: 60px;
-   display: flex;
+  display: flex;
   justify-content: center;
   align-items: center;
   gap: 10px;
@@ -584,7 +593,7 @@ main {
   color: transparent;
 }
 
-.sentence__word:not([data-position="last"])::after {
+.sentence__word:not([data-position='last'])::after {
   content: '';
   position: absolute;
   top: 50%;
@@ -596,14 +605,16 @@ main {
   background-size: var(--bg-size);
   background-position: var(--bg-position);
   background-color: #f3f76b;
-  box-shadow: 2px 1px 1px rgba(0, 0, 0, 0.1), 2px -1px 1px rgba(0, 0, 0, 0.1);
+  box-shadow:
+    2px 1px 1px rgba(0, 0, 0, 0.1),
+    2px -1px 1px rgba(0, 0, 0, 0.1);
   border: 1px solid transparent;
   border-radius: 50%;
   transition: 0.6s;
   z-index: 100;
 }
 
-.sentence__word:not([data-position="first"])::before {
+.sentence__word:not([data-position='first'])::before {
   content: '';
   position: absolute;
   top: 50%;
@@ -669,7 +680,7 @@ main {
   background: #7fc1ff;
 }
 
-.sentence__word.sentence__word_guess:not([data-position="last"])::after {
+.sentence__word.sentence__word_guess:not([data-position='last'])::after {
   background: #adfd88;
 }
 

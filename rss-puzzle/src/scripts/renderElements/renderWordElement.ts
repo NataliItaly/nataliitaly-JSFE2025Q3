@@ -1,9 +1,16 @@
-import { createElement } from "../utils/createElement";
-import { onDragStart, onDragEnd } from "../helpers/dragHandlers";
+import { createElement } from '../utils/createElement';
+import { onDragStart, onDragEnd } from '../helpers/dragHandlers';
 
 export function renderWordElement(word: string): HTMLElement {
-  const wordElement = createElement({tag: 'div', className: 'sentence__word', text: word});
-  const wordInner = createElement({tag: 'span', className: 'sentence__word-inner'});
+  const wordElement = createElement({
+    tag: 'div',
+    className: 'sentence__word',
+    text: word,
+  });
+  const wordInner = createElement({
+    tag: 'span',
+    className: 'sentence__word-inner',
+  });
   wordElement.append(wordInner);
 
   wordElement.draggable = true;

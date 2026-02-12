@@ -1,14 +1,13 @@
-import { isLoggedIn, greetingMessage } from "./helpers/storage";
-import { renderHeader } from "./renderElements/renderHeader";
-import { renderStartScreen } from "./renderElements/renderStartScreen";
-import { renderMainElement } from "./renderElements/renderMainElement";
-import { renderInitScreen } from "./renderElements/renderInitScreen";
-import { renderLoginForm } from "./renderElements/renderLoginForm";
-import { renderGameScreen } from "./renderElements/renderGameScreen";
-import { initGameRoot } from "./helpers/gameRoot";
+import { isLoggedIn, greetingMessage } from './helpers/storage';
+import { renderHeader } from './renderElements/renderHeader';
+import { renderStartScreen } from './renderElements/renderStartScreen';
+import { renderMainElement } from './renderElements/renderMainElement';
+import { renderInitScreen } from './renderElements/renderInitScreen';
+import { renderLoginForm } from './renderElements/renderLoginForm';
+import { renderGameScreen } from './renderElements/renderGameScreen';
+import { initGameRoot } from './helpers/gameRoot';
 
-
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener('DOMContentLoaded', () => {
   const header = renderHeader();
   const main = renderMainElement();
   const loginForm = renderLoginForm();
@@ -23,7 +22,9 @@ document.addEventListener("DOMContentLoaded", () => {
   if (isLoggedIn()) {
     startScreen.classList.add('start_active');
 
-    const headerMessage = header.querySelector('#header-greeting') as HTMLElement | null;
+    const headerMessage = header.querySelector(
+      '#header-greeting',
+    ) as HTMLElement;
     if (headerMessage) {
       headerMessage.textContent = greetingMessage();
     }

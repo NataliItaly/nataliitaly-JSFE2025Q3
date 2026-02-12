@@ -1,18 +1,25 @@
-import { createElement } from "../utils/createElement";
-import { updateCheckButton } from "../helpers/updateCheckButton";
-import { setGameWord } from "../helpers/gameResultState";
+import { createElement } from '../utils/createElement';
+import { updateCheckButton } from '../helpers/updateCheckButton';
+import { setGameWord } from '../helpers/gameResultState';
 
-export function renderSourceBlock(currentDataIndex: number, correctWords: string[]): HTMLElement {
-  const sourceBlock = createElement({tag: 'div', className: 'game__source', id: 'source-block'});
+export function renderSourceBlock(
+  currentDataIndex: number,
+  correctWords: string[],
+): HTMLElement {
+  const sourceBlock = createElement({
+    tag: 'div',
+    className: 'game__source',
+    id: 'source-block',
+  });
 
   sourceBlock.addEventListener('click', (event) => {
     const target = event.target as HTMLElement;
-    const wordElement = target.closest('.sentence__word') as HTMLElement | null;
+    const wordElement = target.closest('.sentence__word') as HTMLElement;
 
     if (!wordElement) return;
 
     const resultRows = document.querySelectorAll('.game__result-row');
-    resultRows.forEach(row => {
+    resultRows.forEach((row) => {
       const element = row as HTMLElement;
       if (Number(element.id) === currentDataIndex) {
         element.append(wordElement);
@@ -27,7 +34,6 @@ export function renderSourceBlock(currentDataIndex: number, correctWords: string
 
   sourceBlock.addEventListener('dragover', (event) => {
     event.preventDefault(); // to be abble to drop
-    // if (isGuess) return;
     sourceBlock.classList.add('drag-over');
   });
 
@@ -43,7 +49,9 @@ export function renderSourceBlock(currentDataIndex: number, correctWords: string
     if (!wordText) return;
 
     // find element by text
-    const draggedEl = document.querySelector(`.sentence__word.dragging`) as HTMLElement;
+    const draggedEl = document.querySelector(
+      '.sentence__word.dragging',
+    ) as HTMLElement;
     if (!draggedEl) return;
 
     sourceBlock.appendChild(draggedEl);

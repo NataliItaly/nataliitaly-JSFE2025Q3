@@ -1,30 +1,31 @@
-import { loadLevelData, loadLevelRoundSData } from "../helpers/loadLevelData";
-import { renderSentence } from "./renderSentence";
-import { Sentence } from "./renderSentence";
-import { applyWordsBackground } from "../utils/applyWordsBackground";
-import { shuffleArray } from "../utils/shuffleArray";
-import { setIsGuess, onDragStart, onDragEnd, enableDrag } from "../helpers/dragHandlers";
-import { renderAudioBlock } from "./renderAudioBlock";
-import { renderHintsBlock } from "./renderHintsBlock";
-import { renderSourceBlock } from "./renderSourceBlock";
-import { renderWordElement } from "./renderWordElement";
-import { renderResultBlock } from "./renderResultBlock";
-import { renderButtonsBlock } from "./renderButtonsBlock";
-import { RoundResultWords, getGameRoundCount, setNewGameRound, getCurrentRoundWords, setGameWord, deleteGameWord, setRoundComplete, setRoundWin } from "../helpers/gameResultState";
-import { getCurrentLevel, getCurrentRound, getCurrentSentence } from "../helpers/levelState";
-import { renderSettingsBlock } from "./renderSettingsBlock";
-import { getGameContent } from "../helpers/gameRoot";
+import { loadLevelData } from '../helpers/loadLevelData';
+import { renderSentence, Sentence } from './renderSentence';
+import { applyWordsBackground } from '../utils/applyWordsBackground';
+import { shuffleArray } from '../utils/shuffleArray';
+import { enableDrag } from '../helpers/dragHandlers';
+import { renderAudioBlock } from './renderAudioBlock';
+import { renderHintsBlock } from './renderHintsBlock';
+import { renderSourceBlock } from './renderSourceBlock';
+import { renderWordElement } from './renderWordElement';
+import { renderResultBlock } from './renderResultBlock';
+import { renderButtonsBlock } from './renderButtonsBlock';
+import { setNewGameRound } from '../helpers/gameResultState';
+import {
+  getCurrentLevel,
+  getCurrentRound,
+  getCurrentSentence,
+} from '../helpers/levelState';
+import { renderSettingsBlock } from './renderSettingsBlock';
+import { getGameContent } from '../helpers/gameRoot';
 
 export async function renderGame() {
   const level = getCurrentLevel();
   const round = getCurrentRound();
-  console.log('level', level, 'round', round);
-
   const data = await loadLevelData(level);
-  // get how many rounds in current level
-  const roundsCount = data.roundsCount;
-  const game = data.rounds;
 
+  // get how many rounds in current level
+  const { roundsCount } = data;
+  const game = data.rounds;
 
   const settingsBlock = renderSettingsBlock(roundsCount);
 
@@ -35,13 +36,13 @@ export async function renderGame() {
 
   // set new game round
   setNewGameRound();
-  // const currentDataIndex = getGameRoundCount() ? getGameRoundCount() - 1 : 0;
+
   // current round from data
   const currentRound = game[currentDataIndex];
   if (!currentRound) return;
 
   // get current sentence
-  let currentQuestionIndex = getCurrentSentence();
+  const currentQuestionIndex = getCurrentSentence();
   const currentData: Sentence = currentRound.words[currentQuestionIndex];
   if (!currentData) return;
 
@@ -58,17 +59,21 @@ export async function renderGame() {
     if (i === arr.length - 1) {
       wordEl.dataset.position = 'last';
     }
-    wordEl.style.zIndex = String((arr.length - 1 - Number(wordEl.dataset.count)) * 10);
+    wordEl.style.zIndex = String(
+      (arr.length - 1 - Number(wordEl.dataset.count)) * 10,
+    );
     return wordEl;
   });
 
   // shuffled sentence for show to user
-  const shuffledWordElements = shuffleArray(originalWordElements.map(el => el.cloneNode(true) as HTMLElement));
+  const shuffledWordElements = shuffleArray(
+    originalWordElements.map((el) => el.cloneNode(true) as HTMLElement),
+  );
   shuffledWordElements.forEach(enableDrag);
   const randomWordsSentence = renderSentence(shuffledWordElements);
 
   const resultBlock = renderResultBlock(correctWords);
-  const buttonsBlock = renderButtonsBlock(correctWords, originalWordElements, roundsCount);
+  const buttonsBlock = renderButtonsBlock(correctWords, originalWordElements);
   const hintsBlock = renderHintsBlock(currentData.textExampleTranslate);
   const audioBlock = renderAudioBlock(currentData.audioExample);
   const sourceBlock = renderSourceBlock(currentDataIndex, correctWords);
@@ -76,11 +81,16 @@ export async function renderGame() {
 
   const gameContent = getGameContent();
   if (gameContent) {
-    //gameContent.append(settingsBlock, audioBlock, hintsBlock, sourceBlock, resultBlock, buttonsBlock);
-    gameContent.replaceChildren(settingsBlock, audioBlock, hintsBlock, buttonsBlock, sourceBlock, resultBlock)
+    gameContent.replaceChildren(
+      settingsBlock,
+      audioBlock,
+      hintsBlock,
+      buttonsBlock,
+      sourceBlock,
+      resultBlock,
+    );
   }
 
   // apply background for word elements after they appeared in DOM
   applyWordsBackground(randomWordsSentence);
 }
-

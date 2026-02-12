@@ -1,5 +1,3 @@
-import { getStorageData } from "./storage";
-
 export interface HintStorage {
   isAllowed: boolean;
 }
@@ -14,10 +12,7 @@ export function isAudioAllowed(): boolean {
 }
 
 export function setAudioAllowed(value: boolean): void {
-  localStorage.setItem(
-    'audioHint',
-    JSON.stringify({ isAllowed: value })
-  );
+  localStorage.setItem('audioHint', JSON.stringify({ isAllowed: value }));
 }
 
 export function toggleAudioAllowed(): boolean {
@@ -25,4 +20,3 @@ export function toggleAudioAllowed(): boolean {
   setAudioAllowed(newValue);
   return newValue;
 }
-

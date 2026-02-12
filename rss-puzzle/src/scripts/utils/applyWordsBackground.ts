@@ -1,30 +1,38 @@
 export function applyWordsBackground(sentence: HTMLElement, bg?: string): void {
-    const sentenceWidth: number = 800;
-    const wordElements: HTMLElement[] = Array.from(sentence.querySelectorAll('.sentence__word'));
-    const wordWidth: number = sentenceWidth / wordElements.length;
-    let offsetX = 0;
+  const sentenceWidth: number = 800;
+  const wordElements: HTMLElement[] = Array.from(
+    sentence.querySelectorAll('.sentence__word'),
+  );
+  const wordWidth: number = sentenceWidth / wordElements.length;
+  let offsetX = 0;
 
-    wordElements.forEach((el, i, arr) => {
-      el.dataset.count = String(i);
-      el.style.width = `${wordWidth}px`;
+  wordElements.forEach((el, i) => {
+    const elem = el;
+    if (elem) {
+      elem.dataset.count = String(i);
+      elem.style.width = `${wordWidth}px`;
 
       if (bg) {
-        el.style.backgroundImage = `url(${bg})`;
-        el.style.backgroundSize = `${sentenceWidth}px`;
+        elem.style.backgroundImage = `url(${bg})`;
+        elem.style.backgroundSize = `${sentenceWidth}px`;
       }
+    }
 
-      // for ::after
-      if (bg) {
-        el.style.setProperty('--bg-image', `url(.${bg})`);
-        el.style.setProperty('--bg-size', `${sentenceWidth}px`);
-      }
-    });
+    // for ::after pseudoelement
+    if (bg) {
+      el.style.setProperty('--bg-image', `url(.${bg})`);
+      el.style.setProperty('--bg-size', `${sentenceWidth}px`);
+    }
+  });
 
-    requestAnimationFrame(() => {
-      wordElements.forEach(el => {
-        el.style.backgroundPosition = `-${offsetX}px center`;
+  requestAnimationFrame(() => {
+    wordElements.forEach((el) => {
+      const elem = el;
+      if (elem) {
+        elem.style.backgroundPosition = `-${offsetX}px center`;
         offsetX += wordWidth;
-        el.style.setProperty('--bg-position', `-${offsetX}px center`);
-      });
+        elem.style.setProperty('--bg-position', `-${offsetX}px center`);
+      }
     });
+  });
 }

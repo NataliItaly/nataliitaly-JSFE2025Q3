@@ -6,7 +6,7 @@ interface InputGroup {
 }
 
 interface ButtonProps {
-  className: string  | string[];
+  className: string | string[];
   id: string;
   type: 'button' | 'submit' | 'reset';
   text: string;
@@ -18,14 +18,22 @@ interface ElementProps<K extends keyof HTMLElementTagNameMap> {
   className: string | string[];
   id?: string;
   text?: string;
-  attributes?: {name: string, value: string}[]
+  attributes?: { name: string; value: string }[];
 }
 
-export function createInputGroup({labelName, placeholder, pattern, minlength}: InputGroup) {
+export function createInputGroup({
+  labelName,
+  placeholder,
+  pattern,
+  minlength,
+}: InputGroup) {
   const inputGroup = document.createElement('div');
   inputGroup.className = 'form__group';
 
-  const inputName = labelName.split('-').map((el, i) => i === 0 ? el[0]?.toUpperCase() + el.slice(1) : el).join(' ');
+  const inputName = labelName
+    .split('-')
+    .map((el) => (el ? el.charAt(0).toUpperCase() + el.slice(1) : el))
+    .join(' ');
 
   const label = document.createElement('label');
   label.setAttribute('for', labelName);
@@ -54,7 +62,13 @@ export function createInputGroup({labelName, placeholder, pattern, minlength}: I
   return inputGroup;
 }
 
-export function createButtonElement({className, id, text, type, isDisabled}: ButtonProps) {
+export function createButtonElement({
+  className,
+  id,
+  text,
+  type,
+  isDisabled,
+}: ButtonProps) {
   const button = document.createElement('button');
   button.id = id;
   button.type = type;
@@ -73,7 +87,13 @@ export function createButtonElement({className, id, text, type, isDisabled}: But
   return button;
 }
 
-export function createElement<K extends keyof HTMLElementTagNameMap>({tag, className, id, text, attributes}: ElementProps<K>): HTMLElementTagNameMap[K] {
+export function createElement<K extends keyof HTMLElementTagNameMap>({
+  tag,
+  className,
+  id,
+  text,
+  attributes,
+}: ElementProps<K>): HTMLElementTagNameMap[K] {
   const element = document.createElement(tag);
   if (id) {
     element.id = id;
@@ -88,9 +108,7 @@ export function createElement<K extends keyof HTMLElementTagNameMap>({tag, class
   }
 
   if (attributes) {
-    for (let attr of attributes) {
-      element.setAttribute(attr.name, attr.value);
-    }
+    attributes.forEach((attr) => element.setAttribute(attr.name, attr.value));
   }
 
   return element;

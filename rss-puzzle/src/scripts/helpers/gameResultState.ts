@@ -7,17 +7,22 @@ export interface RoundResultWords {
 
 export const gameResult: RoundResultWords[] = [];
 
+// get number of current round
+export function getGameRoundCount(): number {
+  return gameResult.length;
+}
+
 // set new round
 export function setNewGameRound(): void {
   const prevGameRoundCount = getGameRoundCount();
   const newRoundCount = prevGameRoundCount ? prevGameRoundCount + 1 : 1;
-  const newRound: RoundResultWords = {round: newRoundCount, words: [], isComplete: false, isWin: false};
+  const newRound: RoundResultWords = {
+    round: newRoundCount,
+    words: [],
+    isComplete: false,
+    isWin: false,
+  };
   gameResult.push(newRound);
-}
-
-// get number of current round
-export function getGameRoundCount(): number {
-  return gameResult.length;
 }
 
 export function getCurrentGameRound(): RoundResultWords {
@@ -40,9 +45,10 @@ export function setGameWord(word: string): void {
 // delete word from current round words
 export function deleteGameWord(word: string): void {
   const current = getGameRoundCount();
-  const wordIndex: number | undefined = gameResult[current - 1]?.words.indexOf(word);
+  const wordIndex: number | undefined =
+    gameResult[current - 1]?.words.indexOf(word);
   if (wordIndex) {
-    gameResult[current - 1]?.words.splice(wordIndex, 1)
+    gameResult[current - 1]?.words.splice(wordIndex, 1);
   }
 }
 

@@ -14,8 +14,11 @@ export function onDragStart(event: DragEvent) {
     return;
   }
   const target = event.currentTarget as HTMLElement;
-  event.dataTransfer?.setData('text/plain', target.textContent);
-  event.dataTransfer!.effectAllowed = 'move';
+  const dataTrans = event.dataTransfer;
+  if (dataTrans) {
+    dataTrans.setData('text/plain', target.textContent);
+    dataTrans.effectAllowed = 'move';
+  }
   target.classList.add('dragging');
 }
 
@@ -28,7 +31,10 @@ export function onDragEnd(event: DragEvent) {
 }
 
 export function enableDrag(word: HTMLElement) {
-  word.draggable = true;
-  word.addEventListener('dragstart', onDragStart);
-  word.addEventListener('dragend', onDragEnd);
+  const elem = word;
+  if (elem) {
+    elem.draggable = true;
+    elem.addEventListener('dragstart', onDragStart);
+    elem.addEventListener('dragend', onDragEnd);
+  }
 }
