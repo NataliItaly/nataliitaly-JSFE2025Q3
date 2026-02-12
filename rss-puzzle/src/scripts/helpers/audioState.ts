@@ -8,7 +8,7 @@ export function getAudioHintStorage(): HintStorage {
   return raw ? JSON.parse(raw) : { isAllowed: false };
 }
 
-const a =   4;
+const a =   6;
 
 
 export function isAudioAllowed(): boolean {
