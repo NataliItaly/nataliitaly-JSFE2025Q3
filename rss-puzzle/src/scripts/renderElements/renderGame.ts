@@ -1,4 +1,4 @@
-import { loadLevelData } from "../helpers/loadLevelData";
+import { loadLevelData, loadLevelRoundSData } from "../helpers/loadLevelData";
 import { renderSentence } from "./renderSentence";
 import { Sentence } from "./renderSentence";
 import { applyWordsBackground } from "../utils/applyWordsBackground";
@@ -11,16 +11,11 @@ import { renderWordElement } from "./renderWordElement";
 import { renderResultBlock } from "./renderResultBlock";
 import { renderButtonsBlock } from "./renderButtonsBlock";
 import { RoundResultWords, getGameRoundCount, setNewGameRound, getCurrentRoundWords, setGameWord, deleteGameWord, setRoundComplete, setRoundWin } from "../helpers/gameResultState";
-import { getCurrentLevel, getCurrentRound } from "../helpers/levelState";
+import { getCurrentLevel, getCurrentRound, getCurrentSentence } from "../helpers/levelState";
 import { renderSettingsBlock } from "./renderSettingsBlock";
 import { getGameContent } from "../helpers/gameRoot";
 
 export async function renderGame() {
-  //const gameContent = document.getElementById('game-content') as HTMLElement | null;
-  //console.log(gameContent)
-  //if (!gameContent) return;
-  //gameContent.innerHTML = '';
-
   const level = getCurrentLevel();
   const round = getCurrentRound();
   console.log('level', level, 'round', round);
@@ -29,6 +24,7 @@ export async function renderGame() {
   // get how many rounds in current level
   const roundsCount = data.roundsCount;
   const game = data.rounds;
+
 
   const settingsBlock = renderSettingsBlock(roundsCount);
 
@@ -44,7 +40,8 @@ export async function renderGame() {
   const currentRound = game[currentDataIndex];
   if (!currentRound) return;
 
-  let currentQuestionIndex = 0;
+  // get current sentence
+  let currentQuestionIndex = getCurrentSentence();
   const currentData: Sentence = currentRound.words[currentQuestionIndex];
   if (!currentData) return;
 
@@ -71,7 +68,7 @@ export async function renderGame() {
   const randomWordsSentence = renderSentence(shuffledWordElements);
 
   const resultBlock = renderResultBlock(correctWords);
-  const buttonsBlock = renderButtonsBlock(correctWords, originalWordElements);
+  const buttonsBlock = renderButtonsBlock(correctWords, originalWordElements, roundsCount);
   const hintsBlock = renderHintsBlock(currentData.textExampleTranslate);
   const audioBlock = renderAudioBlock(currentData.audioExample);
   const sourceBlock = renderSourceBlock(currentDataIndex, correctWords);
@@ -80,7 +77,7 @@ export async function renderGame() {
   const gameContent = getGameContent();
   if (gameContent) {
     //gameContent.append(settingsBlock, audioBlock, hintsBlock, sourceBlock, resultBlock, buttonsBlock);
-    gameContent.replaceChildren(settingsBlock, audioBlock, hintsBlock, sourceBlock, resultBlock, buttonsBlock)
+    gameContent.replaceChildren(settingsBlock, audioBlock, hintsBlock, buttonsBlock, sourceBlock, resultBlock)
   }
 
   // apply background for word elements after they appeared in DOM

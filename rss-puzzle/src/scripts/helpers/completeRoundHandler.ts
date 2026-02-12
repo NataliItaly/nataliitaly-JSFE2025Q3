@@ -2,6 +2,7 @@ import { setRoundComplete } from "./gameResultState";
 import { setIsGuess } from "./dragHandlers";
 import { setAudioAllowed } from "./audioState";
 import { setHintAllowed, setHint } from "./hintsState";
+import { getCurrentRound, getCurrentSentence, setCurrentRound, setCurrentSentence } from "./levelState";
 
 export function completeRoundHandler() {
   // update game state
@@ -49,5 +50,23 @@ export function completeRoundHandler() {
   const checkBtn = document.getElementById('check-btn') as HTMLElement | null;
   if (checkBtn) {
     checkBtn.classList.remove('game__check-btn_visible')
+  }
+  const currentSentence = getCurrentSentence();
+  if (currentSentence === 2) {
+    const nextRound = getCurrentRound() + 1;
+    /* setCurrentRound(nextRound);
+    setCurrentSentence(0); */
+    const nextRoundBtn = document.getElementById('next-round-btn') as HTMLButtonElement | null;
+    if (nextRoundBtn) {
+      nextRoundBtn.classList.add('game__next-round-btn_visible')
+    }
+    const continueBtn = document.getElementById('continue-btn') as HTMLButtonElement | null;
+    if (continueBtn) {
+      continueBtn.classList.add('game__continue-btn_visible');
+    }
+    const autoCompleteBtn = document.getElementById('autocomplete-btn') as HTMLButtonElement | null;
+    if (autoCompleteBtn) {
+      autoCompleteBtn.classList.add('game__autocomplete-btn_hidden');
+    }
   }
 }

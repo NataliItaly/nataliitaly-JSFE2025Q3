@@ -1,5 +1,5 @@
 import { createElement } from "../utils/createElement";
-import { setCurrentLevel, getCurrentLevel, setCurrentRound, getCurrentRound } from "../helpers/levelState";
+import { setCurrentLevel, getCurrentLevel, setCurrentRound, getCurrentRound, getCurrentSentence } from "../helpers/levelState";
 import { renderGame } from "./renderGame";
 
 export function renderSettingsBlock(roundsCount: number): HTMLElement {
@@ -47,7 +47,9 @@ export function renderSettingsBlock(roundsCount: number): HTMLElement {
   const settingsTitleBlock = createElement({tag: 'div', className: 'settings__title-block', id:'settings-title-block'});
   const settingsLevelTitle = createElement({tag: 'h2', className: 'settings__title', id: 'settings-level-title', text: `Level ${getCurrentLevel()}`});
   const settingsRoundTitle = createElement({tag: 'h2', className: 'settings__title', id: 'settings-round-title', text: `Round ${getCurrentRound()}`});
-  settingsTitleBlock.append(settingsLevelTitle, settingsRoundTitle);
+  const settingsSentenceTitle = createElement({tag: 'h2', className: 'settings__title', id: 'settings-sentence-title', text: `Sentence ${getCurrentSentence() + 1}`});
+
+  settingsTitleBlock.append(settingsLevelTitle, settingsRoundTitle, settingsSentenceTitle);
 
   selectBlock.append(levelSelect, roundSelect);
   settingsBlock.append(selectBlock, settingsTitleBlock);

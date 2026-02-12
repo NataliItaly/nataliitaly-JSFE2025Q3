@@ -1,61 +1,81 @@
 import { createElement } from "../utils/createElement";
-import { setIsGuess, getIsGuess } from "../helpers/dragHandlers";
-//import { syncResultWords } from "../utils/syncResultWord";
+import { renderWordElement } from "./renderWordElement";
+import { getIsGuess } from "../helpers/dragHandlers";
 import { updateCheckButton } from "../helpers/updateCheckButton";
-import { getCurrentGameRound, getCurrentRoundWords, getGameRoundCount, getRoundComplete, setGameWord, deleteGameWord } from "../helpers/gameResultState";
+import { getCurrentGameRound,  getCurrentRoundWords, getGameRoundCount, getRoundComplete, setGameWord, deleteGameWord } from "../helpers/gameResultState";
+import { getGameState, getCurrentSentence } from "../helpers/levelState";
 
 export function renderResultBlock(correctWords: string[]): HTMLElement {
   const resultBlock = createElement({tag: 'div', className: 'game__result'});
-  for (let i = 0; i < 2; i++) {
+  const { sentences } = getGameState();
+  const activeIndex = getCurrentSentence();
+
+  for (let i = 0; i < 10; i++) {
     const resultRow = createElement({tag: 'div', id: String(i), className: 'game__result-row'});
+    const sentenceData = sentences[i];
+    if (sentenceData?.sentence) {
+      sentenceData.sentence.split(' ').forEach(word => {
+        const wordEl = renderWordElement(word);
+        wordEl.classList.add('sentence__word_guess');
+
+        if (sentenceData.guess) {
+          wordEl.draggable = false;
+          wordEl.classList.add('sentence__word_guess');
+        }
+        resultRow.append(wordEl)
+      });
+    }
+
+    if (i !== activeIndex) {
+      resultRow.classList.add('locked');
+    }
+
     resultBlock.append(resultRow)
   }
 
   resultBlock.addEventListener('dragover', (event) => {
-    const block = event.target as HTMLElement;
-    if (block.classList.contains('game__result-row')) {
-      event.preventDefault(); // to be abble to drop
+    const row = event.target as HTMLElement;
+    if (row.classList.contains('game__result-row')) {
       if (getIsGuess()) return;
-        block.classList.add('drag-over');
+      if (!row || row.id !== String(activeIndex)) return;
+      event.preventDefault(); // to be abble to drop
+      row.classList.add('drag-over');
     }
   });
 
   resultBlock.addEventListener('dragleave', (event) => {
-    const block = event.target as HTMLElement;
-    if (block.classList.contains('game__result-row')) {
-      block.classList.remove('drag-over');
+    const row = event.target as HTMLElement;
+    if (row.classList.contains('game__result-row')) {
+      row.classList.remove('drag-over');
     }
   });
 
   resultBlock.addEventListener('drop', (event) => {
-    const block = event.target as HTMLElement;
-    if (block.classList.contains('game__result-row')) {
-      event.preventDefault();
-      block.classList.remove('drag-over');
-
-      const wordText = event.dataTransfer?.getData('text/plain');
-      if (!wordText) return;
+    event.preventDefault();
+    const row = event.target as HTMLElement;
+    if (!row || row.id !== String(activeIndex)) return;
+    if (row.classList.contains('game__result-row')) {
+      row.classList.remove('drag-over');
 
       // find element by text
       const draggedEl = document.querySelector(`.sentence__word.dragging`) as HTMLElement;
       if (!draggedEl) return;
 
-      block.appendChild(draggedEl);
+      row.appendChild(draggedEl);
       setGameWord(draggedEl.textContent);
-
 
       // update buttons state
       updateCheckButton(correctWords);
     }
   });
 
-  resultBlock.addEventListener('dragover', (event) => event.preventDefault());
 
   resultBlock.addEventListener('click', (event) => {
     const target = event.target as HTMLElement;
+    const wordElement = target.closest('.sentence__word') as HTMLElement | null;
+    if (!wordElement) return;
     const currentIndex: number = getGameRoundCount() - 1;
     if (target.closest(`[id="${currentIndex}"]`)) {
-      const wordElement = target.closest('.sentence__word') as HTMLElement | null;
       const isCompleteRound = getRoundComplete()
       if (!wordElement || isCompleteRound) return;
 

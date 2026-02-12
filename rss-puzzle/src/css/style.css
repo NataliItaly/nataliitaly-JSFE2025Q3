@@ -323,21 +323,26 @@ main {
 }
 
 .game__source {
+  max-width: 768px;
   min-height: 100px;
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 10px;
   transition: 0.4s;
+  margin: 0 auto;
 }
 
 .game__result {
-  height:  fit-content; /*600px;*/
+  max-width: 768px;
+  height:  fit-content;
   border-radius: 10px;
   background-color: #7fc1ff;
   transition: 0.4s;
   position: relative;
+  margin: 0 auto;
 }
+
 .game__result-row {
   height: 60px;
    display: flex;
@@ -351,16 +356,21 @@ main {
   border-bottom: 1px solid #b7b7b8;
 }
 
+.game__result-row.locked {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
 .game__source.drag-over,
 .game__result.drag-over {
   background-color: #63d5f8;
 }
 
 .game__buttons {
-  max-width: 500px;
+  max-width: 768px;
   height: 45px;
   display: flex;
-  justify-content: center;
+  justify-content: end;
   padding: 0 20px;
   margin: 5px auto;
 }
@@ -425,6 +435,18 @@ main {
   display: none;
 }
 
+.game__next-round-btn {
+  display: none;
+  background: #f74896;
+  border: 3px solid #a30c97;
+  padding: 15px 25px;
+  margin: 30px auto;
+}
+
+.game__next-round-btn_visible {
+  display: flex;
+}
+
 .game__hint {
   width: 100%;
   max-width: 700px;
@@ -432,7 +454,7 @@ main {
   justify-content: space-between;
   gap: 10px;
   align-items: center;
-  margin: 5px auto;
+  margin: 10px auto;
 }
 
 .game__hint-text {
@@ -519,7 +541,8 @@ main {
 }
 
 .sentence {
-  max-width: 800px;
+  width: 100%;
+  max-width: 768px;
   flex-grow: 1;
   display: flex;
   /* flex-wrap: wrap; */
@@ -529,13 +552,14 @@ main {
 
 .sentence__word {
   min-width: 50px;
-  max-width: 280px;
-  flex: 0 1 auto;
+  max-width: 100px;
+  flex: 1 0 auto;
   height: 60px;
   display: flex;
   justify-content: center;
   align-items: center;
   margin-right: -7px;
+  font-size: 13px;
   text-align: center;
   background-color: #f3f76b;
   border-radius: 5px;
@@ -619,10 +643,6 @@ main {
   border: 3px solid green;
 }
 
-.sentence__word_correct::after {
-
-}
-
 .sentence__word_correct::before {
   background: #7fc1ff;
 }
@@ -638,10 +658,6 @@ main {
   background: #7fc1ff;
 }
 
-.sentence__word_noncorrect::after {
-
-}
-
 .sentence__word_guess {
   background-color: #adfd88;
   border-color: #0efa49;
@@ -655,6 +671,11 @@ main {
 
 .sentence__word.sentence__word_guess:not([data-position="last"])::after {
   background: #adfd88;
+}
+
+.game__result .sentence__word {
+  pointer-events: none;
+  cursor: not-allowed;
 }
 
 .footer {
