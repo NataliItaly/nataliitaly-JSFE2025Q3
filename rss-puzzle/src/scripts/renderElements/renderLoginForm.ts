@@ -75,13 +75,15 @@ export function renderLoginForm() {
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
+    const nameInput = document.getElementById('first-name') as HTMLInputElement;
+    const surInput = document.getElementById('surname') as HTMLInputElement;
 
-    if (!firstNameInput || !surnameInput) {
+    if (!nameInput || !surInput) {
       console.error('Input elements not found');
     } else {
       const formData: StorageData = {
-        firstName: firstNameInput.value,
-        surname: surnameInput.value,
+        firstName: nameInput.value,
+        surname: surInput.value,
       };
 
       loginContainer.classList.remove('login_active');
