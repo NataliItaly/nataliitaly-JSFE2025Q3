@@ -2,6 +2,7 @@ export interface HintStorage {
   isAllowed: boolean;
 }
 
+// set audio hints state
 export function getAudioHintStorage(): HintStorage {
   const raw = localStorage.getItem('audioHint');
   return raw ? JSON.parse(raw) : { isAllowed: false };
