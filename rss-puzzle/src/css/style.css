@@ -355,7 +355,6 @@ main {
 .game__result-row {
   height: 60px;
   display: flex;
-  justify-content: center;
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
@@ -554,14 +553,13 @@ main {
   max-width: 768px;
   flex-grow: 1;
   display: flex;
-  /* flex-wrap: wrap; */
   gap: 10px;
   justify-content: center;
 }
 
 .sentence__word {
   min-width: 50px;
-  max-width: 100px;
+  max-width: 80px;
   flex: 1 0 auto;
   height: 60px;
   display: flex;
