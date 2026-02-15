@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
     />
 
-    <title>reveal.js</title>
+    <title>SVG Presentation</title>
 
     <link rel="stylesheet" href="dist/reset.css" />
     <link rel="stylesheet" href="dist/reveal.css" />
@@ -15,6 +15,7 @@
 
     <!-- Theme used for syntax highlighted code -->
     <link rel="stylesheet" href="plugin/highlight/monokai.css" />
+    <link rel="shortcut icon" href="./favicon.ico" type="image/x-icon" />
   </head>
   <body>
     <div class="reveal">
@@ -78,10 +79,57 @@
         </section>
         <section>
           <h2>SVG attributes</h2>
+          <section>
+            <h2>Global HTML Attributes</h2>
+            <ul>
+              <li>id Unique identifier</li>
+              <li>class CSS class</li>
+              <li>style Inline CSS</li>
+              <li>title Tooltip text</li>
+              <li>tabindex Keyboard focus</li>
+              <li>aria-* Accessibility attributes</li>
+              <li>data-* Custom data attributes</li>
+            </ul>
+          </section>
+          <section>
+            <h2>Core SVG-Specific Attributes</h2>
+          </section>
           <ul>
-            <li>xmlns="http://www.w3.org/2000/svg"</li>
-            <li>width / height</li>
-            <li>viewbox</li>
+            <li><span style="text-transform: uppercase">xmlns</span></li>
+            <li>
+              <span style="text-transform: uppercase">width / height</span>
+            </li>
+            <li><span style="text-transform: uppercase">viewbox</span></li>
+            <li>
+              <span style="text-transform: uppercase">preserveAspectRatio</span>
+            </li>
+            <li>
+              <span style="text-transform: uppercase">fill</span> Inside color
+            </li>
+            <li>
+              <span style="text-transform: uppercase">stroke</span> Outline
+              color
+            </li>
+            <li>
+              <span style="text-transform: uppercase">stroke-width</span>
+              Outline thickness
+            </li>
+            <li>
+              <span style="text-transform: uppercase">opacity</span>
+              Transparency
+            </li>
+            <li>
+              <span style="text-transform: uppercase">transform</span>
+              Rotate/scale/move
+            </li>
+            <li>
+              <span style="text-transform: uppercase">display</span> Show/hide
+            </li>
+            <li>
+              <span style="text-transform: uppercase"
+                >Animation Attributes</span
+              >
+            </li>
           </ul>
         </section>
         <section>
@@ -191,6 +239,22 @@
           >
             <rect width="350" height="200"></rect>
           </svg>
+        </section>
+        <section>
+          <h2>Viewbox</h2>
+          <video controls width="750">
+            <source src="./assets/video/viewbox.mp4" type="video/mp4" />
+          </video>
+          <div style="padding: 20px">
+            <svg
+              width="200"
+              height="200"
+              viewBox="25 25 50 50"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle cx="50" cy="50" r="40" fill="orange" />
+            </svg>
+          </div>
         </section>
         <section>
           <h2>SVG Grid</h2>

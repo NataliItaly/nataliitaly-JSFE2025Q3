@@ -72,7 +72,8 @@ If the SVG is inline inside a normal HTML5 document:
     <circle cx="50" cy="50" r="60" />
   </svg>
 </body>
-</html>```
+</html>
+```
 
 **Because in HTML5, the browser automatically places <svg> elements in the correct SVG namespace.**
 
@@ -97,17 +98,27 @@ min-x	X coordinate of the top-left corner of the viewBox
 min-y	Y coordinate of the top-left corner of the viewBox
 width	Width of the rectangle in user coordinates
 height	Height of the rectangle in user coordinates
-2️⃣ Analogy: Map and window
 
-Imagine:
+2️⃣ Analogy: Map and window
 You have a big map of a city (your drawing coordinates).
 You put a window over the map (the viewBox).
 The window shows only part of the map.
 Then you resize the window to fit a frame on your wall (the <svg> element on the page).
 
 **The viewBox controls what portion of the drawing you see.**
-
 **The width and height of <svg> control how big the window appears on the page.**
+
+4️⃣ Changing the viewBox “moves the camera”
+
+6️⃣ Practical way to think about it
+viewBox = coordinate system of your drawing + window to see it
+<svg width/height> = actual size of SVG on the page
+Together → SVG content scales automatically
+
+7️⃣ Small tip for beginners
+Always define viewBox in SVG exports (like Figma does).
+It lets your SVG scale nicely on any screen.
+Without viewBox, resizing your SVG may crop or stretch the drawing.
 
 ## SVG grid
 
