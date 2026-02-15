@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+
+    <title>reveal.js</title>
+
+    <link rel="stylesheet" href="dist/reset.css" />
+    <link rel="stylesheet" href="dist/reveal.css" />
+    <link rel="stylesheet" href="dist/theme/beige.css" />
+
+    <!-- Theme used for syntax highlighted code -->
+    <link rel="stylesheet" href="plugin/highlight/monokai.css" />
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section>
+          <h1>SVG</h1>
+          <h3>SVG stands for Scalable Vector Graphics.</h3>
+          <p>
+            Scalable Vector Graphics (SVG) is an XML-based
+            <span title="👉 A markup language uses tags to describe data"
+              >markup language</span
+            >
+            for describing two-dimensional based vector graphics.
+          </p>
+          <ul>
+            <li>SVG is used to define vector-based graphics for the Web</li>
+            <li>SVG defines graphics in XML format</li>
+            <li>Each element and attribute in SVG files can be animated</li>
+            <li>SVG is a W3C recommendation</li>
+            <li>
+              SVG integrates with other standards, such as CSS, DOM, XSL and
+              JavaScript
+            </li>
+          </ul>
+        </section>
+        <section data-visibility="hidden">
+          <h2>Browser support of SVG</h2>
+          <a href="https://caniuse.com/?search=svg">Can I use</a>
+        </section>
+        <section>Slide 2</section>
+      </div>
+    </div>
+
+    <script src="dist/reveal.js"></script>
+    <script src="plugin/notes/notes.js"></script>
+    <script src="plugin/markdown/markdown.js"></script>
+    <script src="plugin/highlight/highlight.js"></script>
+    <script>
+      // More info about initialization & config:
+      // - https://revealjs.com/initialization/
+      // - https://revealjs.com/config/
+      Reveal.initialize({
+        hash: true,
+        showHiddenSlides: true,
+
+        slideNumber: 'c/t',
+
+        // Learn about plugins: https://revealjs.com/plugins/
+        plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+      });
+    </script>
+  </body>
+</html>
