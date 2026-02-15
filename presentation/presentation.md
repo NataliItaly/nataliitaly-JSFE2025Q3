@@ -37,6 +37,77 @@ The use of XML in SVG allows for several key advantages:
 ###### SVG has been developed by the World Wide Web Consortium (W3C) since 1999.
 
 # Inline SVG
+<svg> behaves like a normal HTML element (similar to a <div>)
+
+## SVG attributes
+
+- xmlns="http://www.w3.org/2000/svg"
+- width / height
+- viewbox
+
+## xmlns="http://www.w3.org/2000/svg"
+
+*Not all SVGs need xmlns="http://www.w3.org/2000/svg" — it depends on where and how the SVG is used.*
+✅ When xmlns is required
+
+- 1️⃣ Used as a standalone file (.svg)
+If you create a file like:
+
+<!-- file: icon.svg -->
+```<svg width="200" height="200" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="50" cy="50" r="60" />
+</svg>```
+
+The xmlns is required because XML needs to know which namespace the elements belong to.
+Without it, the SVG may not render correctly.
+
+- 2️⃣ Embedded in XHTML (not regular HTML)
+❌ When xmlns is NOT required
+If the SVG is inline inside a normal HTML5 document:
+
+```<!DOCTYPE html>
+<html>
+<body>
+  <svg width="200" height="200">
+    <circle cx="50" cy="50" r="60" />
+  </svg>
+</body>
+</html>```
+
+**Because in HTML5, the browser automatically places <svg> elements in the correct SVG namespace.**
+
+🔎 Why it exists
+**xmlns="http://www.w3.org/2000/svg" defines the XML namespace for SVG elements.**
+It tells parsers: “These tags belong to the SVG specification.”
+
+## Width and Height
+If width or height equal or less to 0 the element will NOT be displayed
+
+## Viewbox
+1️⃣ What viewBox really is
+
+Think of viewBox as a window or camera that looks at your SVG drawing.
+
+Your SVG shapes live in “user space” — basically a coordinate system where you place things (x, y positions).
+
+The viewBox defines which part of this space you are looking at and how it fits into the actual SVG element on the page.
+
+Where:
+min-x	X coordinate of the top-left corner of the viewBox
+min-y	Y coordinate of the top-left corner of the viewBox
+width	Width of the rectangle in user coordinates
+height	Height of the rectangle in user coordinates
+2️⃣ Analogy: Map and window
+
+Imagine:
+You have a big map of a city (your drawing coordinates).
+You put a window over the map (the viewBox).
+The window shows only part of the map.
+Then you resize the window to fit a frame on your wall (the <svg> element on the page).
+
+**The viewBox controls what portion of the drawing you see.**
+
+**The width and height of <svg> control how big the window appears on the page.**
 
 ## SVG grid
 
@@ -44,3 +115,6 @@ We examine how Scalable Vector Graphics (SVG) represents the positions and sizes
 
 For all elements, SVG uses a coordinate system or grid system. That is, the **top left corner of the document is considered to be the point (0,0), or point of origin**. Positions are then measured in pixels from the top left corner, with the positive x direction being to the right, and the positive y direction being to the bottom.
 
+![SVG grid](./assets/images/grid-coords.png)
+
+The width and height of the SVG image is defined with the width and height attributes
