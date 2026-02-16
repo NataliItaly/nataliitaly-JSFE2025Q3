@@ -310,12 +310,12 @@
         <section>
           <h2>What is inside svg tag</h2>
           <ul>
-            <li>Geometrical forms</li>
+            <li>Geometric forms</li>
             <li>Some HTML tags</li>
           </ul>
         </section>
         <section>
-          <h2>Methods to build geometrical forms</h2>
+          <h2>Methods to build geometric forms</h2>
           <section>
             <h3>Rectangle</h3>
             <pre>
@@ -498,22 +498,155 @@
         </section>
         <section>
           <h3>TextPath</h3>
-          <section>
-            <pre><code>
-              <svg height="200" width="350" xmlns="http://www.w3.org/2000/svg">
-                <path id="lineAC" d="M 30 180 q 150 -250 300 0" stroke="blue" stroke-width="2" fill="none"/>
-                <text style="fill:red;font-size:25px;">
-                  <textPath href="#lineAC" startOffset="80">I love SVG! I love SVG!</textPath>
-                </text>
-              </svg>
-            </code></pre>
-          </section>
-          <section>
+          <pre><code>
             <svg height="200" width="350" xmlns="http://www.w3.org/2000/svg">
               <path id="lineAC" d="M 30 180 q 150 -250 300 0" stroke="blue" stroke-width="2" fill="none"/>
               <text style="fill:red;font-size:25px;">
                 <textPath href="#lineAC" startOffset="80">I love SVG! I love SVG!</textPath>
               </text>
+            </svg>
+          </code></pre>
+          <img src="./assets/images/text-path.jpeg" alt="Text path example">
+        </section>
+        <section>
+          <h3>Image tag</h3>
+          <pre><code>
+            <svg
+              viewBox="0 0 367 367"
+              height="367"
+              width="367"
+              version="1.1"
+              xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink"
+            >
+              <defs>
+                <pattern
+                  id="bias"
+                  height="100%"
+                  width="100%"
+                  patternContentUnits="objectBoundingBox"
+                  viewBox="0 0 1 1"
+                  preserveAspectRatio="xMidYMid slice"
+                >
+                  <image
+                    height="1"
+                    width="1"
+                    preserveAspectRatio="xMidYMid slice"
+                    href="./assets/images/image.jpg"
+                  />
+                </pattern>
+              </defs>
+              <path
+                d="M0,183.5 L0,0 L183.5,0 C284.844252,0 367,82.1557484 367,183.5 C367,284.844252 284.844252,367 183.5,367 C82.1557484,367 0,284.844252 0,183.5 Z"
+                fill="url(#bias)"
+              ></path>
+            </svg>
+          </code></pre>
+          <svg
+            viewBox="0 0 367 367"
+            height="367"
+            width="367"
+            version="1.1"
+            xmlns="http://www.w3.org/2000/svg"
+            xmlns:xlink="http://www.w3.org/1999/xlink"
+          >
+            <defs>
+              <pattern
+                id="bias"
+                height="100%"
+                width="100%"
+                patternContentUnits="objectBoundingBox"
+                viewBox="0 0 1 1"
+                preserveAspectRatio="xMidYMid slice"
+              >
+                <image
+                  height="1"
+                  width="1"
+                  preserveAspectRatio="xMidYMid slice"
+                  href="./assets/images/image.jpg"
+                />
+              </pattern>
+            </defs>
+            <path
+              d="M0,183.5 L0,0 L183.5,0 C284.844252,0 367,82.1557484 367,183.5 C367,284.844252 284.844252,367 183.5,367 C82.1557484,367 0,284.844252 0,183.5 Z"
+              fill="url(#bias)"
+            ></path>
+          </svg>
+        </section>
+        <section>
+          <h3>Marker</h3>
+          <pre><code>
+            <svg height="250" width="350" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="circle" markerWidth="8" markerHeight="8" refX="5" refY="5">
+                  <circle cx="5" cy="5" r="3" fill="black" />
+                </marker>
+                <marker id="arrow" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="black" />
+                </marker>
+              </defs>
+              <line x1="10" y1="10" x2="300" y2="200" stroke="red" stroke-width="3" marker-start="url(#circle)" marker-end="url(#arrow)" />
+            </svg>
+          </code></pre>
+          <svg height="250" width="350" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="circle" markerWidth="8" markerHeight="8" refX="5" refY="5">
+                <circle cx="5" cy="5" r="3" fill="black" />
+              </marker>
+              <marker id="arrow" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="black" />
+              </marker>
+            </defs>
+            <line x1="10" y1="10" x2="300" y2="200" stroke="red" stroke-width="3" marker-start="url(#circle)" marker-end="url(#arrow)" />
+          </svg>
+        </section>
+        <section>
+          <h2>Fill</h2>
+          <section>
+            <h3>Fill</h3>
+            <pre><code>
+              <svg width="600" height="220" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="50,10 0,190 100,190" fill="lime" />
+                <rect width="150" height="100" x="120" y="50" fill="blue" />
+                <circle r="45" cx="350" cy="100" fill="red" />
+                <text x="420" y="100" fill="red">I love SVG!</text>
+              </svg>
+            </code></pre>
+            <svg width="600" height="220" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="50,10 0,190 100,190" fill="lime" />
+              <rect width="150" height="100" x="120" y="50" fill="blue" />
+              <circle r="45" cx="350" cy="100" fill="red" />
+              <text x="420" y="100" fill="red">I love SVG!</text>
+            </svg>
+          </section>
+          <section>
+            <h3>Fill-opacity</h3>
+            <pre><code>
+              <svg width="600" height="220" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="50,10 0,190 100,190" fill="lime" fill-opacity="0.5" />
+                <rect width="150" height="100" x="120" y="50" fill="blue" fill-opacity="50%" />
+                <circle r="45" cx="350" cy="100" fill="red" fill-opacity="0.6" />
+                <text x="420" y="100" fill="red" fill-opacity="70%">I love SVG!</text>
+              </svg>
+            </code></pre>
+            <svg width="600" height="220" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="50,10 0,190 100,190" fill="lime" fill-opacity="0.5" />
+              <rect width="150" height="100" x="120" y="50" fill="blue" fill-opacity="50%" />
+              <circle r="45" cx="350" cy="100" fill="red" fill-opacity="0.6" />
+              <text x="420" y="100" fill="red" fill-opacity="70%">I love SVG!</text>
+            </svg>
+          </section>
+          <section>
+            <p>Fill-rule</p>
+            <pre><code>
+              <svg height="220" width="600" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="100,10 40,198 190,78 10,78 160,198" fill="lime" fill-rule="evenodd" />
+                <polygon points="400,10 340,198 490,78 310,78 460,198" fill="yellow" fill-rule="nonzero" />
+              </svg>
+            </code></pre>
+            <svg height="220" width="600" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="100,10 40,198 190,78 10,78 160,198" fill="lime" fill-rule="evenodd" />
+              <polygon points="400,10 340,198 490,78 310,78 460,198" fill="yellow" fill-rule="nonzero" />
             </svg>
           </section>
         </section>

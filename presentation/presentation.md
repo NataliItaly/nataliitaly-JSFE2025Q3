@@ -329,3 +329,24 @@ The following commands are available for path data:
 - rotate	The rotation (in degrees) applied to each letter of text
 - textLength	The width that the text must fit in
 - lengthAdjust	How the text should be compressed or stretched to fit the width defined by the textLength attribute
+
+### Image
+- width	Required. The width of the image
+- height	Required. The height of the image
+- href	Required. The URL of the image
+- x	The x-position for the top-left corner of the image
+- y	The y-position for the top-left corner of the image
+
+### Marker
+- id	The unique id for the marker
+- markerHeight	The height of the marker. Default is 3
+- markerWidth	The width of the marker. Default is 3
+- refX	The x position where the marker connects with the vertex. Default is 0
+- refY	The y position where the marker connects with the vertex. Default is 0
+- orient	The orientation of the marker relative to the shape it is attached to. Can be "auto", "auto-start-reverse" or an angle. Default is 0
+
+
+## Fill
+- fill - sets the color of the inside of an element
+- fill-opacity - sets the opacity of the color inside an element
+- fill-rule - sets the algorithm used to determine the inside part of the shape

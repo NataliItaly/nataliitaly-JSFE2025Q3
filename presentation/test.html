@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <svg height="200" width="350" xmlns="http://www.w3.org/2000/svg">
+      <path
+        id="lineAC"
+        d="M 30 180 q 150 -250 300 0"
+        stroke="blue"
+        stroke-width="2"
+        fill="none"
+      />
+      <text style="fill: red; font-size: 25px">
+        <textPath href="#lineAC" startOffset="80">
+          I love SVG! I love SVG!
+        </textPath>
+      </text>
+    </svg>
+
+    <svg
+      viewBox="0 0 367 367"
+      height="367"
+      width="367"
+      version="1.1"
+      xmlns="http://www.w3.org/2000/svg"
+      xmlns:xlink="http://www.w3.org/1999/xlink"
+    >
+      <defs>
+        <pattern
+          id="bias"
+          height="100%"
+          width="100%"
+          patternContentUnits="objectBoundingBox"
+          viewBox="0 0 1 1"
+          preserveAspectRatio="xMidYMid slice"
+        >
+          <image
+            height="1"
+            width="1"
+            preserveAspectRatio="xMidYMid slice"
+            href="./assets/images/image.jpg"
+          />
+        </pattern>
+      </defs>
+      <path
+        d="M0,183.5 L0,0 L183.5,0 C284.844252,0 367,82.1557484 367,183.5 C367,284.844252 284.844252,367 183.5,367 C82.1557484,367 0,284.844252 0,183.5 Z"
+        fill="url(#bias)"
+      ></path>
+    </svg>
+
+    <svg height="300" width="800" xmlns="http://www.w3.org/2000/svg">
+      <path
+        id="my_path1"
+        d="M 50 100 Q 25 10 180 100 T 350 100 T 520 100 T 690 100"
+        fill="transparent"
+      />
+      <path
+        id="my_path2"
+        d="M 50 100 Q 25 10 180 100 T 350 100"
+        transform="translate(0,75)"
+        fill="transparent"
+      />
+      <text>
+        <textPath href="#my_path1">
+          Aspose.SVG for .NET is a flexible library for SVG file processing and
+          is fully compatible with its specifications.
+        </textPath>
+        <textPath href="#my_path2">
+          Aspose.SVG for .NET is a flexible library for SVG file processing and
+          is fully compatible with its specifications.
+        </textPath>
+      </text>
+    </svg>
+  </body>
+</html>
