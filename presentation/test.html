@@ -4,8 +4,33 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
+    <style>
+      .circle {
+        fill: yellow;
+        stroke: #35cd32;
+        stroke-width: 2;
+        stroke-dasharray: 5, 5;
+        transition: 0.6s;
+      }
+
+      .circle:hover {
+        fill: aqua;
+        stroke: #006eff;
+        stroke-width: 10;
+        stroke-dasharray: 10, 2, 10;
+        stroke-opacity: 0.7;
+      }
+    </style>
   </head>
   <body>
+    <svg
+      class="circle"
+      height="100"
+      width="100"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <circle r="45" cx="50" cy="50" />
+    </svg>
     <svg height="200" width="350" xmlns="http://www.w3.org/2000/svg">
       <path
         id="lineAC"

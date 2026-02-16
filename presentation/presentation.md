@@ -1,4 +1,4 @@
-# SVG
+# SVG: Modes, Coordinates, Basic Shapes, Accessibility, Animations
 ### SVG stands for Scalable Vector Graphics
 **is an XML-based markup language for describing two-dimensional based vector graphics.**
 *A markup language uses tags to describe data.*
@@ -347,6 +347,25 @@ The following commands are available for path data:
 
 
 ## Fill
-- fill - sets the color of the inside of an element
-- fill-opacity - sets the opacity of the color inside an element
-- fill-rule - sets the algorithm used to determine the inside part of the shape
+- *fill* - sets the color of the inside of an element
+- *fill-opacity* - sets the opacity of the color inside an element
+- *fill-rule* - sets the algorithm used to determine the inside part of the shape
+
+## Stroke
+- *stroke* - sets the color of the line around an element
+- *stroke-width* - sets the width of the line around an element
+- *stroke-opacity* - sets the opacity of the line around an element
+- *stroke-linecap* - sets the shape of the end-lines for a line or open path
+- *stroke-dasharray* - sets the line to show as a dashed line
+- *stroke-linejoin* - sets the shape of the corners where two lines meet
+
+```<svg width="600" height="230" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="55,25 10,190 110,190" fill="lime" stroke="green" stroke-width="16" stroke-opacity="0.8" stroke-dasharray="10,5" stroke-linejoin="round" />
+            <rect width="150" height="100" x="140" y="50" fill="yellow" stroke="orangered" stroke-width="10" stroke-dasharray="20,10,5,5,5,10" stroke-linejoin="miter" />
+            <circle r="45" cx="350" cy="100" fill="pink" stroke="blue" stroke-width="4" />
+          </svg>
+```
+
+
+## SVG Accessibility
+[Accessibility Features of SVG](https://www.w3.org/TR/2000/NOTE-SVG-access-20000807/)
