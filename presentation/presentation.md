@@ -370,4 +370,314 @@ The following commands are available for path data:
 ## SVG Accessibility
 [Accessibility Features of SVG](https://www.w3.org/TR/2000/NOTE-SVG-access-20000807/)
 
+###### Description
+🔎 What is <desc> in SVG?
+The <desc> element provides a longer textual description of an SVG graphic.
+It is primarily used by screen readers and other assistive technologies.
+It does not visually display on the page.
 
+🎯 Purpose of <desc>
+- Explains the meaning of the graphic
+- Describes complex charts, diagrams, or illustrations
+- Provides context that may not be obvious from the image alone
+- Improves accessibility for blind and visually impaired users
+
+Think of it like:
+alt text → short alternative
+<desc> → detailed explanation
+
+♿ How Screen Readers Use <desc>
+Screen readers announce <title> first.
+If available and referenced, <desc> is read afterward.
+If not referenced via ARIA, support may vary across browsers and screen readers.
+
+For reliable accessibility:
+aria-labelledby="title desc"
+
+📊 When Should You Use <desc>?
+
+Use it for:
+- Data visualizations (charts, graphs)
+- Infographics
+- Maps
+- Diagrams
+- Complex illustrations
+
+You may not need it for:
+
+Purely decorative SVGs
+(In that case use aria-hidden="true")
+
+⚠️ Important Notes
+**<desc> must be placed inside <svg>.**
+It should ideally **come before graphical elements.**
+*It does not replace proper ARIA usage.*
+
+Keep it meaningful — don’t just repeat the title.
+
+🏁 Best Practice Pattern for Inline SVG
+🎤 Slide-Friendly Summary
+
+**The <desc> element provides a detailed, non-visible description of SVG content for assistive technologies.**
+It enhances accessibility, especially for complex graphics, and should be used together with <title> and proper ARIA attributes.
+
+###### Plain Text
+- Visually rendered
+- Part of the SVG DOM
+- Potentially exposed to assistive technologies
+
+2️⃣ Is <text> Accessible?
+✅ Yes — but with conditions.
+
+If the SVG:
+- Is inline (not <img src="...">)
+- Is not aria-hidden
+- Does not have role="presentation" or role="none"
+
+Then screen readers generally:
+- Treat <text> like normal document text
+- Read it in DOM order
+
+So in simple cases:
+A screen reader will usually announce: “Download”
+
+3️⃣ Important Behavior Differences
+🧠 Case A: SVG without ARIA role
+
+**If no role is defined:**
+- Some screen readers treat the SVG as a group
+- Text nodes are read as content
+- It behaves similarly to a <div> containing text
+
+**Case B: SVG with role="img"**
+- Now the SVG becomes an image role.
+- In this case:
+- Screen readers may ignore internal <text>
+- They expect a <title> or ARIA label instead
+- The internal text might not be announced
+- This is a common accessibility mistake.
+
+4️⃣ Plain Text vs <title> vs <desc>
+Element	Visible?	Read by screen readers?	Purpose
+<text>	✅ Yes	Usually	Visual text
+<title>	❌ No	Yes	Short accessible name
+<desc>	❌ No	Yes	Detailed description
+
+Important distinction:
+- <text> is content
+- <title> and <desc> provide accessible metadata
+
+5️⃣ Common Pitfalls
+❌ Using <text> as the only label for an icon
+If role="img" is present, assistive tech may not read “Close”.
+
+Better:
+❌ Converting real text to paths
+<path d="..."> <!-- letters converted to shapes -->
+
+Now:
+- It is no longer text
+- Screen readers cannot read it
+- It becomes purely graphical
+- This is very common in exported design files.
+
+6️⃣ When Is Plain SVG Text Enough?
+Plain <text> is usually fine when:
+- The SVG is part of a larger document
+- It acts like regular layout content
+- It does NOT use role="img"
+
+Example: Data labels inside a chart.
+Here the label “Q1” will typically be read.
+
+7️⃣ Key Accessibility Insight
+
+Think of it this way:
+<text> is document content.
+<title> and <desc> define the accessible name and description of the SVG element itself.
+
+Once you assign role="img", the SVG stops behaving like a container and starts behaving like a single image object.
+
+🎤 Slide-Friendly Summary
+**Plain <text> inside inline SVG is accessible when the SVG behaves like document content.**
+**However, when the SVG has role="img", internal text may not be announced.**
+**For icons and standalone graphics, always use <title> or ARIA labeling instead of relying on visible SVG text.**
+
+###### Linking and navigation
+When covering SVG accessibility and structure, linking and navigation inside <svg> is an important topic — because SVG is not just graphics, it’s part of the DOM and can be interactive.
+
+Here’s a clear, presentation-ready explanation.
+
+🔗 Linking and Navigation in <svg>
+
+SVG supports hyperlinks and interactive navigation similar to HTML — but with some accessibility considerations.
+
+1️⃣ The <a> Element in SVG
+
+SVG has its own <a> element (in the SVG namespace), used to create links.
+
+This makes the rectangle clickable.
+
+Important:
+
+In modern HTML5, use href
+
+xlink:href is obsolete
+
+2️⃣ Accessibility of SVG Links
+
+When SVG is inline, links behave like normal HTML links:
+
+They are focusable
+
+They appear in the tab order
+
+Screen readers announce them as links
+
+But only if:
+
+The SVG is inline (not <img src="...">)
+
+The link has accessible text (via <title>, <text>, or ARIA)
+
+3️⃣ Providing an Accessible Name
+
+SVG links must have an accessible name.
+
+✅ Good Example
+
+Screen reader:
+
+“Go to homepage, link”
+
+⚠️ Problem Example (No Label)
+
+Screen reader may announce:
+
+“Link”
+(with no context)
+
+4️⃣ Keyboard Navigation
+
+SVG links:
+
+Are keyboard-focusable by default
+
+Can be activated with Enter
+
+Follow normal browser navigation behavior
+
+If you create custom interactivity (e.g., click handlers on <g>):
+
+<g onclick="...">
+
+
+Then you must add:
+
+tabindex="0"
+role="button"
+
+
+And handle:
+
+keydown events
+
+Focus styling
+
+Otherwise, it is not keyboard accessible.
+
+5️⃣ Internal Navigation (Fragment Links)
+
+SVG supports fragment navigation just like HTML:
+
+<a href="#section1">
+
+
+You can link to:
+
+IDs inside the same document
+
+Anchors outside the SVG
+
+Example:
+
+This scrolls to an element with:
+
+<div id="details">
+
+6️⃣ SVG as Navigation UI (Icons, Maps, Charts)
+
+Common use cases:
+
+🗺 Interactive maps
+
+Each region wrapped in <a>
+
+📊 Interactive charts
+
+Bars linking to detailed pages
+
+🎛 Icon-based navigation
+
+Icons acting as links
+
+In all these cases:
+
+Use <title> inside each <a>
+
+Ensure focus states are visible
+
+Avoid converting text to paths
+
+7️⃣ Differences: Inline SVG vs <img>
+Inline SVG
+
+Links work
+
+Fully interactive
+
+Part of DOM
+
+<img src="image.svg">
+
+Links inside SVG do NOT work
+
+Treated as a single image
+
+No internal keyboard navigation
+
+This is a key slide-worthy distinction.
+
+8️⃣ Focus Order & Reading Order
+
+SVG follows DOM order, not visual position.
+
+So if elements are visually rearranged with coordinates, but DOM order is different:
+
+Tab order follows DOM
+
+Screen reader reading order follows DOM
+
+Best practice:
+
+Write SVG elements in logical reading order
+
+Don’t rely on visual positioning alone
+
+⚠️ Common Accessibility Mistakes
+
+Clickable <g> without keyboard support
+
+No accessible name for links
+
+Using pointer-events to fake interactivity
+
+Removing focus outlines without replacement
+
+🎤 Slide-Friendly Summary
+
+You could summarize like this:
+
+Inline SVG supports real hyperlinks using the <a> element.
+Links are keyboard-accessible and exposed to assistive technologies — but only when properly labeled.
+Always provide an accessible name and maintain logical DOM order.

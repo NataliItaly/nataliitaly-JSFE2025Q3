@@ -940,13 +940,19 @@
         </section>
         <section>
           <h2>SVG Accessibility</h2>
+          <h3>An SVG is not an image, it is a graphics-document.</h3>
           <a href="https://www.w3.org/TR/2000/NOTE-SVG-access-20000807/"
             >Accessibility Features of SVG</a
           >
-          <img style="margin: 20px auto 0; display: block;" width="150" src="./assets/images/a11y-icon.svg" alt="A11y Accessibility">
+          <img
+            style="margin: 20px auto 0; display: block"
+            width="150"
+            src="./assets/images/a11y-icon.svg"
+            alt="A11y Accessibility"
+          />
         </section>
         <section>
-          <h4>Resize</h4>
+          <h4>Easy Resize</h4>
           <div class="flex-block">
             <img src="./assets/images/tiger.png" alt="" />
             <img src="./assets/images/tigre-resize-failed.png" alt="" />
@@ -957,32 +963,59 @@
           <ol>
             <li>Group related shapes with &lt;g&gt;</li>
             <li>Keep logical DOM order</li>
-            <li>Use real <text> instead of paths</li>
+            <li>Use real &lt;text&gt; instead of paths</li>
           </ol>
-          <p>
-            SVG is not just graphics — it’s structured content.
-          </p>
+          <p>SVG is not just graphics — it’s structured content.</p>
         </section>
         <section>
           <h5>Text description</h5>
           <pre><code>
-            <svg width="6in" height="4.5in" viewBox="0 0 600 450">
-              <title>Network</title>
-              <desc>An example of a computer network based on a hub</desc>
+            <svg viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="5" cy="5" r="4">
+                <desc>
+                  I'm a circle and that description is here to demonstrate how I can be
+                  described, but is it really necessary to describe a simple circle like me?
+                </desc>
+              </circle>
             </svg>
           </code></pre>
-          <svg width="6in" height="4.5in" viewBox="0 0 600 450">
-            <title>Network</title>
-            <desc>An example of a computer network based on a hub</desc>
+          <svg viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="5" cy="5" r="4">
+              <desc>
+                I'm a circle and that description is here to demonstrate how I
+                can be described, but is it really necessary to describe a
+                simple circle like me?
+              </desc>
+            </circle>
           </svg>
         </section>
         <section>
           <h4>Plain text</h4>
+          <pre><code>
+            <svg viewBox="0 0 240 80" xmlns="http://www.w3.org/2000/svg">
+              <style>
+                .small {
+                  font: italic 13px sans-serif;
+                }
+                .heavy {
+                  font: bold 30px sans-serif;
+                }
+                .Rrrrr {
+                  font: italic 40px serif;
+                  fill: red;
+                }
+              </style>
+
+              <text x="20" y="35" class="small">My</text>
+              <text x="40" y="35" class="heavy">cat</text>
+              <text x="55" y="55" class="small">is</text>
+              <text x="65" y="55" class="Rrrrr">Grumpy!</text>
+            </svg>
+          </code></pre>
         </section>
         <section>
           <h4>Linking and navigation</h4>
         </section>
-
       </div>
     </div>
 
