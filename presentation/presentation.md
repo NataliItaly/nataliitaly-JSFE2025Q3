@@ -153,6 +153,7 @@ If you just need display → <img>
 
 ## xmlns="http://www.w3.org/2000/svg"
 
+**XMLNS - stands for XML Namespace**
 *Not all SVGs need xmlns="http://www.w3.org/2000/svg" — it depends on where and how the SVG is used.*
 ✅ When xmlns is required
 
@@ -187,45 +188,6 @@ If the SVG is inline inside a normal HTML5 document:
 **xmlns="http://www.w3.org/2000/svg" defines the XML namespace for SVG elements.**
 It tells parsers: “These tags belong to the SVG specification.”
 
-## Width and Height
-If width or height equal or less to 0 the element will NOT be displayed
-
-## Viewbox
-1️⃣ What viewBox really is
-
-Think of viewBox as a window or camera that looks at your SVG drawing.
-
-Your SVG shapes live in “user space” — basically a coordinate system where you place things (x, y positions).
-
-The viewBox defines which part of this space you are looking at and how it fits into the actual SVG element on the page.
-
-Where:
-min-x	X coordinate of the top-left corner of the viewBox
-min-y	Y coordinate of the top-left corner of the viewBox
-width	Width of the rectangle in user coordinates
-height	Height of the rectangle in user coordinates
-
-2️⃣ Analogy: Map and window
-You have a big map of a city (your drawing coordinates).
-You put a window over the map (the viewBox).
-The window shows only part of the map.
-Then you resize the window to fit a frame on your wall (the <svg> element on the page).
-
-**The viewBox controls what portion of the drawing you see.**
-**The width and height of <svg> control how big the window appears on the page.**
-
-4️⃣ Changing the viewBox “moves the camera”
-
-6️⃣ Practical way to think about it
-viewBox = coordinate system of your drawing + window to see it
-<svg width/height> = actual size of SVG on the page
-Together → SVG content scales automatically
-
-7️⃣ Small tip for beginners
-Always define viewBox in SVG exports (like Figma does).
-It lets your SVG scale nicely on any screen.
-Without viewBox, resizing your SVG may crop or stretch the drawing.
-
 ## SVG grid
 
 We examine how Scalable Vector Graphics (SVG) represents the positions and sizes of objects within a drawing context, including coordinate system and what a "pixel" measurement means in a scalable context.
@@ -235,3 +197,135 @@ For all elements, SVG uses a coordinate system or grid system. That is, the **to
 ![SVG grid](./assets/images/grid-coords.png)
 
 The width and height of the SVG image is defined with the width and height attributes
+
+## Width and Height
+If width or height equal or less to 0 the element will NOT be displayed
+
+## Viewbox
+###### How does viewBox differ from width/height?
+**width and height set the size of the viewport in CSS pixels, while viewBox determines which** **portion of the canvas is displayed and how it is scaled to fit the viewport.**
+
+1️⃣ What viewBox really is
+Think of viewBox as a window or camera that looks at your SVG drawing.
+Your SVG shapes live in “user space” — basically a coordinate system where you place things (x, y positions).
+
+The viewBox defines which part of this space you are looking at and how it fits into the actual SVG element on the page.
+
+![Viewbox](./assets/images/viewbox2.png)
+
+Where:
+min-x	X coordinate of the top-left corner of the viewBox
+min-y	Y coordinate of the top-left corner of the viewBox
+width	Width of the rectangle in user coordinates - in **user units abstract units**
+height	Height of the rectangle in user coordinates - in **user units abstract units**
+
+![Viewbox](./assets/images/viewbox3.png)
+
+
+2️⃣ Analogy: Map and window
+You have a big map of a city (your drawing coordinates).
+You put a window over the map (the viewBox).
+The window shows only part of the map.
+Then you resize the window to fit a frame on your wall (the <svg> element on the page).
+
+![Viewbox](./assets/images/viewbox3.png)
+
+**The viewBox controls what portion of the drawing you see.**
+**The width and height of <svg> control how big the window appears on the page.**
+
+4️⃣ Changing the viewBox “moves the camera”
+
+![Viewbox](./assets/images/viewbox4.png)
+
+
+6️⃣ Practical way to think about it
+viewBox = coordinate system of your drawing + window to see it
+<svg width/height> = actual size of SVG on the page
+Together → SVG content scales automatically
+
+![Viewbox](./assets/images/viewbox5.png)
+
+7️⃣ Small tip for beginners
+Always define viewBox in SVG exports (like Figma does).
+It lets your SVG scale nicely on any screen.
+Without viewBox, resizing your SVG may crop or stretch the drawing.
+
+![Viewbox](./assets/images/viewbox6.png)
+
+
+## Aspect Ratio
+
+**What is the role of preserveAspectRatio?**
+**It controls how the viewBox content aligns within the viewport when the aspect ratios differ,** **allowing you to stretch, meet, or slice the image as needed.**
+
+## Inside svg tag
+SVG has several methods for drawing paths, rectangles, circles, polygons, text, and much more.
+
+SVG Shapes
+SVG has some predefined shape elements that can be used by developers:
+
+Rectangle <rect>
+Circle <circle>
+Ellipse <ellipse>
+Line <line>
+Polyline <polyline>
+Polygon <polygon>
+Path <path>
+
+### Rect
+
+- width	Required. The width of the rectangle
+- height	Required. The height of the rectangle
+- x	The x-position for the top-left corner of the rectangle
+- y	The y-position for the top-left corner of the rectangle
+- rx	The x radius of the corners of the rectangle (used to round the corners). Default is 0
+- ry	The y radius of the corners of the rectangle (used to round the corners). Default is 0
+
+
+### Circle
+- r	Required. The radius of the circle
+- cx	The x-axis center of the circle. Default is 0
+- cy	The y-axis center of the circle. Default is 0
+
+### Ellipse
+- rx	Required. The x radius of the ellipse
+- ry	Required. The y radius of the ellipse
+- cx	The x-axis center of the ellipse. Default is 0
+- cy	The y-axis center of the ellipse. Default is 0
+
+### Line
+- x1	The start of the line on the x-axis
+- y1	The start of the line on the y-axis
+- x2	The end of the line on the x-axis
+- y2	The end of the line on the y-axis
+
+### Polyline
+- points	Required. The list of points of the polyline. Each point must contain an x coordinate and a y coordinate
+
+### Polygon
+-points	Required. The list of points of the polygon. Each point must contain an x coordinate and a y coordinate
+
+### Path
+-d	Required. A set of commands which define the path.
+The following commands are available for path data:
+
+  - M = moveto (move from one point to another point)
+  - L = lineto (create a line)
+  - H = horizontal lineto (create a horizontal line)
+  - V = vertical lineto (create a vertical line)
+  - C = curveto (create a curve)
+  - S = smooth curveto (create a smooth curve)
+  - Q = quadratic Bézier curve (create a quadratic Bézier curve)
+  - T = smooth quadratic Bézier curveto (create a smooth quadratic Bézier curve)
+  - A = elliptical Arc (create a elliptical arc)
+  - Z = closepath (close the path)
+*Note: All of the commands above can also be expressed in lower case. Upper case means absolutely positioned, lower case means relatively positioned.*
+
+### Text
+- x	The x position of the start of the text. Default is 0
+- y	The y position of the start of the text. Default is 0
+- dx	The horizontal shift position for text (from previous text position)
+- dy	The vertical shift position for text (from previous text position)
+- rotate	The rotation (in degrees) applied to each letter of text
+- textLength	The width that the text must fit in
+- lengthAdjust	How the text should be compressed or stretched to fit the width defined by the textLength attribute
