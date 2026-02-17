@@ -34,12 +34,12 @@ The use of XML in SVG allows for several key advantages:
 
 **Interactivity and Animations: You can modify SVG elements dynamically with JavaScript, making it suitable for web-based animations and interactive graphics.**
 
-###### SVG has been developed by the World Wide Web Consortium (W3C) since 1999.
+### SVG has been developed by the World Wide Web Consortium (W3C) since 1999.
 
 
 But SVG can actually be used in several different ways. Let’s go through them clearly and explain when to use each one.
 
-###### 1️⃣ SVG in <img> tag
+### 1️⃣ SVG in <img> tag
 <img src="icon.svg" alt="User icon">
 
 ✅ Pros
@@ -56,7 +56,7 @@ Treated like a normal image
 Static logos
 Decorative images
 
-###### 3️⃣ SVG as CSS background
+### 3️⃣ SVG as CSS background
 .button {
   background-image: url("icon.svg");
 }
@@ -73,7 +73,7 @@ Purely decorative
 Background graphics
 Small UI icons
 
-###### 4️⃣ SVG as <object>
+### 4️⃣ SVG as <object>
 <object data="icon.svg" type="image/svg+xml"></object>
 
 ✅ Pros
@@ -88,17 +88,17 @@ Harder communication with main page
 👉 Used when:
 SVG is like a mini application
 
-###### 5️⃣ SVG as <iframe>
+### 5️⃣ SVG as <iframe>
 <iframe src="icon.svg"></iframe>
 
 Similar to <object>, but acts like a separate webpage.
 Rarely needed.
 
-###### 6️⃣ SVG inside <embed>
+### 6️⃣ SVG inside <embed>
 <embed src="icon.svg" type="image/svg+xml">
 Older method. Less common now.
 
-###### 7️⃣ SVG as Data URL
+### 7️⃣ SVG as Data URL
 You can embed SVG directly in CSS or HTML:
 background-image: url("data:image/svg+xml,<svg ...>");
 
@@ -106,7 +106,7 @@ Used for:
 Small icons
 Avoiding extra HTTP requests
 
-###### 2️⃣ Inline SVG (inside HTML)
+### 2️⃣ Inline SVG (inside HTML)
 ✅ Pros
 You can style parts with CSS
 You can animate shapes
@@ -130,7 +130,7 @@ Need animation or interaction	Inline SVG
 Background icon	CSS background
 Complex standalone graphic app	<object>
 
-###### ⚡ Important Difference
+### ⚡ Important Difference
 `<img src="icon.svg">`
 **The browser treats SVG like a picture (like PNG).**
 
@@ -202,7 +202,7 @@ The width and height of the SVG image is defined with the width and height attri
 If width or height equal or less to 0 the element will NOT be displayed
 
 ## Viewbox
-###### How does viewBox differ from width/height?
+### How does viewBox differ from width/height?
 **width and height set the size of the viewport in CSS pixels, while viewBox determines which** **portion of the canvas is displayed and how it is scaled to fit the viewport.**
 
 1️⃣ What viewBox really is
@@ -370,7 +370,7 @@ The following commands are available for path data:
 ## SVG Accessibility
 [Accessibility Features of SVG](https://www.w3.org/TR/2000/NOTE-SVG-access-20000807/)
 
-###### Description
+### Description
 🔎 What is <desc> in SVG?
 The <desc> element provides a longer textual description of an SVG graphic.
 It is primarily used by screen readers and other assistive technologies.
@@ -421,7 +421,7 @@ Keep it meaningful — don’t just repeat the title.
 **The <desc> element provides a detailed, non-visible description of SVG content for assistive technologies.**
 It enhances accessibility, especially for complex graphics, and should be used together with <title> and proper ARIA attributes.
 
-###### Plain Text
+### Plain Text
 - Visually rendered
 - Part of the SVG DOM
 - Potentially exposed to assistive technologies
@@ -503,7 +503,7 @@ Once you assign role="img", the SVG stops behaving like a container and starts b
 **However, when the SVG has role="img", internal text may not be announced.**
 **For icons and standalone graphics, always use <title> or ARIA labeling instead of relying on visible SVG text.**
 
-###### Linking and navigation
+### Linking and navigation
 When covering SVG accessibility and structure, linking and navigation inside <svg> is an important topic — because SVG is not just graphics, it’s part of the DOM and can be interactive.
 
 Here’s a clear, presentation-ready explanation.

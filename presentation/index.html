@@ -82,7 +82,7 @@
         <section>
           <h2>Use of SVG images</h2>
           <section>
-            <h3>Svg as image tag</h3>
+            <h3>Svg as &lt;img&gt;</h3>
             <pre>
               <code><img src="./assets/images/flag-icon.svg" alt="Red flag"></code>
             </pre>
@@ -150,10 +150,12 @@
             <h3>SVG as Data URL</h3>
             <pre>
               <code>
-                background-image: url("data:image/svg+xml,%3Csvg
-                xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100
-                100'%3E%3Ccircle cx='50' cy='50' r='40'
-                fill='orange'/%3E%3C/svg%3E");
+                element {
+                  background-image: url("data:image/svg+xml,%3Csvg
+                  xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100
+                  100'%3E%3Ccircle cx='50' cy='50' r='40'
+                  fill='orange'/%3E%3C/svg%3E");
+                }
               </code>
             </pre>
           </section>
@@ -968,10 +970,11 @@
           <p>SVG is not just graphics — it’s structured content.</p>
         </section>
         <section>
-          <h5>Text description</h5>
+          <h5>Description</h5>
+          <p>&lt;desc&gt;</p>
           <pre><code>
-            <svg viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="5" cy="5" r="4">
+            <svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" title="Black circle's life">
+              <circle cx="50" cy="50" r="40">
                 <desc>
                   I'm a circle and that description is here to demonstrate how I can be
                   described, but is it really necessary to describe a simple circle like me?
@@ -979,8 +982,13 @@
               </circle>
             </svg>
           </code></pre>
-          <svg viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="5" cy="5" r="4">
+          <svg
+            width="100"
+            height="100"
+            viewBox="0 0 100 100"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle cx="50" cy="50" r="40">
               <desc>
                 I'm a circle and that description is here to demonstrate how I
                 can be described, but is it really necessary to describe a
@@ -1012,9 +1020,174 @@
               <text x="65" y="55" class="Rrrrr">Grumpy!</text>
             </svg>
           </code></pre>
+          <svg viewBox="0 0 240 80" xmlns="http://www.w3.org/2000/svg">
+            <style>
+              .small {
+                font: italic 12px sans-serif;
+              }
+              .heavy {
+                font: bold 20px sans-serif;
+              }
+              .Rrrrr {
+                font: italic 32px serif;
+                fill: red;
+              }
+            </style>
+
+            <text x="20" y="35" class="small">My</text>
+            <text x="40" y="35" class="heavy">cat</text>
+            <text x="55" y="45" class="small">is</text>
+            <text x="65" y="45" class="Rrrrr">Grumpy!</text>
+          </svg>
         </section>
         <section>
           <h4>Linking and navigation</h4>
+          <pre><code>
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <!-- A link around a shape -->
+              <a href="/docs/Web/SVG/Reference/Element/circle">
+                <circle cx="50" cy="40" r="35" />
+              </a>
+
+              <!-- A link around a text -->
+              <a href="/docs/Web/SVG/Reference/Element/text">
+                <text x="50" y="100" text-anchor="middle">&lt;circle&gt;</text>
+              </a>
+            </svg>
+          </code></pre>
+          <svg
+            width="100"
+            height="100"
+            viewBox="0 0 100 100"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <!-- A link around a shape -->
+            <a href="/docs/Web/SVG/Reference/Element/circle">
+              <circle cx="50" cy="40" r="35" />
+            </a>
+
+            <!-- A link around a text -->
+            <a href="/docs/Web/SVG/Reference/Element/text">
+              <text x="50" y="100" text-anchor="middle">&lt;circle&gt;</text>
+            </a>
+          </svg>
+        </section>
+        <section>
+          <h2>SVG Animation</h2>
+          <section>
+            <ul>
+              <li>&lt;set&gt;</li>
+              <li>&lt;animate&gt;</li>
+              <li>&lt;animateTransform&gt;</li>
+              <li>&lt;animateMotion&gt;</li>
+            </ul>
+          </section>
+          <section>
+            <h4 style="text-transform: none;">&lt;set&gt;</h4>
+            <pre><code>
+              <svg style="transition: 0.5s;" width="200" height="100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="25" style="fill:red;">
+                <set attributeName="r" to="100" begin="3s" />
+              </svg>
+            </code></pre>
+            <svg width="200" height="100" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="50" r="25" style="fill:red;">
+              <set attributeName="r" to="50" begin="3s" />
+            </svg>
+          </section>
+          <section>
+            <h4 style="text-transform: none;">&lt;animate&gt;</h4>
+            <pre><code>
+              <svg width="100%" height="100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="50" style="fill:red;">
+                  <animate
+                    attributeName="cx"
+                    begin="0s"
+                    dur="8s"
+                    from="50"
+                    to="90%"
+                    repeatCount="indefinite" />
+                </circle>
+              </svg>
+            </code></pre>
+            <svg style="margin-top: 20px;" width="100%" height="100" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="50" r="50" style="fill:red;">
+                <animate
+                  attributeName="cx"
+                  begin="0s"
+                  dur="8s"
+                  from="50"
+                  to="90%"
+                  repeatCount="indefinite" />
+              </circle>
+            </svg>
+          </section>
+          <section>
+            <h4 style="text-transform: none;">&lt;animateTransform&gt;</h4>
+            <pre><code>
+              <svg width="200" height="180" xmlns="http://www.w3.org/2000/svg">
+                <rect x="30" y="30" height="110" width="110" style="stroke:green;fill:red">
+                  <animateTransform
+                    attributeName="transform"
+                    begin="0s"
+                    dur="10s"
+                    type="rotate"
+                    from="0 85 85"
+                    to="360 85 85"
+                    repeatCount="indefinite" />
+                </rect>
+              </svg>
+            </code></pre>
+            <svg width="200" height="180" xmlns="http://www.w3.org/2000/svg">
+              <rect x="30" y="30" height="110" width="110" style="stroke:green;fill:red">
+                <animateTransform
+                  attributeName="transform"
+                  begin="0s"
+                  dur="10s"
+                  type="rotate"
+                  from="0 85 85"
+                  to="360 85 85"
+                  repeatCount="indefinite" />
+              </rect>
+            </svg>
+          </section>
+          <section>
+            <h4 style="text-transform: none;">&lt;animateMotion&gt;</h4>
+            <pre><code>
+              <svg width="100%" height="150" xmlns="http://www.w3.org/2000/svg">
+                <rect x="45" y="18" width="155" height="45" style="stroke:green;fill:none;">
+                  <animateMotion
+                    path="M0,0 q60,100 100,0 q60,-20 100,0"
+                    begin="0s"
+                    dur="10s"
+                    repeatCount="indefinite" />
+                </rect>
+                <text x="50" y="50" style="font-family:Verdana;font-size:32">It's SVG!
+                  <animateMotion
+                    path="M0,0 q60,100 100,0 q60,-20 100,0"
+                    begin="0s"
+                    dur="10s"
+                    repeatCount="indefinite" />
+              </text>
+              </svg>
+            </code></pre>
+            <svg width="100%" height="150" xmlns="http://www.w3.org/2000/svg">
+              <rect x="45" y="18" width="155" height="45" style="stroke:green;fill:none;">
+                <animateMotion
+                  path="M0,0 q60,100 100,0 q60,-20 100,0"
+                  begin="0s"
+                  dur="10s"
+                  repeatCount="indefinite" />
+              </rect>
+              <text x="50" y="50" style="font-family:Verdana;font-size:32">It's SVG!
+                <animateMotion
+                  path="M0,0 q60,100 100,0 q60,-20 100,0"
+                  begin="0s"
+                  dur="10s"
+                  repeatCount="indefinite" />
+            </text>
+            </svg>
+          </section>
         </section>
       </div>
     </div>
