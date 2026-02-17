@@ -1,5 +1,5 @@
 # SVG: Modes, Coordinates, Basic Shapes, Accessibility, Animations
-### SVG stands for Scalable Vector Graphics
+### 1.SVG stands for Scalable Vector Graphics
 **is an XML-based markup language for describing two-dimensional based vector graphics.**
 *A markup language uses tags to describe data.*
 What does "XML-based markup language" mean?
@@ -17,7 +17,6 @@ Hierarchical Structure: The content can be nested within other tags to create a 
 In the context of SVG:
 
 SVG (Scalable Vector Graphics) is an XML-based markup language for describing two-dimensional vector graphics. This means that SVG uses XML to describe shapes, lines, colors, and other graphical elements. It allows you to define these elements using simple text-based tags, such as:
-
 <circle>, <rect>, <path>, etc., for creating basic shapes.
 
 Attributes such as width, height, cx, cy, fill, etc., to control the size, position, and appearance of the elements.
