@@ -6,6 +6,8 @@
 >Attributes: Tags can also have attributes to provide additional information (e.g., <shape type="circle">).
 >Hierarchical Structure: The content can be nested within other tags to create a tree structure, making it easier to represent complex data.
 
+**Vector graphics are digital images created using mathematical formulas, lines, curves, and points rather than pixels.**
+
 The use of XML in SVG allows for several key advantages:
 
 **Text-based: Because it's text, it can be easily generated, edited, and read by both humans and computers.**
