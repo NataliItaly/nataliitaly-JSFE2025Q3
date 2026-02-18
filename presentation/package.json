@@ -8,7 +8,7 @@
     "test": "gulp test",
     "start": "gulp serve",
     "build": "gulp build",
-    "deploy": "gh-pages -d dist -e presentation --no-history"
+    "deploy": "gh-pages -d public -e presentation --no-history"
   },
   "author": {
     "name": "Nataliya Krylova",
