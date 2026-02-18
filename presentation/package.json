@@ -8,7 +8,7 @@
     "test": "gulp test",
     "start": "gulp serve",
     "build": "gulp build",
-    "deploy": "gh-pages -d dist -e async-race --no-history"
+    "deploy": "gh-pages -d . -e presentation --no-history"
   },
   "author": {
     "name": "Nataliya Krylova",
@@ -38,6 +38,7 @@
     "colors": "^1.4.0",
     "core-js": "^3.33.1",
     "fitty": "^2.3.7",
+    "gh-pages": "^6.3.0",
     "glob": "^10.3.10",
     "gulp": "^5.0.0",
     "gulp-autoprefixer": "^8.0.0",
@@ -49,10 +50,10 @@
     "highlight.js": "^11.9.0",
     "marked": "^4.3.0",
     "node-qunit-puppeteer": "^2.2.0",
-    "through2": "^4.0.2",
     "qunit": "^2.22.0",
     "rollup": "^4.1.5",
     "sass": "^1.79.4",
+    "through2": "^4.0.2",
     "yargs": "^17.7.2"
   },
   "overrides": {
