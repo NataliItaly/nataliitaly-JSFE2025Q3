@@ -1,0 +1,1237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+
+    <title>SVG Presentation</title>
+
+    <link rel="stylesheet" href="dist/reset.css" />
+    <link rel="stylesheet" href="dist/reveal.css" />
+    <link rel="stylesheet" href="dist/theme/beige.css" />
+
+    <!-- Theme used for syntax highlighted code -->
+    <link rel="stylesheet" href="plugin/highlight/monokai.css" />
+    <link rel="shortcut icon" href="./favicon.ico" type="image/x-icon" />
+    <style>
+      i {
+        font-style: italic;
+      }
+
+      .circle {
+        fill: yellow;
+        stroke: #35cd32;
+        stroke-width: 2;
+        stroke-dasharray: 5, 5;
+        transition: 0.6s;
+      }
+
+      .circle:hover {
+        fill: aqua;
+        stroke: #006eff;
+        stroke-width: 10;
+        stroke-dasharray: 10, 2, 10;
+        stroke-opacity: 0.7;
+      }
+
+      .button_note {
+        color: #fff;
+        background:
+          left / 30px no-repeat url('/assets/images/note.svg'),
+          rgb(202, 1, 139);
+      }
+      .button_note:hover {
+        background:
+          left / 30px no-repeat url('/assets/images/note.svg'),
+          rgb(253, 21, 180);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section>
+          <h1 style="font-size: 60px">
+            SVG: Modes, Coordinates, Basic Shapes, Accessibility, Animations
+          </h1>
+          <h3 style="font-size: 40px">
+            SVG stands for Scalable Vector Graphics.
+          </h3>
+          <p style="font-size: 20px; margin: 0">
+            Scalable Vector Graphics (SVG) is an XML-based
+            <span title="👉 A markup language uses tags to describe data"
+              >markup language</span
+            >
+            for describing two-dimensional based vector graphics.
+          </p>
+          <img src="./assets/images/hero-bg.svg" alt="Abstract lines" />
+        </section>
+        <section data-visibility="hidden">
+          <h2>Browser support of SVG</h2>
+          <a href="https://caniuse.com/?search=svg" target="_blank"
+            >Can I use</a
+          >
+          <img
+            src="./assets/images/can-i-use-screenshot.jpeg"
+            alt="Can I use SVG"
+          />
+        </section>
+        <section>
+          <h2>Use of SVG images</h2>
+          <section>
+            <h3>Svg as &lt;img&gt;</h3>
+            <pre>
+              <code><img src="./assets/images/flag-icon.svg" alt="Red flag"></code>
+            </pre>
+            <img
+              width="100"
+              src="./assets/images/flag-icon.svg"
+              alt="Red flag"
+            />
+          </section>
+          <section>
+            <h3>SVG as CSS background</h3>
+            <pre style="font-size: 16px">
+              <code>
+                <button class="button_note" style="width: 300px; cursor: pointer; padding: 20px 50px 20px 50px; border: none; border-radius: 6px;">Play</button>
+                <style>
+                  button {
+                    color: #fff;
+                    background: left / 30px no-repeat url("/assets/images/note.svg"), rgb(202, 1, 139);
+                    transition: 0.5s;
+                  }
+                  button:hover {
+                    background: left / 30px no-repeat url("/assets/images/note.svg"), rgb(253, 21, 180);
+                  }
+                  </style>
+            </code>
+          </pre>
+            <button
+              class="button_note"
+              style="
+                width: 200px;
+                cursor: pointer;
+                padding: 20px 50px 20px 50px;
+                border: none;
+                border-radius: 6px;
+              "
+            >
+              Play
+            </button>
+          </section>
+          <section>
+            <h3>SVG as object tag</h3>
+            <pre>
+              <code style="text-align: center;">
+                <object data="icon.svg" type="image/svg+xml"></object>
+              </code>
+            </pre>
+          </section>
+          <section>
+            <h3>SVG as iframe</h3>
+            <pre>
+              <code>
+                <iframe src="icon.svg"></iframe>
+              </code>
+            </pre>
+          </section>
+          <section>
+            <h3>SVG inside embed</h3>
+            <pre>
+              <code>
+                <embed src="icon.svg" type="image/svg+xml" />
+              </code>
+            </pre>
+          </section>
+          <section>
+            <h3>SVG as Data URL</h3>
+            <pre>
+              <code>
+                element {
+                  background-image: url("data:image/svg+xml,%3Csvg
+                  xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100
+                  100'%3E%3Ccircle cx='50' cy='50' r='40'
+                  fill='orange'/%3E%3C/svg%3E");
+                }
+              </code>
+            </pre>
+          </section>
+          <section>
+            <h2>Inline SVG</h2>
+            <pre>
+              <code>
+                <svg width="586" height="683" viewBox="0 0 586 683" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18.1333 1.62001C11.6 4.02001 5.6 9.62001 2.53333 16.42C0.133333 21.62 0 33.0867 0 341.087C0 647.087 0.133333 660.687 2.53333 665.753C5.6 672.687 13.2 679.22 20.2667 681.087C23.3333 682.02 31.0667 682.42 37.3333 682.153C47.4667 681.753 49.7333 681.22 55.3333 677.753C60 674.953 62.8 671.753 65.2 667.087L68.6667 660.553V341.087V21.62L65.2 15.0867C62.8 10.42 60 7.22001 55.3333 4.42001C49.4667 0.820008 47.7333 0.420008 36.1333 0.0200084C27.6 -0.113325 21.6 0.420008 18.1333 1.62001Z" fill="#FFFF00"/>
+                  <path d="M211.467 31.8869C185.6 34.1535 162.667 41.2202 134 55.6202C107.467 68.9535 86.9333 82.8202 84.2667 89.0869C82.5333 93.2202 82.2667 111.22 82.5333 232.287C82.6667 318.954 83.3333 371.754 84.1333 373.354C85.7333 376.287 92.2667 379.754 96.4 379.754C98.1333 379.754 105.2 375.887 112.133 371.087C162.4 336.154 223.867 325.62 277.067 342.687C283.867 344.82 297.867 350.42 308 355.22C343.733 371.754 362.533 376.287 395.333 376.42C414.933 376.42 419.467 376.02 429.333 373.354C490 356.687 535.867 299.354 565.2 203.087C574.933 171.22 585.467 118.82 585.733 100.02C586 90.8202 585.733 90.0202 582.267 86.9535C575.333 81.0869 570.4 82.2869 556.133 93.8869C530.8 114.287 509.467 126.287 488.533 132.02C473.6 136.02 448.8 136.02 434.267 132.02C411.6 125.754 391.6 114.154 358.667 87.6202C320.133 56.6869 297.467 44.1535 264.667 35.8869C256 33.6202 226.667 29.8869 224 30.5535C223.6 30.6869 218 31.2202 211.467 31.8869Z" fill="#DE1111"/>
+                </svg>
+              </code>
+            </pre>
+          </section>
+        </section>
+        <section>
+          <h2>Inline SVG attributes</h2>
+          <section>
+            <h4>Global HTML Attributes</h4>
+            <ul>
+              <li><i>id</i> Unique identifier</li>
+              <li><i>style</i> Inline CSS</li>
+              <li><i>title</i> Tooltip text</li>
+              <li><i>tabindex</i> Keyboard focus</li>
+              <li>
+                <i>aria-*</i>
+                Accessibility attributes
+              </li>
+              <li><i>data-*</i> Custom data attributes</li>
+            </ul>
+          </section>
+          <section>
+            <h4>Core SVG-Specific Attributes</h4>
+            <ul style="font-size: 24px">
+              <li><i>xmlns</i></li>
+              <li>
+                <i>width / height</i>
+              </li>
+              <li><i>viewbox</i></li>
+              <li>
+                <i style="text-transform: uppercase">preserve Aspect Ratio</i>
+              </li>
+              <li><i>fill</i> Inside color</li>
+              <li><i>stroke</i> Outline color</li>
+              <li>
+                <i>stroke-width</i>
+                Outline thickness
+              </li>
+              <li>
+                <i>opacity</i>
+                Transparency
+              </li>
+              <li>
+                <i>transform</i>
+                Rotate/scale/move
+              </li>
+              <li><i>display</i> Show/hide</li>
+              <li>
+                <i>Animation Attributes</i>
+              </li>
+            </ul>
+          </section>
+        </section>
+        <section>
+          <h2>xmlns="http://www.w3.org/2000/svg"</h2>
+          <section>
+            <pre>
+              <code>
+                <svg width="300" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="myGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="blue" />
+                      <stop offset="100%" stop-color="green" />
+                    </linearGradient>
+                  </defs>
+                  <rect
+                  x="20"
+                  y="20"
+                  width="260"
+                  height="100"
+                  fill="url(#myGradient)"
+                  />
+                </svg>
+              </code>
+            </pre>
+            <div>
+              <svg
+                width="300"
+                height="150"
+                viewBox="0 0 300 150"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs>
+                  <linearGradient
+                    id="myGradient"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="0%"
+                  >
+                    <stop offset="0%" stop-color="blue" />
+                    <stop offset="100%" stop-color="green" />
+                  </linearGradient>
+                </defs>
+                <rect
+                  x="20"
+                  y="20"
+                  width="260"
+                  height="100"
+                  fill="url(#myGradient)"
+                />
+              </svg>
+            </div>
+          </section>
+          <section>
+            <pre>
+              <code>
+                <svg width="300" height="150" viewBox="0 0 300 150">
+                  <defs>
+                    <linearGradient id="myGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="blue" />
+                      <stop offset="100%" stop-color="green" />
+                    </linearGradient>
+                  </defs>
+                  <rect
+                  x="20"
+                  y="20"
+                  width="260"
+                  height="100"
+                  fill="url(#myGradient)"
+                  />
+                </svg>
+
+                <img src="./assets/images/ex-broken.svg" alt="Broken Rectangle" />
+              </code>
+            </pre>
+            <div class="flex-block">
+              <img src="./assets/images/ex-broken.svg" alt="Broken Rectangle" />
+            </div>
+          </section>
+        </section>
+        <section>
+          <h2>Width and Height</h2>
+          <svg
+            width="300"
+            height="200"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="yellow"
+            style="border: 1px solid green"
+          >
+            <rect width="300" height="200"></rect>
+          </svg>
+        </section>
+        <section>
+          <h2>SVG Grid</h2>
+          <div class="flex-block">
+            <img src="./assets/images/grid-coords.png" alt="SVG grid system" />
+            <svg
+              width="200"
+              height="200"
+              style="border: 1px solid purple"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect x="80" y="80" width="100" height="100" />
+            </svg>
+          </div>
+          <pre>
+            <code>
+              <svg
+                width="200"
+                height="200"
+                style="border: 1px solid purple"
+                xmlns="http://www.w3.org/2000/svg"
+                >
+                <rect x="80" y="80" width="100" height="100" />
+              </svg>
+            </code>
+          </pre>
+        </section>
+        <section>
+          <h2 style="margin-bottom: 0">Viewbox</h2>
+          <pre style="margin: 0 auto">
+            <code style="font-size: 18px; text-align: center;">viewBox="min-x min-y width height"</code>
+          </pre>
+          <section>
+            <video controls width="750">
+              <source src="./assets/video/viewbox.mp4" type="video/mp4" />
+            </video>
+          </section>
+          <section>
+            <img
+              src="./assets/images/viewbox1.jpeg"
+              alt="Viewbox coordinates"
+            />
+          </section>
+          <section>
+            <img src="./assets/images/viewbox2.png" alt="Viewbox coordinates" />
+          </section>
+          <section>
+            <img src="./assets/images/viewbox3.png" alt="Viewbox coordinates" />
+          </section>
+          <section>
+            <img src="./assets/images/viewbox4.png" alt="Viewbox coordinates" />
+          </section>
+          <section>
+            <img src="./assets/images/viewbox5.png" alt="Viewbox coordinates" />
+          </section>
+          <section>
+            <img src="./assets/images/viewbox6.png" alt="Viewbox coordinates" />
+          </section>
+        </section>
+        <section>
+          <div
+            style="
+              background: url(./assets/images/bg1.avif) center / cover no-repeat;
+              padding: 20px;
+            "
+          >
+            <h2>What is inside svg tag</h2>
+            <ul>
+              <li>Geometric forms</li>
+              <li>Some HTML tags</li>
+            </ul>
+          </div>
+        </section>
+        <section>
+          <h2>Methods to build geometric forms</h2>
+          <section>
+            <h3>Rectangle</h3>
+            <pre>
+              <code>
+                <svg width="300" height="130" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="200" height="100" x="10" y="10" rx="20" ry="20" fill="blue" />
+                </svg>
+              </code>
+            </pre>
+            <div>
+              <svg
+                style="border: 1px solid yellow"
+                width="300"
+                height="130"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <rect width="200" height="100" x="10" y="10" fill="blue" />
+              </svg>
+            </div>
+          </section>
+          <section>
+            <h3>Circle</h3>
+            <pre>
+              <code>
+                <svg height="100" width="100" xmlns="http://www.w3.org/2000/svg">
+                  <circle r="45" cx="50" cy="50" fill="red" />
+                </svg>
+              </code>
+            </pre>
+            <div>
+              <svg
+                style="border: 1px solid yellow"
+                height="100"
+                width="100"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle r="45" cx="50" cy="50" fill="red" />
+              </svg>
+            </div>
+          </section>
+          <section>
+            <h3>Ellips</h3>
+            <pre><code>
+              <svg style="border: 1px solid yellow;" height="140" width="500" xmlns="http://www.w3.org/2000/svg">
+                <ellipse rx="100" ry="50" cx="120" cy="80"
+                style="fill: orangered;" />
+              </svg>
+            </code></pre>
+            <div>
+              <svg
+                style="border: 1px solid yellow"
+                height="140"
+                width="500"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <ellipse
+                  rx="100"
+                  ry="50"
+                  cx="120"
+                  cy="80"
+                  style="fill: orangered"
+                />
+              </svg>
+            </div>
+          </section>
+          <section>
+            <h3>Line</h3>
+            <pre><code>
+              <svg height="200" width="300" xmlns="http://www.w3.org/2000/svg">
+                <line x1="0" y1="0" x2="300" y2="200" style="stroke: #0961b4;stroke-width:2" />
+              </svg>
+            </code></pre>
+            <div>
+              <svg
+                style="border: 1px solid yellow"
+                height="200"
+                width="300"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <line
+                  x1="0"
+                  y1="0"
+                  x2="300"
+                  y2="200"
+                  style="stroke: #0961b4; stroke-width: 2"
+                />
+              </svg>
+            </div>
+          </section>
+          <section>
+            <h3>Polyline</h3>
+            <pre><code>
+              <svg height="210" width="500" xmlns="http://www.w3.org/2000/svg">
+                <polyline points="0,0 50,150 100,75 150,50 200,140 250,140"
+                style="fill:none;stroke: #a405bc;stroke-width:3" />
+              </svg>
+            </code></pre>
+            <div>
+              <svg
+                style="border: 1px solid yellow"
+                height="210"
+                width="500"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <polyline
+                  points="0,0 50,150 100,75 150,50 200,140 250,140"
+                  style="fill: none; stroke: #a405bc; stroke-width: 3"
+                />
+              </svg>
+            </div>
+          </section>
+          <section>
+            <h3>Polygon</h3>
+            <pre><code>
+              <svg height="280" width="360" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="150,15 258,77 258,202 150,265 42,202 42,77"
+                style="fill:lime;" />
+              </svg>
+            </code></pre>
+            <div>
+              <svg
+                style="border: 1px solid yellow"
+                height="280"
+                width="360"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <polygon
+                  points="150,15 258,77 258,202 150,265 42,202 42,77"
+                  style="fill: lime"
+                />
+              </svg>
+            </div>
+          </section>
+          <section>
+            <h3>Path</h3>
+            <pre><code>
+                <svg height="210" width="400" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M150 5 L75 200 L225 200 Z"
+                  style="fill:none;stroke:green;stroke-width:3" />
+                </svg>
+              </code></pre>
+            <div>
+              <svg height="210" width="400" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M150 5 L75 200 L225 200 Z"
+                  style="fill: none; stroke: green; stroke-width: 3"
+                />
+              </svg>
+            </div>
+          </section>
+          <section>
+            <pre>
+                <code>
+                  <svg height="400" width="450" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Draw the paths -->
+                    <path id="lineAB" d="M 100 350 l 150 -300" stroke="red" stroke-width="4"/>
+                    <path id="lineBC" d="M 250 50 l 150 300" stroke="red" stroke-width="4"/>
+                    <path id="lineMID" d="M 175 200 l 150 0" stroke="green" stroke-width="4"/>
+                    <path id="lineAC" d="M 100 350 q 150 -300 300 0" stroke="blue" stroke-width="4" fill="none"/>
+
+                    <!-- Mark relevant points -->
+                    <g stroke="black" stroke-width="3" fill="black">
+                    <circle id="pointA" cx="100" cy="350" r="4" />
+                    <circle id="pointB" cx="250" cy="50" r="4" />
+                    <circle id="pointC" cx="400" cy="350" r="4" />
+                    </g>
+
+                    <!-- Label the points -->
+                    <g font-size="30" font-family="sans-serif" fill="green" text-anchor="middle">
+                    <text x="100" y="350" dx="-30">A</text>
+                    <text x="250" y="50" dy="-10">B</text>
+                    <text x="400" y="350" dx="30">C</text>
+                    </g>
+
+                  </svg>
+                </code>
+              </pre>
+          </section>
+          <section>
+            <div>
+              <svg
+                style="border: 1px solid yellow"
+                height="400"
+                width="450"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <!-- Draw the paths -->
+                <path
+                  id="lineAB"
+                  d="M 100 350 l 150 -300"
+                  stroke="red"
+                  stroke-width="4"
+                />
+                <path
+                  id="lineBC"
+                  d="M 250 50 l 150 300"
+                  stroke="red"
+                  stroke-width="4"
+                />
+                <path
+                  id="lineMID"
+                  d="M 175 200 l 150 0"
+                  stroke="green"
+                  stroke-width="4"
+                />
+                <path
+                  id="lineAC"
+                  d="M 100 350 q 150 -300 300 0"
+                  stroke="blue"
+                  stroke-width="4"
+                  fill="none"
+                />
+
+                <!-- Mark relevant points -->
+                <g stroke="black" stroke-width="3" fill="black">
+                  <circle id="pointA" cx="100" cy="350" r="4" />
+                  <circle id="pointB" cx="250" cy="50" r="4" />
+                  <circle id="pointC" cx="400" cy="350" r="4" />
+                </g>
+                <!-- Label the points -->
+                <g
+                  font-size="30"
+                  font-family="sans-serif"
+                  fill="green"
+                  text-anchor="middle"
+                >
+                  <text x="100" y="350" dx="-30">A</text>
+                  <text x="250" y="50" dy="-10">B</text>
+                  <text x="400" y="350" dx="30">C</text>
+                </g>
+              </svg>
+            </div>
+          </section>
+        </section>
+        <section>
+          <h3>Text</h3>
+          <pre><code>
+            <svg height="40" width="200">
+              <text x="5" y="30" fill="#00ff15" font-size="35" rotate="30">I love SVG!</text>
+            </svg>
+          </code></pre>
+          <svg style="border: 1ps solid yellow" height="40" width="200">
+            <text x="5" y="30" fill="#00ff15" font-size="35" rotate="30">
+              I love SVG!
+            </text>
+          </svg>
+          <pre><code>
+            <svg height="40" width="250" xmlns="http://www.w3.org/2000/svg">
+              <text x="5" y="30" fill="#ff00b3" font-size="35">I Love
+                <tspan fill="none" stroke="#c300ff">SVG</tspan>!
+              </text>
+            </svg>
+          </code></pre>
+          <svg
+            style="border: 1px solid yellow"
+            height="40"
+            width="250"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <text x="5" y="30" fill="#ff00b3" font-size="35">
+              I Love
+              <tspan fill="none" stroke="#c300ff">SVG</tspan>
+              !
+            </text>
+          </svg>
+        </section>
+        <section>
+          <h3>TextPath</h3>
+          <pre><code>
+            <svg height="200" width="350" xmlns="http://www.w3.org/2000/svg">
+              <path id="lineAC" d="M 30 180 q 150 -250 300 0" stroke="blue" stroke-width="2" fill="none"/>
+              <text style="fill:red;font-size:25px;">
+                <textPath href="#lineAC" startOffset="80">I love SVG! I love SVG!</textPath>
+              </text>
+            </svg>
+          </code></pre>
+          <img src="./assets/images/text-path.jpeg" alt="Text path example" />
+        </section>
+        <section>
+          <h3>Image tag</h3>
+          <pre><code>
+            <svg
+              viewBox="0 0 367 367"
+              height="367"
+              width="367"
+              version="1.1"
+              xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink"
+            >
+              <defs>
+                <pattern
+                  id="bias"
+                  height="100%"
+                  width="100%"
+                  patternContentUnits="objectBoundingBox"
+                  viewBox="0 0 1 1"
+                  preserveAspectRatio="xMidYMid slice"
+                >
+                  <image
+                    height="1"
+                    width="1"
+                    preserveAspectRatio="xMidYMid slice"
+                    href="./assets/images/image.jpg"
+                  />
+                </pattern>
+              </defs>
+              <path
+                d="M0,183.5 L0,0 L183.5,0 C284.844252,0 367,82.1557484 367,183.5 C367,284.844252 284.844252,367 183.5,367 C82.1557484,367 0,284.844252 0,183.5 Z"
+                fill="url(#bias)"
+              ></path>
+            </svg>
+          </code></pre>
+          <svg
+            viewBox="0 0 367 367"
+            height="367"
+            width="367"
+            version="1.1"
+            xmlns="http://www.w3.org/2000/svg"
+            xmlns:xlink="http://www.w3.org/1999/xlink"
+          >
+            <defs>
+              <pattern
+                id="bias"
+                height="100%"
+                width="100%"
+                patternContentUnits="objectBoundingBox"
+                viewBox="0 0 1 1"
+                preserveAspectRatio="xMidYMid slice"
+              >
+                <image
+                  height="1"
+                  width="1"
+                  preserveAspectRatio="xMidYMid slice"
+                  href="./assets/images/image.jpg"
+                />
+              </pattern>
+            </defs>
+            <path
+              d="M0,183.5 L0,0 L183.5,0 C284.844252,0 367,82.1557484 367,183.5 C367,284.844252 284.844252,367 183.5,367 C82.1557484,367 0,284.844252 0,183.5 Z"
+              fill="url(#bias)"
+            ></path>
+          </svg>
+        </section>
+        <section>
+          <h3>Marker</h3>
+          <pre><code>
+            <svg height="250" width="350" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="circle" markerWidth="8" markerHeight="8" refX="5" refY="5">
+                  <circle cx="5" cy="5" r="3" fill="black" />
+                </marker>
+                <marker id="arrow" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="black" />
+                </marker>
+              </defs>
+              <line x1="10" y1="10" x2="300" y2="200" stroke="red" stroke-width="3" marker-start="url(#circle)" marker-end="url(#arrow)" />
+            </svg>
+          </code></pre>
+          <svg height="250" width="350" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker
+                id="circle"
+                markerWidth="8"
+                markerHeight="8"
+                refX="5"
+                refY="5"
+              >
+                <circle cx="5" cy="5" r="3" fill="black" />
+              </marker>
+              <marker
+                id="arrow"
+                markerWidth="10"
+                markerHeight="10"
+                refX="5"
+                refY="5"
+                orient="auto"
+              >
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="black" />
+              </marker>
+            </defs>
+            <line
+              x1="10"
+              y1="10"
+              x2="300"
+              y2="200"
+              stroke="red"
+              stroke-width="3"
+              marker-start="url(#circle)"
+              marker-end="url(#arrow)"
+            />
+          </svg>
+        </section>
+        <section>
+          <h2>Fill</h2>
+          <section>
+            <pre><code>
+              <svg width="600" height="220" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="50,10 0,190 100,190" fill="lime" />
+                <rect width="150" height="100" x="120" y="50" fill="blue" />
+                <circle r="45" cx="350" cy="100" fill="red" />
+                <text x="420" y="100" fill="red">I love SVG!</text>
+              </svg>
+            </code></pre>
+            <svg width="600" height="220" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="50,10 0,190 100,190" fill="lime" />
+              <rect width="150" height="100" x="120" y="50" fill="blue" />
+              <circle r="45" cx="350" cy="100" fill="red" />
+              <text x="420" y="100" fill="red">I love SVG!</text>
+            </svg>
+          </section>
+          <section>
+            <h4>Fill-opacity</h4>
+            <pre><code>
+              <svg width="600" height="220" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="50,10 0,190 100,190" fill="lime" fill-opacity="0.5" />
+                <rect width="150" height="100" x="120" y="50" fill="blue" fill-opacity="50%" />
+                <circle r="45" cx="350" cy="100" fill="red" fill-opacity="0.6" />
+                <text x="420" y="100" fill="red" fill-opacity="70%">I love SVG!</text>
+              </svg>
+            </code></pre>
+            <svg width="600" height="220" xmlns="http://www.w3.org/2000/svg">
+              <polygon
+                points="50,10 0,190 100,190"
+                fill="lime"
+                fill-opacity="0.5"
+              />
+              <rect
+                width="150"
+                height="100"
+                x="120"
+                y="50"
+                fill="blue"
+                fill-opacity="50%"
+              />
+              <circle r="45" cx="350" cy="100" fill="red" fill-opacity="0.6" />
+              <text x="420" y="100" fill="red" fill-opacity="70%">
+                I love SVG!
+              </text>
+            </svg>
+          </section>
+          <section>
+            <p>Fill-rule</p>
+            <pre><code>
+              <svg height="220" width="600" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="100,10 40,198 190,78 10,78 160,198" fill="lime" fill-rule="evenodd" />
+                <polygon points="400,10 340,198 490,78 310,78 460,198" fill="yellow" fill-rule="nonzero" />
+              </svg>
+            </code></pre>
+            <svg height="220" width="600" xmlns="http://www.w3.org/2000/svg">
+              <polygon
+                points="100,10 40,198 190,78 10,78 160,198"
+                fill="lime"
+                fill-rule="evenodd"
+              />
+              <polygon
+                points="400,10 340,198 490,78 310,78 460,198"
+                fill="yellow"
+                fill-rule="nonzero"
+              />
+            </svg>
+          </section>
+        </section>
+        <section>
+          <div
+            style="
+              background: url(./assets/images/lines.png) center / cover
+                no-repeat;
+              padding: 20px;
+            "
+          >
+            <h3>Stroke</h3>
+            <ul>
+              <li>stroke</li>
+              <li>stroke-width</li>
+              <li>stroke-opacity</li>
+              <li>stroke-linecap</li>
+              <li>stroke-dasharray</li>
+              <li>stroke-linejoin</li>
+            </ul>
+          </div>
+        </section>
+        <section>
+          <pre><code>
+            <svg width="600" height="230" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="55,25 10,190 110,190" fill="lime" stroke="green" stroke-width="16" stroke-opacity="0.8" stroke-dasharray="10,5" stroke-linejoin="round" />
+              <rect width="150" height="100" x="140" y="50" fill="yellow" stroke="orangered" stroke-width="10" stroke-dasharray="20,10,5,5,5,10" stroke-linejoin="miter" />
+              <circle r="45" cx="350" cy="100" fill="pink" stroke="blue" stroke-width="4" />
+            </svg>
+          </code></pre>
+          <svg width="600" height="230" xmlns="http://www.w3.org/2000/svg">
+            <polygon
+              points="55,25 10,190 110,190"
+              fill="lime"
+              stroke="green"
+              stroke-width="16"
+              stroke-opacity="0.8"
+              stroke-dasharray="10,5"
+              stroke-linejoin="round"
+            />
+            <rect
+              width="150"
+              height="100"
+              x="140"
+              y="50"
+              fill="yellow"
+              stroke="orangered"
+              stroke-width="10"
+              stroke-dasharray="20,10,5,5,5,10"
+              stroke-linejoin="miter"
+            />
+            <circle
+              r="45"
+              cx="350"
+              cy="100"
+              fill="pink"
+              stroke="blue"
+              stroke-width="4"
+            />
+          </svg>
+        </section>
+        <section>
+          <pre><code>
+            <svg
+              class="circle"
+              height="100"
+              width="100"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle r="45" cx="50" cy="50" fill="red" />
+            </svg>
+            <style>
+              .circle {
+                fill: yellow;
+                stroke: #35cd32;
+                stroke-width: 2;
+                stroke-dasharray: 5, 5;
+                transition: 0.6s;
+              }
+
+              .circle:hover {
+                fill: aqua;
+                stroke: #006eff;
+                stroke-width: 10;
+                stroke-dasharray: 10, 2, 10;
+                stroke-opacity: 0.7;
+              }
+            </style>
+          </code></pre>
+          <svg
+            class="circle"
+            height="100"
+            width="100"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle r="45" cx="50" cy="50" />
+          </svg>
+        </section>
+        <section>
+          <h2>SVG Accessibility</h2>
+          <h3>An SVG is not an image, it is a graphics-document.</h3>
+          <a href="https://www.w3.org/TR/2000/NOTE-SVG-access-20000807/"
+            >Accessibility Features of SVG</a
+          >
+          <img
+            style="margin: 20px auto 0; display: block"
+            width="150"
+            src="./assets/images/a11y-icon.svg"
+            alt="A11y Accessibility"
+          />
+        </section>
+        <section>
+          <h4>Easy Resize</h4>
+          <div class="flex-block">
+            <img src="./assets/images/tiger.png" alt="" />
+            <img src="./assets/images/tigre-resize-failed.png" alt="" />
+          </div>
+        </section>
+        <section>
+          <h5>Structural information about graphical shapes</h5>
+          <ol>
+            <li>Group related shapes with &lt;g&gt;</li>
+            <li>Keep logical DOM order</li>
+            <li>Use real &lt;text&gt; instead of paths</li>
+          </ol>
+          <p>SVG is not just graphics — it’s structured content.</p>
+        </section>
+        <section>
+          <h5>Title</h5>
+          <pre><code>
+            <svg viewBox="0 0 20 10" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="5" cy="5" r="4">
+                <title>I'm a circle</title>
+              </circle>
+
+              <rect x="11" y="1" width="8" height="8">
+                <title>I'm a square</title>
+              </rect>
+            </svg>
+          </code></pre>
+          <svg viewBox="0 0 20 10" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="5" cy="5" r="4">
+              <title>I'm a circle</title>
+            </circle>
+
+            <rect x="11" y="1" width="8" height="8">
+              <title>I'm a square</title>
+            </rect>
+          </svg>
+        </section>
+        <section>
+          <h5>Description</h5>
+          <p>&lt;desc&gt;</p>
+          <pre><code>
+            <svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" title="Black circle's life">
+              <circle cx="50" cy="50" r="40">
+                <desc>
+                  I'm a circle and that description is here to demonstrate how I can be
+                  described, but is it really necessary to describe a simple circle like me?
+                </desc>
+              </circle>
+            </svg>
+          </code></pre>
+          <svg
+            width="100"
+            height="100"
+            viewBox="0 0 100 100"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle cx="50" cy="50" r="40">
+              <desc>
+                I'm a circle and that description is here to demonstrate how I
+                can be described, but is it really necessary to describe a
+                simple circle like me?
+              </desc>
+            </circle>
+          </svg>
+        </section>
+        <section>
+          <h4>Plain text</h4>
+          <pre><code>
+            <svg viewBox="0 0 240 80" xmlns="http://www.w3.org/2000/svg">
+              <style>
+                .small {
+                  font: italic 13px sans-serif;
+                }
+                .heavy {
+                  font: bold 30px sans-serif;
+                }
+                .Rrrrr {
+                  font: italic 40px serif;
+                  fill: red;
+                }
+              </style>
+
+              <text x="20" y="35" class="small">My</text>
+              <text x="40" y="35" class="heavy">cat</text>
+              <text x="55" y="55" class="small">is</text>
+              <text x="65" y="55" class="Rrrrr">Grumpy!</text>
+            </svg>
+          </code></pre>
+          <svg viewBox="0 0 240 80" xmlns="http://www.w3.org/2000/svg">
+            <style>
+              .small {
+                font: italic 12px sans-serif;
+              }
+              .heavy {
+                font: bold 20px sans-serif;
+              }
+              .Rrrrr {
+                font: italic 32px serif;
+                fill: red;
+              }
+            </style>
+
+            <text x="20" y="35" class="small">My</text>
+            <text x="40" y="35" class="heavy">cat</text>
+            <text x="55" y="45" class="small">is</text>
+            <text x="65" y="45" class="Rrrrr">Grumpy!</text>
+          </svg>
+        </section>
+        <section>
+          <h4>Linking and navigation</h4>
+          <pre><code>
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <!-- A link around a shape -->
+              <a href="/docs/Web/SVG/Reference/Element/circle">
+                <circle cx="50" cy="40" r="35" />
+              </a>
+
+              <!-- A link around a text -->
+              <a href="/docs/Web/SVG/Reference/Element/text">
+                <text x="50" y="100" text-anchor="middle">&lt;circle&gt;</text>
+              </a>
+            </svg>
+          </code></pre>
+          <svg
+            width="100"
+            height="100"
+            viewBox="0 0 100 100"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <!-- A link around a shape -->
+            <a href="/docs/Web/SVG/Reference/Element/circle">
+              <circle cx="50" cy="40" r="35" />
+            </a>
+
+            <!-- A link around a text -->
+            <a href="/docs/Web/SVG/Reference/Element/text">
+              <text x="50" y="100" text-anchor="middle">&lt;circle&gt;</text>
+            </a>
+          </svg>
+        </section>
+        <section>
+          <h2>SVG Animation</h2>
+          <section>
+            <ul>
+              <li>&lt;set&gt;</li>
+              <li>&lt;animate&gt;</li>
+              <li>&lt;animateTransform&gt;</li>
+              <li>&lt;animateMotion&gt;</li>
+            </ul>
+          </section>
+          <section>
+            <h4 style="text-transform: none;">&lt;set&gt;</h4>
+            <pre><code>
+              <svg style="transition: 0.5s;" width="200" height="100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="25" style="fill:red;">
+                <set attributeName="r" to="100" begin="3s" />
+              </svg>
+            </code></pre>
+            <svg width="200" height="100" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="50" r="25" style="fill:red;">
+              <set attributeName="r" to="50" begin="3s" />
+            </svg>
+          </section>
+          <section>
+            <h4 style="text-transform: none;">&lt;animate&gt;</h4>
+            <pre><code>
+              <svg width="100%" height="100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="50" style="fill:red;">
+                  <animate
+                    attributeName="cx"
+                    begin="0s"
+                    dur="8s"
+                    from="50"
+                    to="90%"
+                    repeatCount="indefinite" />
+                </circle>
+              </svg>
+            </code></pre>
+            <svg style="margin-top: 20px;" width="100%" height="100" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="50" r="50" style="fill:red;">
+                <animate
+                  attributeName="cx"
+                  begin="0s"
+                  dur="8s"
+                  from="50"
+                  to="90%"
+                  repeatCount="indefinite" />
+              </circle>
+            </svg>
+          </section>
+          <section>
+            <h4 style="text-transform: none;">&lt;animateTransform&gt;</h4>
+            <pre><code>
+              <svg width="200" height="180" xmlns="http://www.w3.org/2000/svg">
+                <rect x="30" y="30" height="110" width="110" style="stroke:green;fill:red">
+                  <animateTransform
+                    attributeName="transform"
+                    begin="0s"
+                    dur="10s"
+                    type="rotate"
+                    from="0 85 85"
+                    to="360 85 85"
+                    repeatCount="indefinite" />
+                </rect>
+              </svg>
+            </code></pre>
+            <svg width="200" height="180" xmlns="http://www.w3.org/2000/svg">
+              <rect x="30" y="30" height="110" width="110" style="stroke:green;fill:red">
+                <animateTransform
+                  attributeName="transform"
+                  begin="0s"
+                  dur="10s"
+                  type="rotate"
+                  from="0 85 85"
+                  to="360 85 85"
+                  repeatCount="indefinite" />
+              </rect>
+            </svg>
+          </section>
+          <section>
+            <h4 style="text-transform: none;">&lt;animateMotion&gt;</h4>
+            <pre><code>
+              <svg width="100%" height="150" xmlns="http://www.w3.org/2000/svg">
+                <rect x="45" y="18" width="155" height="45" style="stroke:green;fill:none;">
+                  <animateMotion
+                    path="M0,0 q60,100 100,0 q60,-20 100,0"
+                    begin="0s"
+                    dur="10s"
+                    repeatCount="indefinite" />
+                </rect>
+                <text x="50" y="50" style="font-family:Verdana;font-size:32">It's SVG!
+                  <animateMotion
+                    path="M0,0 q60,100 100,0 q60,-20 100,0"
+                    begin="0s"
+                    dur="10s"
+                    repeatCount="indefinite" />
+              </text>
+              </svg>
+            </code></pre>
+            <svg width="100%" height="150" xmlns="http://www.w3.org/2000/svg">
+              <rect x="45" y="18" width="155" height="45" style="stroke:green;fill:none;">
+                <animateMotion
+                  path="M0,0 q60,100 100,0 q60,-20 100,0"
+                  begin="0s"
+                  dur="10s"
+                  repeatCount="indefinite" />
+              </rect>
+              <text x="50" y="50" style="font-family:Verdana;font-size:32">It's SVG!
+                <animateMotion
+                  path="M0,0 q60,100 100,0 q60,-20 100,0"
+                  begin="0s"
+                  dur="10s"
+                  repeatCount="indefinite" />
+            </text>
+            </svg>
+          </section>
+        </section>
+      </div>
+    </div>
+
+    <script src="dist/reveal.js"></script>
+    <script src="plugin/notes/notes.js"></script>
+    <script src="plugin/markdown/markdown.js"></script>
+    <script src="plugin/highlight/highlight.js"></script>
+    <script>
+      // More info about initialization & config:
+      // - https://revealjs.com/initialization/
+      // - https://revealjs.com/config/
+      Reveal.initialize({
+        hash: true,
+        showHiddenSlides: true,
+
+        slideNumber: 'c/t',
+
+        // Learn about plugins: https://revealjs.com/plugins/
+        plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+      });
+    </script>
+  </body>
+</html>
