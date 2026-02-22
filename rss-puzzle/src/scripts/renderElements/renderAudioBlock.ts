@@ -1,9 +1,10 @@
 import { createElement, createButtonElement } from '../utils/createElement';
 import { isAudioAllowed, toggleAudioAllowed } from '../helpers/audioState';
+import { isAudioAllowed, toggleAudioAllowed } from '../helpers/audioState';
 
 export function renderAudioBlock(path: string): HTMLElement {
   const audio = new Audio(`assets/${path}`);
-  audio.preload = 'auto';
+  audio.preload =      'auto';
 
   const audioBlock = createElement({
     tag: 'div',

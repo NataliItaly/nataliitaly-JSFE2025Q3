@@ -14,7 +14,7 @@
     "ecmaVersion": "latest",
     "sourceType": "module"
   },
-   "settings": {
+  "settings": {
     "import/resolver": {
       "typescript": {}
     }
