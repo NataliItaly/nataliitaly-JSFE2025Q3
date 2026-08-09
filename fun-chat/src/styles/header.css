@@ -1,0 +1,52 @@
+.header {
+  padding: 10px 0;
+}
+
+.header__nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+}
+
+.header__title {
+  background: -webkit-linear-gradient(#fca3c0, #8d028d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  flex-grow: 1;
+  white-space: nowrap;
+}
+
+.header__btn {
+  margin-right: 0 auto;
+}
+
+.header__btn::after {
+  content: 'Logout';
+}
+
+.header__about-btn {
+  background: linear-gradient(to bottom, #e7cdd5, #841584);
+}
+
+.header__about-btn::after {
+  content: 'About';
+  background: linear-gradient(to bottom, #841584, #e7cdd5);
+}
+
+@media (max-width: 540px) {
+  .header {
+    margin-bottom: 10px;
+  }
+
+  .header__nav {
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .header__name {
+    margin-left: auto;
+  }
+}

@@ -1,0 +1,44 @@
+@import "./styles/error.css";
+@import "./styles/about.css";
+@import "./styles/reset.css";
+@import "./styles/login.css";
+@import "./styles/header.css";
+@import "./styles/footer.css";
+@import "./styles/main.css";
+@import "./styles/users.css";
+@import "./styles/dialog.css";
+@import "./styles//message.css";
+
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+body {
+  margin: 0;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#app {
+  width: 100%;
+  min-height: 100vh;
+  text-align: center;
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+

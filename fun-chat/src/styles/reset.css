@@ -1,0 +1,86 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  transition: 0.4s;
+  border: none;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+input, button, textarea, select {
+  display: block;
+  font: inherit;
+  color: inherit;
+  border-radius: 5px;
+}
+
+input:focus {
+  outline: 3px solid rgb(90, 1, 128);
+  border: none;
+}
+
+button {
+  width: 200px;
+  font-weight: 500;
+  font-family: inherit;
+  color: #000;
+  background: linear-gradient(to bottom, #fca3c0, #8d028d);
+  padding: 0.6em 1.2em;
+  margin: 0 auto;
+  border-radius: 8px;
+  cursor: pointer;
+  position: relative;
+  transition: 0.6s;
+}
+
+button::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  border-radius: 8px;
+  justify-content: center;align-items: center;
+  background: linear-gradient(to bottom, #8d028d, #ed90af);
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+button:hover::after {
+  opacity: 1;
+}
+
+input:disabled,
+button:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  transition: filter 0.6s;
+}
+
+a:hover {
+  filter: hue-rotate(30deg) brightness(1.5);
+}

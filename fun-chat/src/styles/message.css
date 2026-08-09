@@ -1,0 +1,26 @@
+.message {
+  width: 80%;
+  padding: 10px 10px 20px;
+  background: #f2d5fb;
+  border-radius: 10px;
+  align-self: flex-start;
+  text-align: left;
+  position: relative;
+}
+
+.message_yours {
+  background: violet;
+  align-self: flex-end;
+  text-align: right;
+}
+
+.message_unread {
+  background: rgb(173, 98, 173);
+}
+
+.message__time {
+  position: absolute;
+  right: 10px;
+  bottom: 5px;
+  font-size: 9px;
+}

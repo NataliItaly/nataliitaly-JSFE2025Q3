@@ -1,0 +1,41 @@
+.about {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 100vh;
+  justify-content: center;
+  align-items: center;
+  background: #bc54c9;
+  display: none;
+}
+
+.about_visible {
+  display: flex;
+}
+
+.about__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 500px;
+  margin: 10px;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  color: #fff;
+  background: #86099c;
+}
+
+.about__title {
+  background: -webkit-linear-gradient(#fca3c0, #8d028d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.about__btn::after {
+  content: 'Back';
+}
