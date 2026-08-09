@@ -1,0 +1,28 @@
+@import "./styles/header.css";
+@import "./styles/reset.css";
+@import "./styles/garage.css";
+@import "./styles/car.css";
+@import "./styles/form.css";
+@import "./styles/winner.css";
+@import "./styles/winners.css";
+@import "./styles/footer.css";
+
+body {
+  color:  #fff;
+  background: #0a0f1a;
+  padding: 0 20px 20px;
+}
+
+@media(max-width: 400px) {
+  body {
+    padding: 0 10px 20px;
+  }
+}
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+/*DE1111*/

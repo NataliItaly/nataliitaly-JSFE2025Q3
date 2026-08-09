@@ -1,0 +1,70 @@
+.car {
+  border-bottom: 3px dashed #ffff00;
+  padding-top: 5px;
+}
+
+.car_moving {
+  animation: move 2s forwards;
+}
+
+@keyframes move {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(400px);
+  }
+}
+
+.car__header,
+.car__main {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.car__main {
+  padding-bottom: 3px;
+}
+
+.car__btn {
+  color: #61b6fc;
+  line-height: 1.2;
+  border: 2px solid blue;
+  padding: 0 15px;
+}
+
+.car__btn:hover {
+  color: #fff;
+  background: blue;
+}
+
+.car__btn:disabled {
+  opacity: 0.6;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.car__item {
+  width: 80px;
+  height: 20px;
+  transition: transform 4s linear;
+}
+
+.car__icon {
+  width: 100%;
+  height: auto;
+}
+
+.car__way {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+}
+
+.car__flag {
+  width: 25px;
+  height: 30px;
+  margin: 0 120px 0 auto;
+  background: url(../assets/images/flag-icon.svg) no-repeat bottom center / cover;
+}

@@ -1,0 +1,21 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 10px 0;
+}
+
+.header__btn {
+  width: 110px;
+  background: #DE1111;
+  border:  2px solid #DE1111;
+  opacity: 0.6;
+}
+
+.header__btn:hover {
+  background: black;
+}
+
+.header__btn_active {
+  opacity: 1;
+}

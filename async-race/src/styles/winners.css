@@ -1,0 +1,44 @@
+.winners {
+  display: none;
+  flex-grow: 1;
+}
+
+.winners_active {
+  display: block;
+}
+
+.winners__title {
+  color: #DE1111;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.winners__th,
+.winners__td {
+  padding: 10px;
+  text-align: center;
+}
+
+.winners .car__icon {
+  display: block;
+  width: 60px;
+}
+
+#Wins, #Best-time {
+  cursor: pointer;
+}
+
+.winners__footer {
+  display: flex;
+  gap: 30px;
+  margin-top: 10px;
+}
+
+.winners__btn {
+  border: 2px solid #DE1111;
+}
+
+.winners__btn:hover {
+  background: #DE1111;
+}
+

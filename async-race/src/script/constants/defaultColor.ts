@@ -1,0 +1,1 @@
+export const defaultColor: string = '#DE1111';

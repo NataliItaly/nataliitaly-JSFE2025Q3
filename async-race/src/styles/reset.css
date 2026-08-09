@@ -1,0 +1,51 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+input, button, textarea, select {
+  font: inherit;
+  color: inherit;
+  background: inherit;
+  border-radius: 5px;
+}
+
+input:focus {
+  outline: 3px solid green;
+  border: none;
+}
+
+button {
+  padding: 2px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.5s;
+  border: none;
+}
+
+input:disabled,
+button:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+ul {
+  list-style: none;
+}

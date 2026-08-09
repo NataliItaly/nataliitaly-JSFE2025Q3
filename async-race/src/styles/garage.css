@@ -1,0 +1,54 @@
+.garage {
+  display: none;
+  flex-grow: 1;
+}
+
+.garage_active {
+  display: block;
+}
+
+.garage__controls {
+  margin-bottom: 10px;
+}
+
+.garage__controls-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.garage__title {
+  color: #DE1111;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.garage__page {
+  color: yellow;
+  margin-bottom: 10px;
+}
+
+.garage__list {
+  margin-bottom: 20px;
+}
+
+.garage__footer {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.garage__btn {
+  color: #fdfd3e;
+  border: 2px solid yellow;
+}
+
+.garage__btn:hover {
+  color: #000;
+  background: yellow;
+}
+
+.garage__footer {
+  padding: 10px 0 20px;
+}
+
